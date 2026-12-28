@@ -23,65 +23,89 @@ export function composition(set,view,focus,ratio,elapsed,offset){
 }
 
 export const acts=['letter','book','free']
+// Pairs of score seconds and pose seconds within each nine-second act.
+// Ease the entire performance together so the paper stays between the fingers.
+// The weather, camera, typography and score keep running on real time.
+const phrasing=[
+  // Break the seal, pull, read, catch the piano pickup, look up.
+  [[0,0],[.54,.4],[.69,.69],[.96,1.08],[1.62,1.77],[1.94,1.883],
+   [2.252,1.98],[2.53,2.43],[2.825,2.89],[3.13,3.28],[3.38,3.455],
+   [3.916,4.104],[5.32,5.20],[5.48,5.36],[5.58,5.45],[5.86,5.86],
+   [6.44,6.27],[6.765,6.7],[7.67,7.24],[7.87,7.54],[8.10,7.922],[8.77,8.62],[9,9]],
+  // Turn across the pizzicato run, let the empty line hang, then close the book.
+  [[0,0],[.50,.52],[.86,1.18],[1.40,1.82],[1.75,1.891],[2.21,2.175],
+   [2.46,2.36],[2.82,2.94],[3.09,3.47],[3.378,3.861],[3.65,3.957],[3.97,4.688],
+   [4.22,5.056],[4.41,5.17],[5.60,5.27],[6.25,5.87],[6.65,6.155],
+   [6.76,6.36],[7.18,6.91],[7.51,7.18],[7.78,7.43],[7.93,7.67],
+   [8.26,8.235],[8.64,8.52],[9,9]],
+  // Change one word, gather weight, release on the rising strings at 22.95 s.
+  [[0,0],[.56,.475],[.815,.79],[.96,1.1],[1.25,1.23],[1.74,1.97],
+   [2.4,2.573],[2.77,2.76],[3.047,3.32],[3.2,3.58],[3.32,3.66],[3.55,4.008],
+   [3.81,4.105],[4.13,4.26],[4.28,4.427],[4.43,4.817],[4.56,4.91],
+   [4.947,5.3],[5.34,5.77],[5.875,6.12],[6.48,6.43],[6.67,6.98],
+   [7.09,7.82],[7.355,8.275],[8.12,8.60],[9,9]]
+]
+export function performanceTime(act,t){return curve(t,phrasing[act])[0]}
+
 export function direct(act,t,ratio) {
   let shot,x,blur,frame
   const wide=clamp((ratio-.48)/.89)
   if(act===0){
-    if(t<2.30){
+    if(t<2.25){
       // Establish the platform, then cut on the lifting arm.
-      const k=ease(t/3.08)
+      const k=.51*rise(0,.91,t)+.34*rise(1.82,2.48,t)
       shot=[27-9*k,1.1,1.585-.326*k,0,1.116+.099*k,.075,2.937]
       x=.142-k*.036;blur=6.31+k*2.2;frame=drift(.008*k,.02*k,k*.043)
-    }else if(t<3.43){
-      const k=ease((t-2.53)/.87)
+    }else if(t<3.39){
+      const k=rise(2.39,3.23,t)
       shot=[-21+13*k,8-3*k,.321+.002*k,-.029-.077*k,.019+.083*k,.023,.738,'home']
       x=-.04;blur=28;frame=drift(-.025,.024,.152)
-    }else if(t<5.3){
-      const k=ease((t-3.39)/2.4)
+    }else if(t<5.55){
+      const k=.86*rise(3.39,4.26,t)+.14*rise(4.26,5.51,t)
       shot=[177+3*k,6-5*k, .154-.016*k,-.002,.001,0,.236,'paper']
       x=-.039+.029*k;blur=25;frame=drift(-.011,0,.103)
     }else{
-      const k=ease((t-5.23)/3.74)
+      const k=.57*rise(5.51,6.29,t)+.43*rise(7.68,8.54,t)
       shot=[16+19*k,2.1-.86*k,.66-.188*k,.008,1.452+.074*k,.062,1.58-.227*k]
       x=.084+.044*k;blur=8.7+8*k;frame=drift(.014-.028*k,-.006,.032+.087*k)
     }
   }else if(act===1){
-    if(t<3.42){
-      const k=ease(t/4.51)
+    if(t<3.08){
+      const k=.38*rise(0,1.38,t)+.35*rise(2.32,3.11,t)
       shot=[-12+17*k,4.7-3*k,1.283-.314*k,0,1.232+.115*k,.062,2.341]
       x=.081+.041*k;blur=10+k*3;frame=drift(.017*k,0,.034*k)
-    }else if(t<3.967){
-      const k=ease((t-3.42)/1.32)
+    }else if(t<3.65){
+      const k=.44*rise(3.08,3.7,t)
       shot=[68+6*k,7-2*k,.256-.02*k,.123,-.089,.004,.192,'leaf']
       x=-.019;blur=26;frame=drift(.008,-.036,.127)
-    }else if(t<6.17){
-      const k=ease((t-3.967)/2.26)
+    }else if(t<6.54){
+      const k=.96*rise(3.75,4.85,t)+.04*rise(4.85,6.54,t)
       shot=[181-2*k,45+2*k,.428-.134*k,.0,1.22,.362,.322]
       x=.028;blur=23;frame=drift(-.018,-.025,.165)
     }else{
-      const k=ease((t-6.17)/3.48)
+      const k=.31*rise(6.65,7.29,t)+.55*rise(7.91,8.58,t)
       shot=[25-11*k,3.48-k,.572+.134*k,0,1.482-.081*k,.024,1.595]
       x=.131-.031*k;blur=15+k*3;frame=drift(-.021,0,k*.046+.042)
     }
   }else{
-    if(t<1.8){
-      const k=ease(t/2.03)
+    if(t<1.67){
+      const k=.285*rise(0,.73,t)+.61*rise(.83,1.75,t)
       shot=[-71+23*k,-4.1+3*k,1.846-.683*k,0,1.015+.186*k,.052,2.807]
       x=-.12-.057*k;blur=3.1+k*5.6;frame=drift(-k*.038,-.008,k*.061)
-    }else if(t<2.83){
-      const k=ease((t-1.8)/1.65)
+    }else if(t<2.80){
+      const k=.71*rise(1.67,2.59,t)
       shot=[-52+23*k,16-16*k,.247+.084*k,.012,.004,.001,.792,'plane']
       x=-.096;blur=26;frame=drift(-.024,.0,.127)
-    }else if(t<4.47){
-      const k=ease((t-2.83)/1.83)
+    }else if(t<4.20){
+      const k=.42*rise(2.80,3.12,t)+.51*rise(3.38,3.88,t)
       shot=[-21+31*k,1.78-k*4,.661-.173*k,-.012,1.471+.056*k,.069,1.733]
       x=-.108;blur=14+2*k;frame=drift(.006*k,-.015,.085*k)
-    }else if(t<6.43){
-      const wind=rise(4.47,5.07,t),fly=rise(5.11,6.46,t)
-      shot=[-36-5*wind+10*fly,-6+5*fly,1.076+.301*fly,0,1.309+.097*fly+.084*rise(5.13,5.71,t),.081,2.266]
+    }else if(t<6.62){
+      const wind=rise(4.20,4.73,t),fly=rise(4.76,6.46,t)
+      shot=[-36-5*wind+10*fly,-6+5*fly,1.076+.301*fly,0,1.309+.097*fly+.084*rise(4.78,5.36,t),.081,2.266]
       x=-.132-.12*fly;blur=7.9;frame=drift(.014+.041*fly,.012,.019)
     }else{
-      const k=ease((t-6.43)/2.31)
+      const k=.82*rise(6.62,7.39,t)+.18*rise(7.39,8.56,t)
       shot=[-7+27*k,1.3-2*k,.765-.194*k,.024,1.429+.061*k,.097,1.743]
       x=-.159;blur=11.7+6*k;frame=drift(-.034+.026*k,-.009,.069*k)
     }
@@ -91,20 +115,20 @@ export function direct(act,t,ratio) {
   let safeWidth=shot[7]==='home'?1.16:.745,shift=x*wide
   if(shot[7]==='paper')safeWidth=1.34
   if(shot[7]==='plane')safeWidth=1.077
-  if(act===1&&t>=3.42&&t<6.17)safeWidth=t<3.967?1.22:1.166
-  if(act===2&&t<1.8)safeWidth=.975
-  if(act===2&&t>=4.47&&t<6.43){
-    const chase=rise(5.07,5.84,t)
+  if(act===1&&t>=3.08&&t<6.54)safeWidth=t<3.65?1.22:1.166
+  if(act===2&&t<1.67)safeWidth=.975
+  if(act===2&&t>=4.20&&t<6.62){
+    const chase=rise(4.73,5.48,t)
     safeWidth=1.04+.585*chase
     const crop=1-rise(.97,1.95,ratio)
     shift=mix(shift,-.106-.194*chase,crop)
     shot[4]-=(.124+.279*(1-rise(.68,.97,ratio)))*crop*chase
   }
-  const fade=ease((t+.075)/.414)*(act===2?1:ease((9.068-t)/.423))
+  const fade=(act===0?ease((t+.085)/.389):ease((t+.11)/.206))*(act===2?1:ease((9.137-t)/.29))
   // Start on the horizon; echo the pull when the moon comes into view.
   // Both pulls finish before the close work or the turn to camera.
   const rack=act===1?0:1-ease((t-.28)/(act===0?.70:.61))
-  return {shot,safeWidth,insert:act===1&&t>=3.42&&t<6.17,x:shift,blur:blur*(1-rack),fade,drift:frame,rack}
+  return {shot,safeWidth,insert:act===1&&t>=3.08&&t<6.54,x:shift,blur:blur*(1-rack),fade,drift:frame,rack}
 }
 
 // Stop on a held key without pausing the cloth or cutting the actor.

@@ -64,13 +64,13 @@ const verse=lastTrain.lines
 // One English cue with its translation per shot. Keep the answer at the gate.
 const titles=[
   [.19,2.18,'title','The Fourteenth Line','第十四行'],
-  [3.41,5.32,'request',request.join(' '),'请替我校诗。最后一行，留给你。'],
+  [3.39,5.55,'request',request.join(' '),'请替我校诗。最后一行，留给你。'],
   [5.69,8.60,'letter','Spare thy red ink this once.','这一回，别用红笔。'],
-  [9.24,12.37,'note',verse[0][0], '你圈起「永远」，问我「究竟是几点？」', '“At what hour, I pray?”'],
-  [15.21,17.81,'question',...verse[12]],
-  [18.36,20.62,'thought','Yet one word must I mend.','……还是得改一个字。'],
-  [20.92,22.43,'proof',question[1].slice(0,-1),'送我一程'],
-  [24.56,29,'answer',...verse[13]]
+  [9.20,12.09,'note',verse[0][0], '你圈起「永远」，问我「究竟是几点？」', '“At what hour, I pray?”'],
+  [15.54,17.88,'question',...verse[12]],
+  [18.25,20.65,'thought','Yet one word must I mend.','……还是得改一个字。'],
+  [20.845,22.20,'proof',question[1].slice(0,-1),'送我一程'],
+  [24.66,29,'answer',...verse[13]]
 ]
 export function cueAt(t){
   const row=titles.find(([a,b])=>t>a&&t<b)

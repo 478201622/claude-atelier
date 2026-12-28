@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Atelier · 书页与来信</title>
-<meta name="description" content="放映实时短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。">
+<meta name="description" content="放映原创配乐短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。">
 <meta name="author" content="夏茵之梦">
 <meta name="theme-color" content="#f7f2e8">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Atelier · 书页与来信">
 <meta property="og:image" content="https://478201622.github.io/claude-atelier/assets/cover.jpg">
-<meta property="og:description" content="诗里空了一行，来信请她亲自作答。三幕实时短片与可互动的 3D 模型。">
+<meta property="og:description" content="诗里空了一行，来信请她亲自作答。三幕配乐短片与可互动的 3D 模型。">
 <meta property="og:url" content="https://478201622.github.io/claude-atelier/">
 <link rel="canonical" href="https://478201622.github.io/claude-atelier/">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
@@ -31,6 +31,7 @@
 <script type="module" src="./viewer.js"></script>
 </head>
 <body id="home">
+<audio id="score" preload="auto" data-track="./assets/fourteenth-line.mp3"></audio>
 <div class="wrap">
 <header>
 <div class="brand"><svg viewBox="-18 -18 36 36" aria-hidden="true"><g id="ray"><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(30)"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(60)"/></g><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/><circle r="2" fill="currentColor"/></svg>书页与来信<small>CLAUDE &nbsp; ATELIER</small></div>
@@ -64,6 +65,7 @@
     <button id="reelPlay">暂停</button>
     <input type="range" id="reelTime" min="0" max="810" step="1" value="0" aria-label="短片放映进度">
     <output for="reelTime" id="reelCounter">00:00 / 00:27</output>
+    <button id="music" aria-pressed="true" aria-keyshortcuts="M" title="M 切换配乐与纸声"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="mute" d="M3 2l19 20"/></svg><span>配乐 开</span></button>
     <button id="reelNext">下一幕 <svg viewBox="0 0 24 24"><path d="M4 5L15 12 4 19ZM19 5v14"/></svg></button>
   </div>
 </div>
@@ -91,7 +93,7 @@
 </section>
 <section class="desk">
 <div class="signature"><h1 lang="en">Claude</h1>
- <button id="watch" title="放映《第十四行》，按 Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
+ <button id="watch" aria-label="放映《第十四行》，27 秒，含原创配乐" title="放映《第十四行》· 原创配乐，按 M 静音，Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
 </div>
 <div class="sets" role="group" aria-label="更换布景和光线，保留人物动作">
  <button data-set="station" aria-pressed="true" class="on"><img src="./assets/station.webp" alt="">夕照站台</button>
@@ -157,7 +159,7 @@
 <div class="section-title"><h2 id="credit-title"><i>03</i> 署名与许可</h2><a href="https://github.com/478201622/claude-atelier/blob/main/LICENSE.md">完整说明 ↗</a></div>
 <p class="creditline">角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　<span>3D 改编、绑定与动作 <a href="https://github.com/478201622">夏茵之梦</a></span></p>
 <p class="intro">仅限非商业使用。三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请保留两方署名、附来源和许可链接，注明改动并以相同许可共享。</p>
-<p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。　字体许可　<a href="./assets/type/Tangerine-OFL.txt" target="_blank" rel="noopener">Tangerine</a> · <a href="./assets/type/EBGaramond-OFL.txt" target="_blank" rel="noopener">EB Garamond</a></p>
+<p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。　字体许可　<a href="./assets/type/Tangerine-OFL.txt" target="_blank" rel="noopener">Tangerine</a> · <a href="./assets/type/EBGaramond-OFL.txt" target="_blank" rel="noopener">EB Garamond</a>。　《第十四行》配乐与纸声由 OpenAI Sound 生成，经剪辑与混音。</p>
 <div class="credit-actions"><button id="copyCredit" hidden>复制署名</button><span role="status" id="result"></span></div>
 <textarea id="creditText" hidden readonly aria-label="可复制的完整署名"></textarea>
 </section>

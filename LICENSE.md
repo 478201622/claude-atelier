@@ -28,6 +28,10 @@
 
 夕照站台、雨夜书房和月下灯庭渲染图中的原创部分沿用上述 CC BY-NC-SA 4.0 许可。月下灯庭两张布景（`assets/moon.webp` 和 `assets/moon-floor.webp`）的远景取自 [月读漫游](https://yachiyo.hk/roam/)，经取景、调色后与新建的木平台、灯笼和花枝合成。该来源内容单独保留 © 2026 redchenk 及 [MIT 许可全文](assets/moon-LICENSE.txt)。分享含该远景的布景或截图时请一并保留这份声明。
 
+## 短片配乐
+
+《第十四行》的器乐与纸张拟音由 OpenAI Sound 为本片生成，经过选段、调音、剪辑和混音。网页使用 [27 秒立体声混音](assets/fourteenth-line.mp3)。本片的可许可剪辑与混音贡献沿用上述 CC BY-NC-SA 4.0 许可。
+
 ## 字体
 
 信札和诗行使用的两款字体按 SIL Open Font License 1.1 单独提供。分发字体文件时，请保留对应的署名和许可全文。
@@ -43,7 +47,7 @@
 - [GenderSwapAI 三视图](https://genderswapai.com/zh-CN/ai-gijinka/claude) 和 Sheepylord《海风与来信》的展示画面用于造型与细节参考。
 - [DICE_LAB · light-equals-one](https://github.com/DICE-LAB-SYX/light-equals-one) 用于对比同角色的造型与绑定思路。
 
-这些参考图、第三方模型、动画片段和音轨均未随本项目分发。
+以上参考作品的图像、模型、动画片段和音轨均未随本项目分发。
 
 ## English
 
@@ -54,5 +58,7 @@
 The license is limited to these contributions. Rights in the original character design, third-party works, trademarks and viewer software remain separate. This is an independent, AI-assisted fan work with no affiliation with or endorsement by Anthropic.
 
 The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 terms. The distant scenery in `assets/moon.webp` and `assets/moon-floor.webp` is reframed and color graded from [Yachiyo Roam](https://yachiyo.hk/roam/) and composited with new scenery. This source material remains under its separate [MIT notice](assets/moon-LICENSE.txt), © 2026 redchenk. Keep this notice with copies that include the vista.
+
+The instrumental score and paper sounds for *The Fourteenth Line* were generated with OpenAI Sound and edited and mixed to the action. The project's licensable contributions to the sound edit and mix are covered by the same CC BY-NC-SA 4.0 terms.
 
 The bundled fonts are distributed separately under the SIL Open Font License 1.1. Keep the copyright and license notices with the fonts. See [Tangerine](assets/type/Tangerine-OFL.txt) and [EB Garamond](assets/type/EBGaramond-OFL.txt).

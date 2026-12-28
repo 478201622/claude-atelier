@@ -1,10 +1,12 @@
 import {creditedPNG} from './studio/still.js'
 import {sets,titles,lamps,presets,illumination,projector} from './studio/cinema.js'
-import {composition,direct,gesture,acts,storyPage} from './studio/sequence.js'
+import {composition,direct,gesture,acts,storyPage,performanceTime} from './studio/sequence.js'
 import {cueAt,lastTrain,nightPassage,correction,loadType} from './studio/poem.js'
+import {soundtrack} from './studio/score.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
+const score=soundtrack($('score'),$('music'))
 const ink=$('ink'),wash=$('wash'),comb=$('comb')
 function syncPaint(bar){
   const amount=bar.value+'%'
@@ -171,9 +173,9 @@ async function inspect(){
       set('reelTitle',titles[setId])
       set('reelNumber','0'+(act+1)+' / 03')
    }
-   time=total-9*act
+   time=performanceTime(act,total-9*act)
    elapsed=total
-   if(total===27)film.playing=false
+   if(total===27&&film.playing){film.playing=false;score.stop()}
    $('readPoem').hidden=total!==27
    stage.classList.toggle('quiet',film.playing&&performance.now()-lastControl>2350)
    set('reelPlay',total===27?'重播':film.playing?'暂停':'继续')
@@ -183,10 +185,26 @@ async function inspect(){
    $('reelTime').setAttribute('aria-valuetext',titles[setId]+'，'+total.toFixed(1)+' 秒')
    dirty=true
  }
- function filmPause(){
+ function project(pos,playing){
    if(!film)return
-   reveal();film.playing=!film.playing
-   stamp=0;showFrame(film.pos===27?0:film.pos)
+   reveal();stamp=0
+   film.playing=playing&&pos<27
+   if(film.playing)score.start(pos)
+   else score.stop()
+   showFrame(pos)
+ }
+ function filmPause(){
+   if(film)project(film.pos===27?0:film.pos,!film.playing)
+ }
+ function suspendFilm(){
+   if(film?.playing)project(film.pos,false)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendFilm()})
+ window.addEventListener('pagehide',suspendFilm)
+ $('music').onclick=()=>{
+   if(!film)return
+   reveal()
+   score.toggle(film.pos,film.playing)
  }
  function lockPage(on){
    for(const el of all('header,footer,.desk,main>.folio'))el.inert=on
@@ -232,10 +250,11 @@ async function inspect(){
    mode='';holdAt=0;spin=false;direction=1;aperture=1;stamp=0;lastFilmAct=-1
    Object.assign(offset,{yaw:0,pitch:0,dx:0,dy:0,zoom:1})
    reveal();lockPage(true)
-   $('reelPlay').focus({preventScroll:true});showFrame(0)
+   $('reelPlay').focus({preventScroll:true});project(0,!document.hidden)
  }
  function leave(){
     if(!film)return
+    score.stop()
     const old=film.saved
     reveal()
     film=null;lastFilmAct=-1
@@ -248,11 +267,9 @@ async function inspect(){
  }
  $('watch').onclick=watch
  $('reelPlay').onclick=filmPause
- $('reelNext').onclick=()=>{if(film){film.playing=true;stamp=0;showFrame(((lastFilmAct+1)%3)*9)}}
+ $('reelNext').onclick=()=>project(((lastFilmAct+1)%3)*9,true)
  $('leave').onclick=leave
- $('reelTime').oninput=e=>{
-   if(film){film.playing=false;showFrame(e.target.valueAsNumber/fps)}
- }
+ $('reelTime').oninput=e=>project(e.target.valueAsNumber/fps,false)
  for(const b of scenery)b.onclick=()=>locationShot(sets.indexOf(b.dataset.set))
  $('fstop').onclick=()=>{aperture=(aperture+1)%3;refreshLook()}
  document.addEventListener('keydown',e=>{
@@ -260,12 +277,12 @@ async function inspect(){
     if(wide&&e.code==='Escape'){e.preventDefault();toggleWide();return}
     if(!film)return
     if(e.code==='Escape'){e.preventDefault();leave()}
-    else if(e.code==='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-      e.preventDefault();$('words').click()
+    else if((e.code==='KeyC'||e.code==='KeyM')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      e.preventDefault();$(e.code==='KeyM'?'music':'words').click()
     }
     else if(e.code==='Space'&&!e.repeat&&e.target.localName!=='button'){e.preventDefault();filmPause()}
     else if((e.code==='ArrowRight'||e.code==='ArrowLeft')&&e.target.type!=='range'){
-      e.preventDefault();film.playing=false;showFrame(film.pos+(e.code==='ArrowRight'?1:-1)/fps)
+      e.preventDefault();project((Math.round(film.pos*fps)+(e.code==='ArrowRight'?1:-1))/fps,false)
     }
  })
 
@@ -504,7 +521,7 @@ async function inspect(){
     const scale=capture?Math.min(2880,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))/longSide:Math.min(2,Math.max(1.66,devicePixelRatio||1),1920/longSide)
     const w=Math.max(2,Math.round(canvas.clientWidth*scale)),h=Math.max(2,Math.round(canvas.clientHeight*scale))
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    const art=film?direct(lastFilmAct,time,w/h):setId?composition(setId,view,focus,w/h,elapsed,offset):null
+    const art=film?direct(lastFilmAct,elapsed-9*lastFilmAct,w/h):setId?composition(setId,view,focus,w/h,elapsed,offset):null
     const [yaw,pitch,size,x,y,z,dist=0,frame='']=art?.shot||lens(p)
     const contact=[0,0,1,0]
     // Hold enough horizontal space for the fingers on portrait screens.
@@ -642,7 +659,7 @@ async function inspect(){
     if(!stamp||dirty||dt>.029){
       stamp=now
       if(film){
-        if(film.playing)showFrame(film.pos+dt)
+        if(film.playing)showFrame(score.read())
       }else{
         if(running)elapsed+=dt*speed
         step(dt)
@@ -663,7 +680,7 @@ async function inspect(){
  stage.setAttribute('ready','')
  document.querySelectorAll('.desk button,.desk input').forEach(b=>b.disabled=false)
  $('back').disabled=!lit()||!sample()?.open
- document.querySelectorAll('.art button').forEach(b=>b.disabled=false)
+ document.querySelectorAll('.art button').forEach(b=>{if(b.id!=='music')b.disabled=false})
  scenery.forEach((b,i)=>{b.disabled=!readySets[i]})
  $('watch').disabled=readySets.includes(false)
  if(!setId&&first)report('布景载入失败，已切换至棚拍。')
@@ -672,11 +689,11 @@ async function inspect(){
  const resize=new ResizeObserver(()=>{dirty=true})
  resize.observe(stage);resize.observe(canvas)
  new IntersectionObserver(([x])=>{seen=x.isIntersecting;dirty=true;stamp=0}).observe(stage)
- canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();suspendFilm()})
  canvas.addEventListener('webglcontextrestored',()=>location.reload())
  requestAnimationFrame(tick)
 }
-document.querySelectorAll('.hero button,.desk input').forEach(b=>b.disabled=true)
+document.querySelectorAll('.hero button:not(#music),.desk input').forEach(b=>b.disabled=true)
 inspect().catch(err=>{
  console.error(err)
  $('stage').classList.add('unavailable')

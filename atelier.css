@@ -522,3 +522,22 @@ html:has(#letterpress[open]){overflow:hidden}
  .reel-head strong{white-space:nowrap}
  .reel-head>div{gap:10px}
 }
+
+/* Sound follows the film only. Keep the browser's unmute action in reach. */
+.screening #music{min-height:36px;justify-content:center}
+#music[aria-pressed=true] .mute{display:none}
+.screening #music[aria-pressed=false]{color:#bfada1}
+#music .mute{stroke-width:2}
+.screening #music.locked{color:#ffbe81}
+#music:disabled{cursor:default}
+@media(max-width:590px){
+  .screening #music{min-width:28px}
+  #music:not(.locked) span{display:none}
+  #music.locked svg{display:none}
+}
+@media(max-width:360px){.reel-tail{gap:8px}}
+@media(prefers-reduced-motion:no-preference){
+  #stage.quiet .screening:has(#music.locked){opacity:1}
+  #stage.quiet .screening:has(#music.locked) :is(.reel-head,.reel-tail>:not(#music)){opacity:0}
+  #stage.projecting.quiet:has(#music.locked) #music{cursor:pointer}
+}

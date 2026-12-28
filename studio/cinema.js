@@ -224,13 +224,13 @@ void main(){
        vec4 mark=textureLod(subtitle,st+vec2(0.,.5),ink.y);
        if(ink.w==1.){
          // Slash "off", then write "through" and expose the translation.
-         float slash=smoothstep(.115,.331,ink.z);
-         float hand=smoothstep(.334,.807,ink.z);
+         float slash=smoothstep(.235,.47,ink.z);
+         float hand=smoothstep(.523,.855,ink.z);
          if(pt.y<.38)mark*=smoothstep(.0,.024,mix(.50,.90,hand)-pt.x);
          else if(pt.y<.625)mark*=smoothstep(.0,.024,mix(.53,.74,slash)-pt.x);
          else mark*=smoothstep(.44,.69,ink.z);
        }else if(ink.w==2.){
-         float pen=mix(.25,.84,smoothstep(.74,1.48,ink.z));
+         float pen=mix(.25,.84,smoothstep(.68,1.55,ink.z));
          mark*=smoothstep(.0,.042,pen-pt.x);
        }else{
          mark*=smoothstep(.482,.772,ink.z);
