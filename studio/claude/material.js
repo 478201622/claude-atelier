@@ -17,6 +17,11 @@ uniform mat4 clipFromActor;
 uniform bool skirt;
 uniform vec4 seat,knee;
 uniform vec4 hem;
+uniform vec3 mantle;
+vec3 swing(vec3 p,vec3 axis,float a){
+  float c=cos(a);
+  return c*p+sin(a)*cross(axis,p)+(1.-c)*dot(axis,p)*axis;
+}
 layout(std140) uniform JointPalette { mat4 deform[160]; };
 centroid out vec3 n,p,ws,formN;
 centroid out vec3 ink;
@@ -56,6 +61,31 @@ void main(){
     vec3 tail=vec3(side,-.049-.124*end,2.*forward-1.);
     vec3 shape=mix(cap,tail,drop);
     formN=mat3(skin)*shape;
+  }
+  // The cape, stitched trim and sunflower have matching blends between
+  // chest and upper arm. Linear skinning pinches the cloth into the sleeve
+  // on a high throw. Sweep it around the shoulder instead, keeping the
+  // collar fixed and letting the front hem ride up over the arm.
+  if(mantle.z>0. && pos.y>1.218 && pos.x<-.045 && (kind==70||kind==71||kind==78||kind==80)){
+    float a=dot(vec4(equal(joints,vec4(mantle.x))),weights);
+    float b=dot(vec4(equal(joints,vec4(mantle.y))),weights);
+    if(a>0. && b>0.){
+      mat4 chest=deform[int(mantle.x)],arm=deform[int(mantle.y)];
+      mat3 rel=mat3(arm)*transpose(mat3(chest));
+      vec3 axis=vec3(rel[1].z-rel[2].y,rel[2].x-rel[0].z,rel[0].y-rel[1].x);
+      float theta=acos(clamp(.5*(rel[0].x+rel[1].y+rel[2].z-1.),-1.,1.));
+      vec3 pivot=vec3(-.10974,1.37683,-.00275);
+      float k=mantle.z*smoothstep(.54,1.27,theta);
+      float front=smoothstep(-.039,.056,pos.z);
+      float follow=smoothstep(.065,.144,-pos.x+.037*front);
+      float f=mix(b,follow*mix(.28,.988,front),.87);
+      axis=axis*inversesqrt(max(dot(axis,axis),1.e-7));
+      vec3 cape=mat3(chest)*(pos-pivot);
+      vec3 anchor=(((1.-f)*chest+f*arm)*vec4(pivot,1.)).xyz;
+      vec3 q=anchor+swing(cape,axis,theta*f);
+      world=mix(world,q,k);
+      N=mix(N,swing(mat3(chest)*normal,axis,theta*f),k);
+    }
   }
   if(kind==50){
     // Ground the broad back and palm on their anatomical plane. The
@@ -162,6 +192,8 @@ uniform mediump int kind;
 uniform bool collarCloth,linearOut;
 uniform vec3 rake,jewel,moonDir,portraitKey;
 uniform vec4 lightCue,micro;
+uniform vec3 mantle;
+uniform mat4 dart;
 const float PI=3.141592654;
 centroid in vec3 ws;
 uniform highp sampler2D silkGrain;
@@ -627,7 +659,27 @@ void main(){
   if(kind==41)c*=vec3(.803,.868,.926);
   if(kind==43)c*=.68;
   if(hair)c*=vec3(1.296,1.218,1.159);
+  vec3 paint=c;
   c=onSet(c,N,W,ws,occ,face||vault,hair,eye,metal);
+  if(rig==3&&kind>=50&&kind<=55&&mantle.z>0.){
+    // Intersect the incoming moonlight with the folded wing in its own
+    // coordinate frame. The shadow falls away as the fingertips open.
+    vec3 from=(ws-dart[3].xyz)*mat3(dart);
+    vec3 ray=R*mat3(dart);
+    float reach=(.037-from.y)/max(.1,ray.y);
+    vec2 hit=from.xz+ray.xz*reach;
+    float feather=.008+.11*abs(reach);
+    float halfWing=(.114-hit.y)*.38;
+    float covers=(1.-smoothstep(-feather,feather,abs(hit.x)-halfWing))*
+                 smoothstep(-.084-feather,-.084+feather,hit.y);
+    covers*=smoothstep(.06,.47,ray.y)*smoothstep(-.012,.016,reach)*(1.-smoothstep(.076,.219,reach));
+    // Keep the cool edge, but preserve the ink and warm halftones when
+    // the hand comes between the lens and the moon.
+    float exposure=smoothstep(1.26,1.50,ws.y);
+    vec3 scatter=paint*vec3(.592,.568,.704);
+    c=mix(c,scatter,.39*exposure+.37*covers);
+    c*=1.-covers*vec3(.23,.33,.295);
+  }
   if(softHair>0.){
     float line=1.-smoothstep(.075,.452,dot(lockNormal,W));
     float overlap=line*(.3+.7*smoothstep(.28,.71,k));

@@ -7,6 +7,15 @@ import {rigid,transform as mul} from '../pilot.js'
 const {sin,cos,PI}=Math
 const rad=PI/180, names=['Thumb','Index','Middle','Ring','Little']
 const poses={
+ // The fold sits between the distal pads, 40 mm across the right palm.
+ glider:[
+   [0,0,0,-62,-17,39.8],
+   [78,-23,-31,-18,-14,-12],
+   [30,96,58,6,3,1],
+   [42,98,55,-2,-1,-2],
+   [49,97,54,-2,-2,-2],
+   [60,86,52,-5,-5,-3]
+ ],
  book:[
    [25.651,-5.397,0.228,-48.261,-130.257,21.838],
    [50.031,-4.293,-2.559,17.895,-7.092,-11.031],
@@ -79,7 +88,16 @@ export function hold(matrix,id,left=false,loose=0,follow=0,extend=0){
    const d=rows[j+1]
    let bend=0
    hand.dirs[names[j]]=d.slice(0,3).map((angle,i)=>{
-     if(id==='slip'||id==='corner'){
+     if(id==='glider'){
+       // Release the thumb and index first, then let each finger unfurl.
+       // Peel the thumb off the keel before extending the index. Simply
+       // opening all three hinges together would swing it through the thumb.
+       const ramp=(a,b)=>{const x=Math.min(1,Math.max(0,(loose[j]-a)/(b-a)));return x*x*(3-2*x)}
+       const f=ramp(j<2?.35:0,1)
+       if(j<2)angle+=([[86,-7,-28],[13,106,71]][j][i]-angle)*ramp(0,.34)
+       const relaxed=[[45,-11,-8],[1,12,4],[1,14,7],[3,19,8],[6,24,12]]
+       angle+=(relaxed[j][i]-angle)*f
+     }else if(id==='slip'||id==='corner'){
        if(!j)angle+=loose*[6,2,3][i]
        else if(j===1)angle-=loose*[6,12,4][i]+extend*[15,58,21][i]
        else if(id==='corner'){

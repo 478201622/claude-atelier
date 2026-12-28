@@ -1,6 +1,7 @@
 import {creditedPNG} from './studio/still.js'
 import {sets,titles,lamps,presets,illumination,projector} from './studio/cinema.js'
-import {composition,direct,gesture,acts} from './studio/sequence.js'
+import {composition,direct,gesture,acts,storyPage} from './studio/sequence.js'
+import {cueAt,manuscript} from './studio/poem.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
@@ -86,6 +87,52 @@ async function inspect(){
  for(const k of ['pointermove','pointerdown','focusin'])stage.addEventListener(k,reveal)
  stage.addEventListener('keydown',reveal)
  canvas.addEventListener('click',()=>{if(film)filmPause()})
+ // Open the actual fourteen lines after the last frame. The proofreader's
+ // copy and the writer's unfinished draft are two states of the same leaf.
+ const paper=$('letterpress')
+ manuscript.slice(0,-1).forEach((line,n)=>{
+    const p=document.createElement('p')
+    if(n===12){
+      const [before,after]=line.split('送')
+      const correction=document.createElement('span')
+      correction.className='correction'
+      correction.textContent='送'
+      p.append(before,correction,after)
+    }else if(n===0){
+      const [before,after]=line.split('永远')
+      const circle=document.createElement('span')
+      circle.className='circle'
+      circle.textContent='永远'
+      p.append(before,circle,after)
+    }else p.textContent=line
+    $(n<8?'recto':'verso').append(p)
+ })
+ function annotated(on){
+    paper.classList.toggle('draft',!on)
+    mark($('inkProof'),on)
+    set('inkProof',on?'对照原稿':'查看回信')
+    set('lastLine',on?manuscript[13]:'')
+    paper.querySelector('.correction').setAttribute('aria-label',on?'送，改作陪':'送')
+ }
+ $('readPoem').onclick=()=>{
+    annotated(true)
+    paper.showModal()
+    paper.scrollTop=0
+ }
+ $('inkProof').onclick=()=>annotated(paper.classList.contains('draft'))
+ $('fold').onclick=()=>paper.close()
+ paper.onclick=e=>{
+    if(e.target!==paper)return
+    const r=paper.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)paper.close()
+ }
+ let words=true
+ $('words').onclick=()=>{
+   words=!words
+   mark($('words'),words)
+   set('words',words?'字幕 开':'字幕 关')
+   reveal();dirty=true
+ }
  function showFrame(pos){
    if(!film)return
    const total=film.pos=clamp(pos,0,27)
@@ -101,6 +148,7 @@ async function inspect(){
    time=total-9*act
    elapsed=total
    if(total===27)film.playing=false
+   $('readPoem').hidden=total!==27
    stage.classList.toggle('quiet',film.playing&&performance.now()-lastControl>2350)
    set('reelPlay',total===27?'重播':film.playing?'暂停':'继续')
    set('reelCounter',clockText(total)+' / 00:27')
@@ -182,9 +230,13 @@ async function inspect(){
  for(const b of scenery)b.onclick=()=>locationShot(sets.indexOf(b.dataset.set))
  $('fstop').onclick=()=>{aperture=(aperture+1)%3;refreshLook()}
  document.addEventListener('keydown',e=>{
+    if(paper.open)return
     if(wide&&e.code==='Escape'){e.preventDefault();toggleWide();return}
     if(!film)return
     if(e.code==='Escape'){e.preventDefault();leave()}
+    else if(e.code==='KeyC'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      e.preventDefault();$('words').click()
+    }
     else if(e.code==='Space'&&!e.repeat&&e.target.localName!=='button'){e.preventDefault();filmPause()}
     else if((e.code==='ArrowRight'||e.code==='ArrowLeft')&&e.target.type!=='range'){
       e.preventDefault();film.playing=false;showFrame(film.pos+(e.code==='ArrowRight'?1:-1)/fps)
@@ -192,6 +244,7 @@ async function inspect(){
  })
 
  function sample(){
+   if(film)return storyPage(lastFilmAct,time)
    if(!lit())return null
    const speed=readingTime[use],changing=!book()&&mode==='next'
    const open=changing?1:clamp(Math.min(time-.64,8.31-time)/speed.open)
@@ -384,7 +437,7 @@ async function inspect(){
    return [10,13,.242,-.08,.031,0,.329,'paper']
  }
  function render(capture=false,transparent=false){
-    const p=sample(),theta=time*(2*PI/duration),clock=6.17+1.05*sin(theta)+.18*sin(2*theta)
+    const p=sample(),theta=time*(2*PI/duration),clock=film?elapsed+5.73:6.17+1.05*sin(theta)+.18*sin(2*theta)
     const hero={gait:{time:p||mood==='still'?clock:studies[mood][0],phase:.12,amount:0,run:0,travel:true},yaw:0,p:[0,0,1.136]}
     hero.recital=groundPose(hero.gait)
     const recital=visitorPose(hero,'claude','free',use)
@@ -408,7 +461,7 @@ async function inspect(){
     const [yaw,pitch,size,x,y,z,dist=0,frame='']=art?.shot||lens(p)
     const contact=[0,0,1,0]
     // Hold enough horizontal space for the fingers on portrait screens.
-    const filmWidth=frame==='home'||art?.insert ? .94 : .745
+    const filmWidth=art?.safeWidth??.745
     const aspect=film ? filmWidth : view==='face'?.804:view==='hands'?1.114:view==='paper'?1.116:view==='detail'?.988:.677
     const span=size*offset.zoom*Math.max(1,aspect*h/w)
     const a=(yaw+offset.yaw)*rad,b=clamp(pitch+offset.pitch,-89,89)*rad
@@ -446,8 +499,9 @@ async function inspect(){
     gl.viewport(0,0,w,h)
     gl.clearColor(0,0,0,0)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100,hairPaint:comb.valueAsNumber/100})
-    if(art&&!transparent)printer.develop({...art,set:setId,seconds:elapsed,aperture,contact,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
+    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,lookAtLens:!!film,blink:recital.blink,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100,hairPaint:comb.valueAsNumber/100})
+    if(art&&!transparent)printer.develop({...art,set:setId,seconds:elapsed,aperture,contact,
+      cue:film&&words&&!capture?cueAt(elapsed):null,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
  }
 
  for(const bar of [ink,wash,comb])bar.oninput=()=>{syncPaint(bar);dirty=true}
@@ -467,9 +521,10 @@ async function inspect(){
    button.disabled=true
    try{
      render(true,transparent)
-     const frame=sceneFrame()
+     const frame=film?Math.round(fps*film.pos):sceneFrame()
+     const prop=film&&lastFilmAct===2?'reply':use
      const id=transparent?'':sets[setId]
-     const file='Claude_v21_'+(id?id+'_':'')+use+'_'+(film?'film':view)+'_'+frame+'f.png'
+     const file='Claude_v21_'+(id?id+'_':'')+prop+'_'+(film?'film':view)+'_'+frame+'f.png'
      const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
      if(!blob)throw Error('Empty PNG')
      const a=document.createElement('a')

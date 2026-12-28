@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Atelier · 书页与来信</title>
-<meta name="description" content="从落日站台到月下灯庭，放映三幕实时短片。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。">
+<meta name="description" content="放映实时短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。">
 <meta name="author" content="夏茵之梦">
 <meta name="theme-color" content="#f7f2e8">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Atelier · 书页与来信">
 <meta property="og:image" content="https://478201622.github.io/claude-atelier/assets/cover.jpg">
-<meta property="og:description" content="在海边站台拆开一封信，在雨夜的灯下读诗。三幕实时短片与可互动的 3D 模型。">
+<meta property="og:description" content="诗里空了一行，来信请她亲自作答。三幕实时短片与可互动的 3D 模型。">
 <meta property="og:url" content="https://478201622.github.io/claude-atelier/">
 <link rel="canonical" href="https://478201622.github.io/claude-atelier/">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@
 <div class="screening" hidden id="screening">
   <div class="reel-head">
     <p><span id="reelNumber">01 / 03</span><strong id="reelTitle">夕照站台</strong></p>
-    <div><button id="reelSave">保存剧照</button><button id="leave" aria-label="退出放映">退出 <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+    <div><button id="readPoem" aria-haspopup="dialog" hidden>读全诗</button><button id="words" aria-pressed="true" aria-keyshortcuts="C" title="C 显示或隐藏短片字幕，保存剧照时自动隐藏">字幕 开</button><button id="reelSave">保存剧照</button><button id="leave" aria-label="退出放映">退出 <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
   </div>
   <div class="reel-tail">
     <button id="reelPlay">暂停</button>
@@ -55,11 +55,32 @@
     <button id="reelNext">下一幕 <svg viewBox="0 0 24 24"><path d="M4 5L15 12 4 19ZM19 5v14"/></svg></button>
   </div>
 </div>
+<dialog id="letterpress" aria-labelledby="poemName">
+  <div class="pages">
+    <article>
+      <div class="imprint"><span>21 : 17</span><span>二号站台</span></div>
+      <h2 id="poemName">末班车</h2>
+      <div id="recto"></div>
+    </article>
+    <article>
+      <div class="imprint"><span>续页</span>
+        <button id="fold" autofocus aria-label="合上诗稿，返回片尾">合上 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+      </div>
+      <div id="verso"></div>
+      <div class="postscript">
+        <span aria-hidden="true">XIV</span>
+        <p id="lastLine"></p>
+        <em>Claude</em>
+      </div>
+    </article>
+  </div>
+  <button id="inkProof" aria-pressed="true">对照原稿</button>
+</dialog>
 <div id="loading" role="status">正在准备三维预览…</div>
 </section>
 <section class="desk">
 <div class="signature"><h1>Claude</h1>
- <button id="watch" title="连续放映三幕，按 Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映短片 <small>27 s</small></button>
+ <button id="watch" title="放映《第十四行》，按 Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
 </div>
 <div class="sets" role="group" aria-label="更换布景和光线，保留人物动作">
  <button data-set="station" aria-pressed="true" class="on"><img src="./assets/station.webp" alt="">夕照站台</button>
@@ -83,7 +104,7 @@
 <div class="paints">
 <div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="80" step="1"><output for="wash" id="washValue">80%</output></div>
 <div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="75" step="1"><output for="ink" id="inkValue">75%</output></div>
-<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="75" step="1"><output for="comb" id="combValue">75%</output></div>
+<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="100" step="1"><output for="comb" id="combValue">100%</output></div>
 </div>
 </div>
 <div class="paper">

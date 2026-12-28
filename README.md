@@ -4,15 +4,17 @@
 
 **[打开三维演示](https://478201622.github.io/claude-atelier/)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v21)　·　[署名与许可](LICENSE.md)**
 
-[放映 27 秒短片](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
+[放映《第十四行》 · 27 秒](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
 
-在夕阳里拆开一封信，在雨夜的窗前翻过书页，最后在月光下回头。短片用网页里的同一套模型和骨骼实时演出。点击画面可以暂停，拖动进度条看细节，按 Esc 回到放映前的机位。短片为无声演示。系统开启「减少动态效果」时，请手动点「放映短片」。
+原创短片《第十四行》里，Claude 收到一首待校的诗。最后一行空着，寄信人想读一句她自己的话。短片用网页里的同一套模型和骨骼实时演出。点击画面可以暂停，拖动进度条看细节，按 Esc 回到放映前的机位。短片为无声演示。
+
+字幕默认开启，可在放映时按 C 切换，保存剧照会自动隐藏。放映结束点「读全诗」可对照原稿与回信。系统开启「减少动态效果」时，请手动点「放映《第十四行》」。
 
 ### 自己取景
 
 - 选一张布景，人物和纸张的灯光随场景切换。也能单独换灯、切景深。选「宽幕」进入取景模式，拖动旋转、右键平移、滚轮缩放。
 - 选「诗集」或「信封」，用「捏页」「抽信」等按钮停在手部特写。选「空手」可切换神情。面部平涂默认 80%，手部默认 75%。
-- 布景灯光下「发束柔化」默认 75%，调到 0% 可对照原来的发束明暗。三幕短片和存图沿用当前值，棚拍灯光保留原材质。
+- 布景灯光下「发束柔化」默认 100%，调到 0% 可对照原来的发束明暗。三幕短片和存图沿用当前值，棚拍灯光保留原材质。
 - 「剧照」保存带布景的 PNG，「透明」保存透明背景的人物和道具。素色棚拍的「存图」也导出透明背景。长边最高 2880 像素。
 
 布景由 Blender 分机位预渲染，人物、书信、灯光、景深、雨痕与花瓣由 WebGL 2 实时绘制。可绕人物取景，布景采用固定视角。灯庭远景改编自 [月读漫游](https://yachiyo.hk/roam/)，© 2026 redchenk，随附 [MIT 许可](assets/moon-LICENSE.txt)。

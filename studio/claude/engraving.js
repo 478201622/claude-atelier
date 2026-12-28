@@ -1,10 +1,11 @@
+import {manuscript,request} from '../poem.js'
 import {editions} from './library.js'
 
 // Typeset the small edition once. All lettering and ornaments are drawn
 // into the same atlas for the front, back, inner leaves and the stationery.
 const edge=512
 const serif='"Yu Mincho","MS Mincho","Songti SC",SimSun,serif'
-export function printAtlas(){
+export function printAtlas(script=false){
  const paper=document.createElement('canvas')
  paper.width=paper.height=edge*4
  const g=paper.getContext('2d')
@@ -134,5 +135,74 @@ export function printAtlas(){
    g.beginPath();g.arc(256,256,225,0,Math.PI*2);g.lineWidth=11;g.strokeStyle='#ffbaa0';g.stroke()
    rays(256,256,174,'#ffc280')
  })
+ // This print run belongs to the film alone. The viewer's reading
+ // selection still uses the three books/letters above.
+ if(script){
+   const red='#a7361c',ink='#3b221f',gilt='#b9763e'
+   const spread=(id,paint)=>panel(id,'#fff4d9',()=>{
+     rule('#d19857',2.4,23,17,466,478)
+     corners(gilt,.67)
+     paint()
+   })
+   spread(4,()=>{
+     letter('寄   给   校   稿   人',256,112,22,red)
+     g.save();g.scale(1,.6);rays(256,320,58,red);g.restore()
+     letter('末 班 车',256,281,62,ink)
+     letter('I    —    XII',256,369,25,red,'Georgia,serif')
+   })
+   spread(7,()=>{
+     for(let i=0;i<12;i++){
+       const y=78+29*i+13*Math.floor(i/4)
+       letter(manuscript[i],256,y,24,ink,serif,379)
+     }
+     g.strokeStyle=red;g.lineWidth=2.2
+     g.beginPath();g.ellipse(332,78,37,15,-.06,0,2*Math.PI);g.stroke()
+   })
+   spread(5,()=>{
+     // Counter the tall leaf aspect in the over-shoulder insert.
+     g.save();g.translate(256,0);g.scale(1.53,1)
+     letter('XIII',0,94,34,red,'Georgia,serif')
+     letter('末班车要开了，',5,197,35,ink)
+     letter('你来送我一程吗？',4,253,35,ink)
+     letter('21 : 17    /    02',0,407,21,gilt,'Georgia,serif')
+     g.restore()
+     line(red,4.5,[158,279],[213,276])
+   })
+   spread(8,()=>{
+     g.save();g.translate(256,0);g.scale(1.53,1)
+     letter('XIV',0,94,34,red,'Georgia,serif')
+     letter('Claude',54,311,28,gilt,'Georgia,serif')
+     g.restore()
+     line(gilt,1.4,[78,252],[434,252])
+     g.save();g.scale(1,.6);rays(256,703,32,red);g.restore()
+   })
+   // The fourteenth line travels in the same envelope paper. The fold
+   // exposes the number and the signature before it leaves her fingers.
+   panel(14,'#fff2dc',()=>{
+     line(gilt,7,[0,42],[512,42]);line(red,12,[0,64],[512,64])
+     g.save();g.scale(.218,1)
+     for(const x of [294,2054]){
+       letter('XIV',x,211,187,red,'Georgia,serif')
+       line(gilt,6,[x-148,319],[x+148,319])
+     }
+     g.fillStyle=ink;g.font='italic 133px Georgia,serif'
+     g.fillText('Claude',761,176)
+     g.restore()
+   })
+   panel(12,'#fff6e4',()=>{
+     rule('#c59051',2.6,13,18,486,476)
+     rule('#c59051',1,18,26,476,460)
+     g.save();g.translate(105,0);g.scale(.605,1)
+     letter('Claude,',0,113,56,ink,'Georgia,serif')
+     g.restore()
+     // The letter is 1.70 times wider than tall.
+     g.save();g.translate(256,0);g.scale(.62,1)
+     letter(request[0],0,231,58,ink,serif,697)
+     letter(request[1],0,319,58,ink,serif,697)
+     g.restore()
+     g.save();g.scale(.59,1);rays(716,427,31,red);g.restore()
+     line(gilt,2,[302,427],[382,427])
+   })
+ }
  return paper
 }

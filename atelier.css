@@ -426,3 +426,72 @@ body.showing{overflow:hidden;background:#0b090c}
  #stage.quiet .screening{opacity:0}
  #stage.projecting.quiet,#stage.projecting.quiet #portrait{cursor:none}
 }
+
+/* The last spread of the book, at reading size. */
+.screening #readPoem{color:#ffbe81;border-bottom:1px solid #d78550;padding-block:3px}
+.screening #words[aria-pressed=false]{color:#b8a799}
+#letterpress{
+  --red:#b04124;--rule:#c89c64;
+  margin:auto;padding:0;border:0;max-width:none;width:min(92vw,906px);
+  max-height:94svh;background:#f8edd9;color:#422a20;font:clamp(16px,1.9vw,20px)/1.97 var(--serif);
+  box-shadow:0 12px 56px #0e0b15bb;overscroll-behavior:contain
+}
+#letterpress::backdrop{background:#100e19b8;backdrop-filter:blur(7px)}
+.pages{display:grid;grid-template-columns:1fr 1fr}
+.pages article{
+  padding:2.1em clamp(28px,4.45vw,55px) 3.5em;
+  background:linear-gradient(to left,#64300825,transparent 9%),linear-gradient(119deg,#fff7e9,#f7e7d0);
+  outline:1px solid #cd985ea1;outline-offset:-.78em
+}
+.pages article+article{
+  background:linear-gradient(to right,#4720032b,transparent 10%),linear-gradient(61deg,#faefd9,#fff6e5)
+}
+.imprint{display:flex;align-items:center;justify-content:space-between;
+  font:14px/1.3 var(--serif);color:#a05031;letter-spacing:.16em;
+  padding:.4em 0 .8em;border-bottom:1px solid var(--rule)
+}
+#fold{display:flex;align-items:center;gap:8px;letter-spacing:.12em}
+#fold svg{width:16px;height:16px}
+#poemName{font:1.75em var(--serif);letter-spacing:.18em;margin:.84em 0 .77em}
+#verso{padding-top:1.83em}
+.pages p:nth-child(5){margin-top:.97em}
+#verso p:nth-child(5){margin-top:1.72em}
+.circle,.correction{position:relative}
+.circle:before{content:'';position:absolute;inset:-.14em -.24em;transform:rotate(-7deg);border:1.6px solid #b73a24d9;border-radius:52% 49% 42% 53%}
+#letterpress:not(.draft) .correction:before{
+  content:'';position:absolute;width:1.27em;height:2px;background:var(--red);
+  left:-.15em;top:52%;transform:rotate(-19deg)
+}
+#letterpress:not(.draft) .correction:after{
+  content:'陪';position:absolute;top:-1.12em;left:.19em;transform:rotate(-8deg);font:1.16em KaiTi,STKaiti,serif;
+  color:var(--red)
+}
+.postscript{margin-top:1.45em;color:var(--red);text-align:center}
+.postscript>span{display:flex;align-items:center;gap:15px;font:15px Georgia,serif;letter-spacing:.14em;color:#a45d33}
+.postscript>span:before,.postscript>span:after{content:'';flex:1;height:1px;background:var(--rule)}
+.postscript em{display:block;text-align:right;margin-top:.3em;font:italic 1.43em Georgia,serif}
+#lastLine{min-height:1.66em;line-height:1.66;margin-top:.6em;font:1.26em/1.66 KaiTi,STKaiti,serif}
+.draft #lastLine{color:transparent;border-bottom:1px solid var(--rule)}
+.draft .postscript em{visibility:hidden}
+#inkProof{display:block;position:relative;margin:-4.17em clamp(28px,4.45vw,55px) 2.35em auto;
+  color:var(--red);font:15px var(--ui);letter-spacing:.12em;border-bottom:1px solid #bd734584;padding:.3em 0}
+#inkProof:hover,#fold:hover{color:#78240e}
+@media(max-width:748px){
+  #letterpress{width:min(96vw,425px);font-size:clamp(15px,4.5vw,19px)}
+  .pages{grid-template-columns:1fr;position:relative}
+  .pages article{padding:2.1em clamp(21px,7.3vw,39px) 2.5em}
+  .pages article+article{padding-bottom:5em}
+  #inkProof{margin:-4.85em 2em 2.1em auto;
+    background:#fff4de;padding:.6em .8em;border:1px solid var(--rule)}
+  #fold{position:absolute;top:calc(2.1 * clamp(15px,4.5vw,19px) + .4em);right:clamp(21px,7.3vw,39px)}
+  .pages article:first-child .imprint span+span{margin-right:5.66em}
+}
+@media(max-width:590px){
+  .reel-head p span{display:none}
+  .reel-head>div{gap:13px}
+}
+@media(max-width:415px){
+ .reel-head:has(#readPoem:not([hidden])) #words{display:none}
+ .reel-head strong{white-space:nowrap}
+ .reel-head>div{gap:10px}
+}

@@ -1,4 +1,5 @@
 import {shader} from './pilot.js'
+import {lettering,typeset} from './poem.js'
 
 // Each set has a 16:9, 2880px Cycles plate. Keep a single WebGL2 context
 // and the original anti-aliased transparent character pass. Read its resolved
@@ -14,7 +15,9 @@ void main(){
 
 const lens=`
 in vec2 uv;
-uniform sampler2D scenery,player;
+uniform sampler2D scenery,player,subtitle;
+uniform vec4 caption;
+uniform vec4 ink; // opacity, mip, seconds within cue, second-layer effect
 uniform vec4 crop;
 uniform vec4 focus; // coc radius in plate pixels, view aspect, elapsed seconds, fade
 uniform float rack;
@@ -210,6 +213,32 @@ void main(){
  c+=vec3(.022,.026,.047)*(1.-smoothstep(.0,.511,luminance(c)));
  float grain=noise21(floor(gl_FragCoord.xy)+mod(floor(focus.z*17.),127.));
  c+=(grain-.5)*.015;
+ // Composite the type using its own mip footprint. The lower half of
+ // the atlas holds the proof mark, the signature or the marginal note.
+ if(ink.x>0.){
+   vec2 pt=(screen-caption.xy)/caption.zw+.5;
+   if(all(greaterThanEqual(pt,vec2(0.)))&&all(lessThanEqual(pt,vec2(1.)))){
+     vec2 st=vec2(pt.x,pt.y*(ink.w==0.?1.:.5));
+     vec4 glyph=textureLod(subtitle,st,ink.y);
+     if(ink.w>0.){
+       vec4 mark=textureLod(subtitle,st+vec2(0.,.5),ink.y);
+       if(ink.w==1.){
+         float across=smoothstep(.175,.342,ink.z);
+         float along=smoothstep(.375,.662,ink.z);
+         float written=smoothstep(.0,.023,mix(.176,.457,across)-pt.x);
+         if(pt.y<.43)written*=smoothstep(.0,.038,along-.74*pt.x-pt.y+.195);
+         mark*=written;
+       }else if(ink.w==2.){
+         float pen=mix(.25,.84,smoothstep(.74,1.48,ink.z));
+         mark*=smoothstep(.0,.042,pen-pt.x);
+       }else{
+         mark*=smoothstep(.482,.772,ink.z);
+       }
+       glyph=mark+glyph*(1.-mark.a);
+     }
+     c=mix(c,c*(1.-glyph.a)+glyph.rgb,ink.x);
+   }
+ }
  result=vec4(c*focus.w,1.);
 }
 `
@@ -312,7 +341,7 @@ function makeSampler(g,source){
 export function projector(g) {
   const print=shader(g,screen,lens)
   const dust=shader(g,drift,pollen)
-  let actor=null,w=0,h=0
+  let actor=null,w=0,h=0,type=null,page=null
   const backdrops=new Map()
   const {TEXTURE_2D:T}=g
   function use(id){
@@ -328,7 +357,7 @@ export function projector(g) {
     backdrops.set(id,map)
     return true
   }
-  function develop({set,seconds,aperture,blur,drift,contact,rack=0,fade=1,insert=false,floor=false}){
+  function develop({set,seconds,aperture,blur,drift,contact,rack=0,fade=1,insert=false,floor=false,cue=null}){
     if(!set||!use(set))return
     const plate=set===2&&insert&&use(4)?4:floor&&use(set+4)?set+4:set
     g.activeTexture(g.TEXTURE0)
@@ -350,6 +379,26 @@ export function projector(g) {
     g.useProgram(p)
     g.uniform1i(u.scenery,4)
     g.uniform1i(u.player,0)
+    if(cue){
+      g.activeTexture(g.TEXTURE5)
+      if(cue.id!==page){
+        const premultiplied=g.getParameter(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL)
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+        if(type)g.deleteTexture(type)
+        type=makeSampler(g,typeset(cue))
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,premultiplied)
+        page=cue.id
+      }
+      g.bindTexture(T,type)
+      const bounds=lettering(cue,ratio)
+      g.uniform1i(u.subtitle,5)
+      g.uniform4fv(u.caption,bounds)
+      g.uniform4f(u.ink,cue.alpha,Math.max(0,Math.log2(1536/(w*bounds[2]))),cue.clock,cue.layer)
+      g.activeTexture(g.TEXTURE4)
+    }else{
+      g.uniform1i(u.subtitle,4)
+      g.uniform4f(u.ink,0,0,0,0)
+    }
     g.uniform1i(u.scene,plate>4?set:plate)
     g.uniform1i(u.floorShot,plate>4?1:0)
     const k=ratio/(16/9), scale=.976-drift.push
@@ -378,6 +427,7 @@ export function projector(g) {
       g.disable(g.BLEND)
     }
     g.bindTexture(T,null)
+    if(cue){g.activeTexture(g.TEXTURE5);g.bindTexture(T,null)}
     g.activeTexture(g.TEXTURE0)
     g.bindTexture(T,null)
     g.depthMask(true)

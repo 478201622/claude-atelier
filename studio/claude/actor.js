@@ -80,6 +80,8 @@ function build(g,info,images,data,start){
     g.vertexAttribPointer(slot,n,type,norm,stride,at)
   }
   const update=puppet(info.bones,info.hands)
+  const slot=name=>info.bones.find(b=>b.name===name).id
+  const chest=slot('Chest'),throwArm=slot('UpperArm.R')
   let positions,normals,block
   try{
     g.bindVertexArray(vao)
@@ -165,7 +167,7 @@ function build(g,info,images,data,start){
     g.uniform3fv(u.eye,eye)
     g.uniform1f(u.handPaint,o.handPaint??.75)
     g.uniform1f(u.facePaint,o.facePaint??.80)
-    g.uniform1f(u.hairPaint,o.hairPaint??.75)
+    g.uniform1f(u.hairPaint,o.hairPaint??1)
     // Key direction contains a broad camera fill and a lower warm lamp.
     const study=o.studyLight
     expose(g,u,s.lighting)
@@ -180,6 +182,8 @@ function build(g,info,images,data,start){
     else g.uniform4f(u.lightCue,1.04,.94,.758,jewel[3])
     g.uniform3f(u.jewel,jewel[0],jewel[1],jewel[2])
     g.uniform4fv(u.micro,micro)
+    g.uniform3f(u.mantle,chest,throwArm,key.folio?.plane?1:0)
+    if(key.folio?.plane)g.uniformMatrix4fv(u.dart,false,key.folio.plane)
     g.uniform4fv(u.seat,seat);g.uniform4fv(u.knee,knee);g.uniform4fv(u.hem,hem)
     g.uniform1i(u.linearOut,o.linear||o.cel?1:0)
     for(let i=0;i<textures.length;i++){

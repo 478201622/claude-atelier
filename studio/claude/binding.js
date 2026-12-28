@@ -22,6 +22,13 @@ function pageContact(leaf,curl,reach,gap,extend){
 
 export function bindVolume(state,chest,time,pace=0,sit=0){
  const {kind,open:o,turn:t}=state
+ // Shift a held spread or a letter as one rigid assembly. Both IK goals
+ // follow the very same transform, including the grip on the envelope.
+ if(state.motion){
+   const [x,y,z,rx,ry,rz]=state.motion
+   const h=kind==='letter'?1.236:1.28,depth=kind==='letter'?.227:.202
+   chest=at(at(chest,x,h+y,depth+z,rx,ry,rz),0,-h,-depth)
+ }
  const u=smooth(o),arch=sin(u*PI)
  const breath=.0033*sin(time*1.87),sway=.0084*sin(time*2.4+.60)
  const shift=Math.min(1,pace)*sin(time*8.15)

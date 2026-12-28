@@ -4,6 +4,7 @@
 import {rigid,transform as mul,identity} from '../pilot.js'
 import {restPitch} from '../gait.js'
 import {bindVolume} from './binding.js'
+import {reply} from './reply.js'
 
 const S=.00192,I4=identity(),O=[0,0,0]
 const axisAngles=(a=0,b=0,c=0)=>rigid(O,a,b,c)
@@ -175,12 +176,13 @@ function reachHand(ctx,lr,anchors,rest,skin){
  const d=dir(w,a.base),palm=proj(a.palm,d)
  // Use the stance weight shared by breathing, footfall and landing.
  // Held props and interaction anchors retain their authored targets.
- const occupied=folio||gun||grasp||grip.left||grip.right||o.handItem||o.seatItem||o.catchAt
+ const occupied=(folio&&folio.kind!=='plane')||gun||grasp||grip.left||grip.right||o.handItem||o.seatItem||o.catchAt
  const engaged=Math.max(take.seated||0,take.ladder?.weight||0,j?.brace||0,o.palmLight?.weight||0)
  // In the photo booth a gesture can be added after the idle stance.
  // Fade the correction on the same interval as the walking driver.
  const freeWeight=Math.min(sat(take.relaxed||0),1-rise(0,.32,o.gestureWeight||0))
- const idle=occupied?0:freeWeight*(1-sat(engaged))
+ const balance=lr==='L'&&take.acting?.act===2?take.acting.balance:0
+ const idle=occupied?0:freeWeight*(1-sat(engaged))*(1-balance)
  let hand,wrist,facing,guide,contact=null
  if(grasp||gun){
     let rod
@@ -267,6 +269,12 @@ function reachHand(ctx,lr,anchors,rest,skin){
       pull(rest*(1-lean),lap,unit([-s*.57,-.136,.8]),palmDown)
       const ground=o.supportY??(hip[1]-.11)
       pull(rest*lean,[.21*s,ground+.036,hip[2]-.269],unit([s*.63,-.051,-.78]),[0,-1,0])
+    }
+    if(balance){
+      const power=take.acting.extension
+      const target=vec(torso,[.275+.114*power,1.005+.174*power,.034-.182*power])
+      pull(balance,target,unit(turnVec(torso,[.43+.59*power,-.71,-.22-.61*power])),turnVec(torso,[-.81,-.52,-.23]))
+      guide=turnVec(torso,[.45,-.84,-.51])
     }
     const camera=o.handItem?.id==='instant_cam'&&s>0?o.handItem:null
     if(page?.weight){
@@ -360,10 +368,14 @@ function reachHand(ctx,lr,anchors,rest,skin){
    const teaPole=turnVec(torso,[s*.32,-1,.28])
    bend=mix3(bend,proj(teaPole,along),o.seatItem.opacity)
  }
- if(idle) bend=mix3(bend,proj(turnVec(torso,[-s*.016,0,-1]),along),idle)
+ if(idle) bend=mix3(bend,proj(turnVec(torso,[-s*.016,0,-1]),along),idle*(1-(page?.weight||0)))
  const elbow=hinge(shoulder,wrist,bend,l1,l2)
+ if(balance){
+    const aim=turnVec(hand,d)
+    hand=mul(arc(aim,unit(mix3(aim,dir(elbow,wrist),.72*balance))),hand)
+ }
  if(page?.weight){
-    const relax=Math.max(page.relax||0,3.3*page.weight*(1-page.weight))
+    const relax=Math.max(page.relax||0,(page.throwing?5.4:3.3)*page.weight*(1-page.weight))
     if(relax>0){
       const axis=turnVec(hand,d)
       hand=mul(arc(axis,unit(mix3(axis,dir(elbow,wrist),.555*relax))),hand)
@@ -406,12 +418,19 @@ function animateFace(o,take){
  // without continually lifting the lip corners or brightening the cheeks.
  const signal=sat(take.smile||0)
  const study=o.folio&&!o.lookAtLens?rise(.06,.68,o.folio.open):0
- const smile=(.052*signal+.325*rise(.34,1,signal))*(1-puff)*(1-.61*study)
- const lips=o.aperture??(speak?.15+.54*Math.abs(sin(13.76*t+.35*sin(5*t))):0)
+ const smile=take.acting?.smile??(.052*signal+.325*rise(.34,1,signal))*(1-puff)*(1-.61*study)
+ const lips=take.acting?.breath??o.aperture??(speak?.15+.54*Math.abs(sin(13.76*t+.35*sin(5*t))):0)
  const values={Blink:blink,Smile:smile,LipSmile:smile*.814,Alert:sat((brows[0]+brows[1])*.41),
    BrowSkew:brows[0]-brows[1],BrowIn:sat(.045*study-brows[0]-brows[1]),LookX:clip(iris[0]*248,-.87,.87),
    LookZ:clip(iris[1]*255,-.69,.67),Nod:sat((head.x||0)*2.5),
    Frown:puff*.44,Firm:.032*study+puff*.46,Press:puff*.76,MouthOpen:lips*.55,AA:lips*sat(.36+.26*sin(8.62*t)),OU:lips*sat(.41*cos(10*t))}
+ if(take.acting){
+    const {look,lift,alert,think,breath}=take.acting
+    Object.assign(values,{LookX:look,LookZ:lift,Alert:alert,BrowSkew:-.317*think-.128*alert,
+      LipSmile:smile*1.12,
+      BrowIn:.186*think,Press:.374*think,Firm:.274*think,
+      MouthOpen:.64*breath,AA:.2*breath,OU:.42*breath})
+ }
  if(o.palmLight&&!o.lookAtLens){
    const {p,weight}=o.palmLight
    const down=rise(.105,.308,p)*(1-rise(.568,.716,p))
@@ -491,14 +510,15 @@ export function puppet(bones,anchors){
    skin.Pelvis=pivot
    skin.Spine=locate(axisAngles((upper.x||0)*.69,upper.y,upper.z),hingePoint,hip)
    skin.Chest=torso
-   const folio=o.folio?bindVolume(o.folio,torso,t,sat(o.speed||0),seat):null
+   const acting=take.acting
+   const folio=acting?.act===2?reply(acting.t):o.folio?bindVolume(o.folio,torso,t,sat(o.speed||0),seat):null
    const neck=rest('Neck')
    const tilt=axisAngles((look.x||0)*.42,(look.y||0)*.38,(look.z||0)*.36)
    skin['MCH.Neck']=mul(torso,locate(tilt,neck))
    const hPivot=rest('Head')
    const target=vec(skin['MCH.Neck'],hPivot)
    let head=skin['MCH.Head']=locate(read('Head'),hPivot,target)
-   if(folio&&!o.lookAtLens){
+   if(folio&&folio.kind!=='plane'&&!o.lookAtLens){
      // Lead the fingertips with the eyes. Follow the corner across the
      // gutter, or lift the gaze with the slip as it clears the pocket.
      const book=folio.kind==='book'
@@ -566,7 +586,11 @@ export function puppet(bones,anchors){
        const phase=2.73*(t-i*.145+side*.071),wave=sin(phase)*.018+sin(phase*1.7)*.007
        const wind=front?-push*.13+(i===2?.068:i===3?-.055:0)*seat:push*(i===1?.45:i===2?.38:.27)
        const sway=.67*wave-(o.bank||0)*.087+(front?side*seat*(i===2?.081:.019):0)
-       const turn=axisAngles(wind+.44*wave,(flow.y||0)*.10,sway+side*push*(front?.042:.032))
+       // A delayed bend passes down the lengths after the shoulders turn.
+       const drag=acting?acting.trail[i-1]:0
+       const lift=acting?acting.liftHair[i-1]:0
+       const turn=axisAngles(wind+.44*wave+(front?-.17:.86)*lift,(flow.y||0)*.10+.35*drag,
+         sway+side*push*(front?.042:.032)+drag*(front?-.27:1))
        mat=mul(mat,locate(turn,rootOf(b.G)))
      }else if(id.startsWith('MCH.Skirt')){
        const high=id.includes('01'),panel=id.includes('Front')?-1:id.includes('Back')?1:0
@@ -574,7 +598,7 @@ export function puppet(bones,anchors){
        const flare=panel<0?-.40*riseFront-.22*seat:panel>0?.32*riseRear+.093*push:0
        const alpha=flare*(high?.85:.22)+wave-(upper.x||0)*(high?.17:0)
        const width=panel===0?.108*seat+.071*riseFront:.031*seat
-       mat=mul(mat,locate(axisAngles(alpha,-.07*(upper.y||0),side*width+wave*.48),rootOf(b.G)))
+       mat=mul(mat,locate(axisAngles(alpha,-.07*(upper.y||0)+.48*(acting?.trail[high?0:2]||0),side*width+wave*.48),rootOf(b.G)))
      }else if(id.startsWith('Earring.')){
        mat=mul(mat,locate(axisAngles(-(look.x||0)+.054*sin(3.1*t),0,-(look.z||0)+.038*sin(t*3.8+side)),rootOf(b.G)))
      }

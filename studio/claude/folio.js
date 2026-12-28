@@ -149,6 +149,41 @@ export function bindery(){
    quad(pt(i-.20,.003),pt(i,.014),pt(i+.20,.003),pt(i,.002),'#c77328',2)
  }
  end('paper')
+
+ // Two faces of the crease and a pair of dihedral wings. Trim, folds and
+ // the same twelve-petal monogram as the letter sit in the paper's plane.
+ for(const sign of [-1,1]){
+    const p=(x,y,z)=>[sign*x*.001,y*.001,z*.001]
+    const nose=p(.34,34,114),tail=p(6.4,35,-74)
+    const edge=p(.45,-6,-71),corner=p(.28,-6,10)
+    const fold=p(1,34,31),tip=p(74,45,-80),heel=p(68,43,-87)
+    // Align the postmark in material space, so it stays on the keel
+    // through the pinch, the release and both sides of the bank.
+    const mark=pt=>[(pt[2]+.074)/.188,(.035-pt[1])/.041]
+    tri(nose,tail,edge,'#fff7ec',0,14,mark(nose),mark(tail),mark(edge))
+    tri(nose,edge,corner,'#fff7ec',0,14,mark(nose),mark(edge),mark(corner))
+    tri(nose,fold,corner,'#fff3e2')
+    tri(nose,tail,tip,'#ffeed9')
+    tri(tail,tip,heel,'#f6d5ae')
+    const at=(a,b,u)=>a.map((v,k)=>v+(b[k]-v)*u)
+    const wing=(u,v,h=.00029)=>{
+      const q=at(at(nose,tail,u),at(nose,tip,u),v)
+      q[1]+=h
+      return q
+    }
+    // A narrow postal border along the leading edge and a folded tip.
+    for(const side of [-1,1]){
+      const c=(u,v,h=1)=>wing(u,v,.00034*side*h)
+      quad(c(.12,.897),c(.12,1),c(1,1),c(1,.897),'#bd4b25')
+      quad(c(.21,.824),c(.21,.862),c(1,.862),c(1,.824),leaf,2)
+      tri(c(0,0),c(.68,.22),c(1,.015),'#fae0bc')
+      const motif=(j,r)=>c(.798+cos(j*PI/6)*r*.073,.497+sin(j*PI/6)*r*.24,1.7)
+      for(let i=0;i<12;i++)quad(motif(i-.36,.36),motif(i,1),motif(i+.36,.36),motif(i,.09),'#d06026')
+    }
+    tri(heel,tip,p(78,56,-86),'#bd582d')
+    tri(nose,p(.34,34,88),p(.34,25,90),leaf,2)
+ }
+ end('plane')
  return {values:new Float32Array(values),batches}
 }
 
@@ -183,7 +218,7 @@ flat in int matKind,printId;
 layout(location=0) out vec4 frag;
 layout(location=1) out vec4 pilotMark;
 uniform vec3 eye;
-uniform bool linearOut;
+uniform bool linearOut,script;
 uniform sampler2D pages;
 uniform int first,second,note;
 uniform vec4 pads[30];
@@ -218,6 +253,7 @@ void main(){
   if(id==7)id+=second;
   if(id==12)id+=note;
   vec2 printUV=uv;
+  if(script&&id==14&&local.x>0.)printUV.x=1.-uv.x;
   if(matKind==5){
     // From the reader's right to the left. The verso of the turning leaf
     // carries the next title. Both words and margins have a front side.
@@ -248,6 +284,10 @@ void main(){
   // for the finger touching the opposite side.
   c*=1.-paperShadow(n)*vec3(.48,.59,.635);
   c=onSet(c,n,look,P,1.,false,false,false,foil);
+  if(script&&((id>=4&&id<=9)||id==12||id==14)){
+    // Backlight through the thin manuscript preserves the ink contrast.
+    c+=pow(base,vec3(2.2))*vec3(.33,.245,.167)*(id==12?1.:.52);
+  }
   frag=vec4(linearOut?c:pow(c,vec3(.454545)),1.);
   pilotMark=vec4(0.,1.,0.,1.);
 }
@@ -255,7 +295,9 @@ void main(){
 // Both halves meet at the same crease. Compress the round back as the
 // volume opens so no leather or gilt rings run down the middle of a page.
 export function paperParts(q,draw){
- if(q.kind==='book'){
+ if(q.kind==='plane'){
+   draw('plane',q.plane)
+ }else if(q.kind==='book'){
    draw('front',q.front);draw('back',q.back)
    draw('mark',q.back)
    const open=(PI-.61)*q.fold,r=.5*open
@@ -278,7 +320,7 @@ export function paperParts(q,draw){
 export function stationery(g){
  const {p,u}=shader(g,vs,fs)
  const {values,batches}=bindery()
- const vao=g.createVertexArray(),buffer=g.createBuffer(),tex=g.createTexture()
+ const vao=g.createVertexArray(),buffer=g.createBuffer(),editions=[]
  g.bindVertexArray(vao)
  g.bindBuffer(g.ARRAY_BUFFER,buffer);g.bufferData(g.ARRAY_BUFFER,values,g.STATIC_DRAW)
  let offset=0
@@ -286,16 +328,18 @@ export function stationery(g){
    g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,48,offset);offset+=n*4
  }
  g.bindVertexArray(null)
- g.activeTexture(g.TEXTURE0)
- const old=g.getParameter(g.TEXTURE_BINDING_2D)
- g.bindTexture(g.TEXTURE_2D,tex)
- g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,printAtlas())
- g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
- g.generateMipmap(g.TEXTURE_2D)
- g.bindTexture(g.TEXTURE_2D,old)
  function paint(clipFromActor,eye,linear,q,lighting){
    g.useProgram(p)
-   g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tex);g.activeTexture(g.TEXTURE0)
+   const film=!!q.script||q.kind==='plane',index=film?1:0
+   g.activeTexture(g.TEXTURE1)
+   if(!editions[index]){
+     editions[index]=g.createTexture()
+     g.bindTexture(g.TEXTURE_2D,editions[index])
+     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,printAtlas(film))
+     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
+     g.generateMipmap(g.TEXTURE_2D)
+   }else g.bindTexture(g.TEXTURE_2D,editions[index])
+   g.activeTexture(g.TEXTURE0);g.uniform1i(u.script,index)
    g.uniformMatrix4fv(u.vp,false,clipFromActor);g.uniform3fv(u.eye,eye)
    g.uniform1i(u.linearOut,linear);g.uniform1i(u.pages,1)
    expose(g,u,lighting)
@@ -310,5 +354,5 @@ export function stationery(g){
    paperParts(q,draw)
    g.bindVertexArray(null)
  }
- return {paint,dispose(){g.deleteTexture(tex);g.deleteBuffer(buffer);g.deleteVertexArray(vao);g.deleteProgram(p)}}
+ return {paint,dispose(){editions.forEach(tex=>g.deleteTexture(tex));g.deleteBuffer(buffer);g.deleteVertexArray(vao);g.deleteProgram(p)}}
 }
