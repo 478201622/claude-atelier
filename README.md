@@ -2,11 +2,9 @@
 
 [![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg)](https://478201622.github.io/claude-atelier/)
 
-角色原案 [ZipZipPipe](https://www.bilibili.com/opus/1233069202138464289)　·　3D 改编、绑定与动作 [夏茵之梦](https://github.com/478201622)
-
 **[打开三维演示](https://478201622.github.io/claude-atelier/)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v21)　·　[署名与许可](LICENSE.md)**
 
-旋转人物，换一盏灯，翻开诗集或拆一封信。选「捏页」「抽信」可以停在手部特写，拖动时间轴逐帧查看。选「空手」可切换表情和视角。用「存图」可保存透明背景的 PNG。
+旋转人物，换一盏灯，翻开诗集或拆一封信。选「捏页」「抽信」可以停在手部特写，拖动时间轴逐帧查看。选「空手」可切换表情和视角。面部平涂默认 80%，手部默认 75%，可用滑杆分别调整。用「存图」可保存透明背景的 PNG。
 
 ## 下载
 
@@ -17,7 +15,7 @@
 | [Claude_Atelier_v21.blend](https://github.com/478201622/claude-atelier/releases/download/v21/Claude_Atelier_v21.blend) · 68.3 MB | 造型母版，编辑五官、材质、手型与骨架 |
 | [Claude_Atelier_v21.glb](https://github.com/478201622/claude-atelier/releases/download/v21/Claude_Atelier_v21.glb) · 150.7 MB | 基础模型，绑定和形态键，可另配动作 |
 
-[独立离线网页](https://github.com/478201622/claude-atelier/releases/download/v21/Claude_Atelier_v21.html) 可在支持 WebGL 2 的现代浏览器中直接打开。模型和离线网页放在 [Releases](https://github.com/478201622/claude-atelier/releases/tag/v21)。GitHub 自动生成的 Source code 压缩包包含在线查看器源码与网页用模型数据。
+[独立离线网页 21.1](https://github.com/478201622/claude-atelier/releases/download/v21/Claude_Atelier_viewer_v21.1.html) 可在支持 WebGL 2 的现代浏览器中直接打开。模型和离线网页放在 [Releases](https://github.com/478201622/claude-atelier/releases/tag/v21)。GitHub 自动生成的 Source code 压缩包包含在线查看器源码与网页用模型数据。
 
 ## 在 Blender 里查看
 
@@ -39,8 +37,6 @@ GLB 使用 glTF 2.0，含 160 个关节。动作版提供三个独立的 9 秒�
 
 ## 署名
 
-《Claude Atelier》v21 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-可非商业使用、修改与分享。公开改编成果请注明改动、保留原案与三维改编者署名并以相同方式共享。许可范围见 [LICENSE.md](LICENSE.md)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
-
-**English** · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [Editable Blender projects and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v21). Original character by ZipZipPipe. 3D adaptation, rig and animation by 夏茵之梦. Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [Editable Blender projects and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v21). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).

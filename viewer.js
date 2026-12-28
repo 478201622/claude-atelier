@@ -2,6 +2,14 @@ import {creditedPNG} from './studio/still.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
+const ink=$('ink'),wash=$('wash')
+function syncPaint(bar){
+  const amount=bar.value+'%'
+  $(bar.id+'Value').value=amount
+  bar.style.setProperty('--frac',amount)
+}
+// Read the defaults from the sliders before loading the model.
+for(const bar of [ink,wash])syncPaint(bar)
 async function inspect(){
  const [{pilotDraw,identity,matrix},{visitorPose},{groundPose},{readClaude},{editions,readingTime}]=await Promise.all(
   ['pilot.js','stance.js','gait.js','claude/actor.js','claude/library.js'].map(m=>import('./studio/'+m)))
@@ -23,7 +31,7 @@ async function inspect(){
  const outline={book:[['持书',.23,'spine'],['托底',2.64,'support'],['捏页',3.9,'pinch'],['松手',4.17,'flick']],
    letter:[['启封',1.593,'wax'],['捏纸',2.47,'grasp'],['抽信',2.91,'draw'],['纸背',2.825,'rear']],
    free:[['正面',1,'front'],['侧脸',.721,'profile'],['垂手',0,'rest'],['后发',1.21,'locks'],['指尖',2.22,'hang']]}
- let use='book',view='bust',focus='',keyLight=0,handPaint=1,facePaint=1,speed=1
+ let use='book',view='bust',focus='',keyLight=0,speed=1
  let mood='still'
  const studies={still:[1.35,'平视'],pensive:[3.73,'思索'],speaking:[1.35,'说话'],knowing:[4.82,'会意']}
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,dirty=true,spin=false
@@ -153,8 +161,6 @@ async function inspect(){
    $('timeline').style.setProperty('--frac',(100*time/duration).toFixed(3)+'%')
    $('timeline').setAttribute('aria-valuetext',time.toFixed(2)+' 秒，'+state())
    set('camera','F '+String(sceneFrame()).padStart(3,'0')+'   /   '+['棚光','夕照','月光'][keyLight])
-   set('inkValue',Math.round(handPaint*100)+'%')
-   set('washValue',Math.round(facePaint*100)+'%')
    for(const el of all('[data-cue]'))mark(el,el.dataset.cue===focus&&Math.abs(time-outline[use].find(q=>q[2]===el.dataset.cue)[1])<.034)
    const signature=[use,p?.reading,!!p?.open,p?.open===1].join(' ')
    if(signature===previous)return
@@ -265,20 +271,11 @@ async function inspect(){
     gl.viewport(0,0,w,h)
     gl.clearColor(0,0,0,0)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint,facePaint})
+    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100})
  }
 
+ for(const bar of [ink,wash])bar.oninput=()=>{syncPaint(bar);dirty=true}
  $('timeline').oninput=e=>{seek(Number(e.target.value)/fps)}
- for(const id of ['ink','wash']){
-   const bar=$(id)
-   bar.oninput=()=>{
-     const v=bar.valueAsNumber/100
-     if(id==='ink')handPaint=v
-     else facePaint=v
-     bar.style.setProperty('--frac',bar.value+'%');dirty=true
-   }
-   bar.oninput()
- }
  $('lumi').onclick=()=>{
    keyLight=(keyLight+1)%3
    set('lightName',['棚光','夕照','月光'][keyLight]);dirty=true

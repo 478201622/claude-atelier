@@ -498,17 +498,21 @@ void main(){
     float depth=.61*shadow+.39*turn;
     vec3 fill=mix(vec3(1.),.66*key+.48*sky,.237);
     vec3 porcelain=base*fill*vec3(1.156,1.29,1.351);
+    // Ease the grazing line where the thumb folds into the palm.
+    // Keep separate silhouettes and nail edges at the fingertips.
+    float web=0.;
     if(kind==50){
       vec3 hand=vec3(-abs(p.x)+.2358,p.y-.9501,p.z-.0735);
       float u=dot(hand,vec3(-.275084,-.952805,.128419));
       float v=dot(hand,vec3(.568076,-.053321,.821247));
+      web=smoothstep(.003,.023,v)*(1.-smoothstep(.053,.084,u))*smoothstep(.005,.023,u);
       float tip=smoothstep(.085,.137,u)+.74*smoothstep(.032,.041,v)*smoothstep(.067,.089,u);
       float joint=exp(-square((u-.065)/.012));
       porcelain*=1.+vec3(.045,-.036,-.04)*(.816*tip+.521*joint);
     }
     porcelain*=1.-vec3(.158,.313,.299)*depth;
     porcelain*=1.-vec3(.195,.316,.323)*occluded;
-    float density=.429+.08*occluded+.055*shadow;
+    float density=(.429+.08*occluded+.055*shadow)*(1.-.54*web);
     porcelain*=1.-vec3(.78,1.27,1.13)*density*rimInk;
     porcelain+=max(0.,tilt-.962)*vec3(.47,.38,.32);
     if(kind==51)porcelain*=vec3(1.044,1.011,1.083);

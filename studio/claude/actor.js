@@ -162,8 +162,8 @@ function build(g,info,images,data,start){
     const view=transform(s.VP,model)
     g.uniformMatrix4fv(u.clipFromActor,false,view)
     g.uniform3fv(u.eye,eye)
-    g.uniform1f(u.handPaint,o.handPaint??1)
-    g.uniform1f(u.facePaint,o.facePaint??1)
+    g.uniform1f(u.handPaint,o.handPaint??.75)
+    g.uniform1f(u.facePaint,o.facePaint??.80)
     // Key direction contains a broad camera fill and a lower warm lamp.
     const study=o.studyLight
     const keyDir=unit(study===1?[-.817,.38,.525]:study===2?[.69,.286,-.58]:

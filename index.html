@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Atelier · 书页与来信 | 夏茵之梦</title>
-<meta name="description" content="夏茵之梦制作的 Claude 娘同人 3D 模型。旋转观察，翻开诗集或拆信，下载可编辑的 Blender 工程与 GLB。角色原案 ZipZipPipe。">
+<title>Claude Atelier · 书页与来信</title>
+<meta name="description" content="Claude 娘同人 3D 模型。旋转观察，翻开诗集或拆信，下载可编辑的 Blender 工程与 GLB。">
 <meta name="author" content="夏茵之梦">
 <meta name="theme-color" content="#f7f2e8">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Atelier · 书页与来信">
 <meta property="og:image" content="https://478201622.github.io/claude-atelier/assets/cover.jpg">
-<meta property="og:description" content="角色原案 ZipZipPipe · 3D 改编 夏茵之梦。翻阅诗集，拆开来信，下载可编辑模型。">
+<meta property="og:description" content="旋转观察 Claude 的神情与手势，翻开诗集，拆一封信。可下载 Blender 工程与 GLB。">
 <meta property="og:url" content="https://478201622.github.io/claude-atelier/">
 <link rel="canonical" href="https://478201622.github.io/claude-atelier/">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
@@ -42,7 +42,6 @@
 </section>
 <section class="desk">
 <div class="signature"><h1>Claude</h1><span class="edition">Nº 21</span></div>
-<p class="artists"><span>角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289" target="_blank" rel="noopener">ZipZipPipe</a></span><span>3D 改编 <a href="https://github.com/478201622" target="_blank" rel="noopener">夏茵之梦</a></span></p>
 <p class="subtitle">拖动旋转 · 右键平移 · 滚轮缩放 · 选动作停帧</p>
 <div class="held" id="gear" aria-label="选择手持物">
 <button data-use="book"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-2v15q4-1 10 2 6-3 10-2V4q-5-1-10 2v15"/></svg>诗集</button>
@@ -57,8 +56,8 @@
 <input type="range" id="timeline" aria-label="动作时间，拖动即暂停" min="0" max="270" value="0" step="1">
 <div id="cues" aria-label="动作停帧特写"></div>
 <div class="paints">
-<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="100" step="1"><output for="wash" id="washValue">100%</output></div>
-<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="100" step="1"><output for="ink" id="inkValue">100%</output></div>
+<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="80" step="1"><output for="wash" id="washValue">80%</output></div>
+<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="75" step="1"><output for="ink" id="inkValue">75%</output></div>
 </div>
 </div>
 <div class="paper">
@@ -99,12 +98,12 @@
 <section class="folio" id="credit" aria-labelledby="credit-title">
 <div class="section-title"><h2 id="credit-title"><i>03</i> 署名与许可</h2><a href="https://github.com/478201622/claude-atelier/blob/main/LICENSE.md">完整说明 ↗</a></div>
 <p class="creditline">角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　<span>3D 改编、绑定与动作 <a href="https://github.com/478201622">夏茵之梦</a></span></p>
-<p class="intro">请保留两方署名，限非商业使用。模型中本项目可授权的部分采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请附上来源与许可链接，注明改动，并以相同许可分享改编作品。</p>
+<p class="intro">仅限非商业使用。三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请保留两方署名、附来源和许可链接，注明改动并以相同许可共享。</p>
 <div class="credit-actions"><button id="copyCredit" hidden>复制署名</button><span role="status" id="result"></span></div>
-<textarea id="creditText" hidden readonly aria-label="可复制的完整署名">《Claude Atelier》v21 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/</textarea>
+<textarea id="creditText" hidden readonly aria-label="可复制的完整署名"></textarea>
 </section>
 </main>
-<footer><span>Claude Atelier · 夏茵之梦　/　独立同人作品，由 Blender 与 AI 辅助制作，与 Anthropic 无隶属关系。</span><a href="#home">回到人物 ↑</a></footer>
+<footer><span>独立同人作品，使用 Blender 与 AI 辅助制作，与 Anthropic 无隶属关系。</span><a href="#home">回到人物 ↑</a></footer>
 </div>
 </body>
 </html>
