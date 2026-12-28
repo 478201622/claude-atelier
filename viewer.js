@@ -11,8 +11,8 @@ async function inspect(){
  const nodes=restFrames,parent=[]
  nodes.forEach((n,i)=>{for(const c of n.children||[])parent[c]=i})
  const draw=pilotDraw({nodes,parent})
- const visitor=await readClaude(new URL('./assets/claude-v21.bin',import.meta.url),null,({loaded,total})=>{
-   $('loading').textContent=loaded===total?'正在准备材质…':'载入模型  '+(loaded/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB'
+ const visitor=await readClaude(new URL('./assets/claude-v21.bin',import.meta.url),null,({loaded,done})=>{
+   $('loading').textContent=done?'正在准备材质…':'已载入  '+(loaded/1e6).toFixed(1)+' MB'
  })
  const guest=visitor.bind(gl)
  const {hypot,cos,sin,PI}=Math,rad=PI/180,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))

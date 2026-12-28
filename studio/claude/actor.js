@@ -26,15 +26,19 @@ function lightInHand({p},model,[x,y,z,visible]){
 export async function readClaude(url,signal,onProgress){
   const response=await fetch(url,{signal})
   if(!response.ok)throw Error('Claude 模型加载失败 '+response.status)
-  const total=Number(response.headers.get('Content-Length'))||18228009
-  let loaded=0
+  // Content-Length can describe the CDN transfer before HTTP decoding.
+  let loaded=0,nextNotice=0
   const progress=new TransformStream({transform(chunk,controller){
     loaded+=chunk.byteLength
-    onProgress?.({loaded,total})
+    if(loaded>=nextNotice){
+      onProgress?.({loaded,done:false})
+      nextNotice=loaded+500000
+    }
     controller.enqueue(chunk)
   }})
   const stream=response.body.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'))
   const data=await new Response(stream).arrayBuffer()
+  onProgress?.({loaded,done:true})
   const tag=new DataView(data),start=8+tag.getUint32(4,true)
   if(tag.getUint32(0,true)!==0x3141434d||start>data.byteLength)throw Error('Claude 资源头异常')
   const info=JSON.parse(new TextDecoder().decode(new Uint8Array(data,8,start-8)))
