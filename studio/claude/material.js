@@ -18,7 +18,7 @@ uniform bool skirt;
 uniform vec4 seat,knee;
 uniform vec4 hem;
 layout(std140) uniform JointPalette { mat4 deform[160]; };
-centroid out vec3 n,p,ws;
+centroid out vec3 n,p,ws,formN;
 centroid out vec3 ink;
 centroid out float ao;
 centroid out vec2 uv;
@@ -42,6 +42,21 @@ void main(){
   vec3 world=(skin*vec4(posed,1.)).xyz;
 
   vec3 N=mat3(skin)*normal;
+  // Compute the broad surface in the bind pose, before swinging the hair.
+  // The crown follows one ellipsoid. Below the jaw the curtain fans out
+  // towards the hem, with the front pieces resting on the shoulders.
+  formN=N;
+  if(kind>=11&&kind<=13){
+    float drop=1.-smoothstep(1.429,1.574,pos.y);
+    float end=1.-smoothstep(.91,1.41,pos.y);
+    vec3 cap=vec3(pos.x*10.66,max(-.29,(pos.y-1.593)*6.92),(pos.z+.006)*8.72);
+    float forward=smoothstep(-.029,.052,pos.z);
+    float edge=pos.x/(.123+.055*end);
+    float side=mix(.52*edge+.378*edge*edge*edge,.75*edge,forward);
+    vec3 tail=vec3(side,-.049-.124*end,2.*forward-1.);
+    vec3 shape=mix(cap,tail,drop);
+    formN=mat3(skin)*shape;
+  }
   if(kind==50){
     // Ground the broad back and palm on their anatomical plane. The
     // web and sides of each digit keep their own normals and silhouette.
@@ -135,7 +150,7 @@ void main(){
 }
 `
 export const fragment=`
-centroid in vec3 n,p,ink;
+centroid in vec3 n,p,ink,formN;
 centroid in vec2 uv;
 centroid in float ao;
 layout(location=0) out vec4 frag;
@@ -174,6 +189,24 @@ void main(){
   W=normalize(eye-ws);
   vec3 N=normalize(n);
   if(dot(N,W)<0.)N=-N;
+  // Light the hair as a whole, preserving each strand's true normal for
+  // fibre direction and fine contact lines. This never moves the geometry.
+  vec3 lockNormal=N;
+  float softHair=(kind>=11&&kind<=13&&rig>0)?hairPaint:0.;
+  float insideHair=0.;
+  if(softHair>0.){
+    vec3 form=formN*inversesqrt(max(dot(formN,formN),1.e-6));
+    float front=dot(form,W);
+    // The underside visible behind the jaw receives less bounce.
+    insideHair=(1.-smoothstep(-.77,.015,front))*(1.-smoothstep(1.48,1.598,p.y));
+    // Roll through the tangent without a hard normal flip on turns.
+    form=normalize(form+W*(sqrt(front*front+.034)-front));
+    float crown=smoothstep(1.558,1.696,p.y);
+    float tips=1.-smoothstep(.83,1.26,p.y);
+    float fringe=smoothstep(.02,.077,p.z)*smoothstep(1.512,1.581,p.y);
+    float blend=.807+.125*crown-.085*tips+.046*fringe;
+    N=normalize(mix(N,form,softHair*blend));
+  }
   float k=sat(dot(N,W));
   vec3 L=normalize(rake),R=normalize(moonDir);
   vec3 T=normalize(vec3(-.87,.35,-.64));
@@ -389,7 +422,7 @@ void main(){
     vec3 grain=kind==11?texture(silkParams,uv,.81).rgb:vec3(.5,.51,.073);
     vec2 ux=dFdx(uv),uy=dFdy(uv);
     vec3 axis=(dFdy(ws)*ux.x-dFdx(ws)*uy.x)*sign(ux.x*uy.y-uy.x*ux.y);
-    axis-=N*dot(axis,N);
+    axis-=lockNormal*dot(axis,lockNormal);
     axis=length(axis)>1.e-13?normalize(axis):V;
     // Soft, broken highlights on groups of fibres, with a second low-contrast
     // transmission lobe. Deep auburn at the part and apricot at the fine ends.
@@ -429,7 +462,8 @@ void main(){
     // A narrow apricot reflection breaks along the fibres. It fades out
     // below one pixel, allowing the silhouette to stay stable in motion.
     float cut=smoothstep(.16,.59,fleck+.8*offset+.65*grain.r-.49);
-    float shine=exp(-square((incl+tuft-.028)*9.1))*(.24+.76*cut);
+    float shine=exp(-square((incl+tuft-.028)*(9.1-1.8*softHair)))*(.24+.76*cut);
+    shine*=1.-.51*softHair;
     c+=key*vec3(.312,.232,.141)*shine*(.38+.62*ndl)*mixAO*(.45+.55*fringe);
     // Each broad glint terminates at the combed edge of its lock. The
     // edge softens continuously when the camera is too far to resolve it.
@@ -440,7 +474,7 @@ void main(){
     float aa=.012+min(.19,fwidth(band));
     float slash=(1.-smoothstep(w-aa,w+aa,band))*(1.-smoothstep(.16,.34,shape));
     float luster=(.28+.72*fringe)*(.33+.67*ndl)*mixAO*cut;
-    c+=key*vec3(.324,.233,.164)*slash*luster;
+    c+=key*vec3(.324,.233,.164)*slash*luster*(1.-.64*softHair);
     float occluded=1.-smoothstep(.38,.92,a);
     float edge=1.-smoothstep(.13,.57,k);
     float roots=smoothstep(1.672,1.748,p.y);
@@ -594,6 +628,11 @@ void main(){
   if(kind==43)c*=.68;
   if(hair)c*=vec3(1.296,1.218,1.159);
   c=onSet(c,N,W,ws,occ,face||vault,hair,eye,metal);
+  if(softHair>0.){
+    float line=1.-smoothstep(.075,.452,dot(lockNormal,W));
+    float overlap=line*(.3+.7*smoothstep(.28,.71,k));
+    c*=1.-softHair*(vec3(.25,.39,.32)*overlap+vec3(.558,.546,.47)*insideHair);
+  }
   if(rig>0&&kind==42)c*=vec3(1.46,1.44,1.51);
   vec3 color=film(c);
   // Moon Flight grades character pixels separately from the sea and sky.

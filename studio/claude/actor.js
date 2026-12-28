@@ -165,6 +165,7 @@ function build(g,info,images,data,start){
     g.uniform3fv(u.eye,eye)
     g.uniform1f(u.handPaint,o.handPaint??.75)
     g.uniform1f(u.facePaint,o.facePaint??.80)
+    g.uniform1f(u.hairPaint,o.hairPaint??.75)
     // Key direction contains a broad camera fill and a lower warm lamp.
     const study=o.studyLight
     expose(g,u,s.lighting)

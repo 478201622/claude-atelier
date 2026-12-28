@@ -10,7 +10,7 @@ export function expose(gl, u, light) {
 export const setLight = `
 uniform mediump int rig;
 uniform mat3 gate;
-uniform float practical;
+uniform float practical,hairPaint;
 
 float unitCurve(float v) { return clamp(v,0.,1.); }
 
@@ -25,8 +25,10 @@ vec3 onSet(vec3 surface, vec3 N, vec3 V, vec3 pt, float occlusion,
   float rim=1.-unitCurve(dot(N,V));
   float facing=mix(x,clamp(anchor.x*10.1,-1.,1.),skin||iris?.62:.13);
   float softness=hair?.46:skin?.39:.23;
-  float edge=pow(rim,hair?1.33:1.98);
-  float reflectance=hair?1.26:iris?.057:skin?.64:.45+spec*.49;
+  // Concentrate the hair kick on the silhouette as the locks join up.
+  float softHair=hair?hairPaint:0.;
+  float edge=pow(rim,hair?1.33+.51*softHair:1.98);
+  float reflectance=hair?1.26-.38*softHair:iris?.057:skin?.64:.45+spec*.49;
   float cover=mix(.41,1.,smoothstep(.0,.9,occlusion));
   float sheen=reflectance*cover;
   vec3 fill,key,kicker,pool;
@@ -46,8 +48,9 @@ vec3 onSet(vec3 surface, vec3 N, vec3 V, vec3 pt, float occlusion,
     pool=fill+key*(.114*slit+.45*hit);
     float leak=pow(direct,2.15)*.87+edge*back*.97;
     surface*=pool;
+    leak*=1.-.79*softHair*(1.-edge);
     surface+=kicker*sheen*leak*(.66+.34*practical);
-    if(hair) surface+=vec3(1.,.32,.042)*cover*.49*back*back;
+    if(hair) surface+=vec3(1.,.32,.042)*cover*(.49-.373*softHair)*back*back;
     float edgeCool=unitCurve(.77*x+.12*y-.25*normal.z);
     surface+=vec3(.188,.287,.652)*sheen*edge*edgeCool;
     if(skin) surface+=vec3(.044,.028,.019)*(.38+.62*cover)*smoothstep(-.18,-.03,anchor.y);
@@ -65,7 +68,7 @@ vec3 onSet(vec3 surface, vec3 N, vec3 V, vec3 pt, float occlusion,
     pool=fill+key*(.069+1.005*hit)*fall*practical;
     back=unitCurve(.77*x+.353*y-normal.z*.246);
     surface*=pool;
-    surface+=kicker*sheen*(.831*edge+.411)*back;
+    surface+=kicker*sheen*(.831*edge+.411-.137*softHair)*back;
     surface+=vec3(1.97,.879,.287)*sheen*unitCurve(-x)*(.471*edge+spec*.13)*fall;
   } else {
     // A blue overhead moon to the right and red paper lanterns on the left.
@@ -77,7 +80,7 @@ vec3 onSet(vec3 surface, vec3 N, vec3 V, vec3 pt, float occlusion,
     float amber=smoothstep(-.363,.82,-facing+y*.164)*practical;
     pool=fill+vec3(.684,.279,.123)*amber+key*.609*hit;
     surface*=pool;
-    surface+=kicker*sheen*(.661*edge+.796*back*back)*back;
+    surface+=kicker*sheen*(.661*edge+(.796-.37*softHair)*back*back)*back;
     surface+=vec3(1.27,.37,.091)*sheen*.941*edge*amber;
   }
   if(rig==3 && skin){

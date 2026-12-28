@@ -4,14 +4,14 @@ import {composition,direct,gesture,acts} from './studio/sequence.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
-const ink=$('ink'),wash=$('wash')
+const ink=$('ink'),wash=$('wash'),comb=$('comb')
 function syncPaint(bar){
   const amount=bar.value+'%'
   $(bar.id+'Value').value=amount
   bar.style.setProperty('--frac',amount)
 }
 // Read the defaults from the sliders before loading the model.
-for(const bar of [ink,wash])syncPaint(bar)
+for(const bar of [ink,wash,comb])syncPaint(bar)
 async function inspect(){
  const [{pilotDraw,identity,matrix},{visitorPose},{groundPose},{readClaude},{editions,readingTime}]=await Promise.all(
   ['pilot.js','stance.js','gait.js','claude/actor.js','claude/library.js'].map(m=>import('./studio/'+m)))
@@ -61,6 +61,7 @@ async function inspect(){
    notice=setTimeout(()=>$('loading').classList.remove('warn'),4200)
  }
  function refreshLook(){
+   comb.parentElement.hidden=keyLight<3
    set('wideSet',titles[setId]+' ›')
    set('lightName',lightLabel())
    set('depthName',['深景深','浅景深','柔焦'][aperture])
@@ -445,11 +446,11 @@ async function inspect(){
     gl.viewport(0,0,w,h)
     gl.clearColor(0,0,0,0)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100})
+    draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100,hairPaint:comb.valueAsNumber/100})
     if(art&&!transparent)printer.develop({...art,set:setId,seconds:elapsed,aperture,contact,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
  }
 
- for(const bar of [ink,wash])bar.oninput=()=>{syncPaint(bar);dirty=true}
+ for(const bar of [ink,wash,comb])bar.oninput=()=>{syncPaint(bar);dirty=true}
  $('timeline').oninput=e=>{seek(Number(e.target.value)/fps)}
  $('lumi').onclick=()=>{
    const cycle=setId?[3,4,5,0]:[0,1,2]
