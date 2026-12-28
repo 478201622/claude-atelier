@@ -1,0 +1,43 @@
+# Claude Atelier · 署名与许可
+
+**角色原案**　[ZipZipPipe](https://www.bilibili.com/opus/1233069202138464289) · [《AI娘化》](https://www.pixiv.net/artworks/148186519)
+
+**本版三维改编、材质、绑定、动作与书信道具**　[夏茵之梦](https://github.com/478201622) · [Claude Atelier](https://github.com/478201622/claude-atelier)
+
+## 如何署名
+
+可以直接复制下行，发布修改版时在后面加上改编者和具体改动。
+
+> 《Claude Atelier》v21 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## 角色原案
+
+本项目是根据 ZipZipPipe 的 Claude 娘形象独立制作的三维同人改编。请保留原案署名，限非商业使用。角色使用条件参见 [DICE_LAB 转引的原作者说明](https://github.com/DICE-LAB-SYX/light-equals-one/blob/main/char/NOTICE.md)。原案、原画和相关商标的权利仍归各自权利人。下述许可仅涉及本项目有权许可的创作部分。
+
+## 模型与作品
+
+夏茵之梦将本仓库和 v21 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
+
+- 可以为非商业目的复制、分享和改编。
+- 分享时请适当署名，保留已有署名和权利说明，附上来源与许可链接，并指明是否作过修改。
+- 对外分享改编成果时请按相同许可或兼容许可提供。不得附加限制许可所授自由的法律条款或技术措施。
+
+具体条款见 [CC BY-NC-SA 4.0 法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)。网页查看器的程序代码另计，以上模型许可不授予程序代码的使用许可。
+
+## 制作与参考
+
+使用 Blender、程序化建模与 Codex 辅助制作。造型研究含 AI 辅助生成的对照图。本次改编从平面设计建立三维几何与材质，增加骨骼和表情控制、独立动作与书信互动。角色名称及相关商标用于说明作品来源。此为独立同人项目，与 Anthropic 无隶属或赞助关系。
+
+- [ZipZipPipe 的角色展示](https://www.bilibili.com/opus/1233069202138464289) 为形象原案。
+- [GenderSwapAI 三视图](https://genderswapai.com/zh-CN/ai-gijinka/claude) 和 Sheepylord《海风与来信》的展示画面用于造型与细节参考。
+- [DICE_LAB · light-equals-one](https://github.com/DICE-LAB-SYX/light-equals-one) 用于对比同角色的造型与绑定思路。
+
+这些参考图、第三方模型、动画片段和音轨均未随本项目分发。
+
+## English
+
+**Character design** by [ZipZipPipe](https://www.bilibili.com/opus/1233069202138464289). Credit the designer and keep use non-commercial. See the [attribution and use note quoted by DICE_LAB](https://github.com/DICE-LAB-SYX/light-equals-one/blob/main/char/NOTICE.md).
+
+**3D adaptation, rigging, animation and paper props** by [夏茵之梦](https://github.com/478201622). The licensable creative contributions to the model, materials, textures, rig, weights, morphs, animation, props, original reading texts and renders are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This includes the editable Blender files, the GLB assets and the corresponding web model data. Credit both creators, link to [the project](https://github.com/478201622/claude-atelier) and the license, identify changes, and share adaptations under the same or a compatible license. Non-commercial use only. See the [legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+The license is limited to these contributions. Rights in the original character design, third-party works, trademarks and viewer software remain separate. This is an independent, AI-assisted fan work with no affiliation with or endorsement by Anthropic.
