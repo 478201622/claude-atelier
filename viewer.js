@@ -1,7 +1,7 @@
 import {creditedPNG} from './studio/still.js'
 import {sets,titles,lamps,presets,illumination,projector} from './studio/cinema.js'
 import {composition,direct,gesture,acts,storyPage} from './studio/sequence.js'
-import {cueAt,manuscript} from './studio/poem.js'
+import {cueAt,lastTrain,nightPassage,correction,loadType} from './studio/poem.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
@@ -14,6 +14,7 @@ function syncPaint(bar){
 // Read the defaults from the sliders before loading the model.
 for(const bar of [ink,wash,comb])syncPaint(bar)
 async function inspect(){
+ const typeReady=loadType()
  const [{pilotDraw,identity,matrix},{visitorPose},{groundPose},{readClaude},{editions,readingTime}]=await Promise.all(
   ['pilot.js','stance.js','gait.js','claude/actor.js','claude/library.js'].map(m=>import('./studio/'+m)))
  const stage=$('stage'),canvas=$('portrait')
@@ -25,6 +26,7 @@ async function inspect(){
  const visitor=await readClaude(new URL('./assets/claude-v21.bin',import.meta.url),null,({loaded,done})=>{
    $('loading').textContent=done?'正在准备材质…':'已载入  '+(loaded/1e6).toFixed(1)+' MB'
  })
+ await typeReady
  const guest=visitor.bind(gl)
  const {hypot,cos,sin,PI}=Math,rad=PI/180,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))
  const smooth=x=>clamp(x)**2*(3-2*clamp(x))
@@ -87,40 +89,64 @@ async function inspect(){
  for(const k of ['pointermove','pointerdown','focusin'])stage.addEventListener(k,reveal)
  stage.addEventListener('keydown',reveal)
  canvas.addEventListener('click',()=>{if(film)filmPause()})
- // Open the actual fourteen lines after the last frame. The proofreader's
- // copy and the writer's unfinished draft are two states of the same leaf.
+ // Both poems use this spread. Keep the screen text selectable and the
+ // English/Chinese proof marks anchored to real words, even after reflow.
  const paper=$('letterpress')
- manuscript.slice(0,-1).forEach((line,n)=>{
-    const p=document.createElement('p')
-    if(n===12){
-      const [before,after]=line.split('送')
-      const correction=document.createElement('span')
-      correction.className='correction'
-      correction.textContent='送'
-      p.append(before,correction,after)
-    }else if(n===0){
-      const [before,after]=line.split('永远')
-      const circle=document.createElement('span')
-      circle.className='circle'
-      circle.textContent='永远'
-      p.append(before,circle,after)
-    }else p.textContent=line
-    $(n<8?'recto':'verso').append(p)
- })
+ function typesetVerse(node,pair,number,proof=false){
+    node.replaceChildren()
+    for(const [index,lang] of ['en','zh'].entries()){
+      const run=document.createElement('span')
+      run.lang=lang;run.className=lang
+      const words=pair[index]
+      if(proof&&(number===0||number===12)){
+        const proofing=number===12
+        const [target,revision]=proofing?correction[lang]:[lang==='en'?'evermore':'永远']
+        const [before,after]=words.split(target)
+        const ink=document.createElement('span')
+        ink.className=proofing?'correction':'circle'
+        ink.textContent=target
+        if(proofing)ink.dataset.mark=revision
+        run.append(before,ink,after)
+      }else run.textContent=words
+      node.append(run)
+    }
+ }
  function annotated(on){
     paper.classList.toggle('draft',!on)
     mark($('inkProof'),on)
     set('inkProof',on?'对照原稿':'查看回信')
-    set('lastLine',on?manuscript[13]:'')
-    paper.querySelector('.correction').setAttribute('aria-label',on?'送，改作陪':'送')
+    if(on)typesetVerse($('lastLine'),lastTrain.lines[13],13)
+    else $('lastLine').replaceChildren()
+    for(const ink of paper.querySelectorAll('.correction')){
+      const [word,edit]=correction[ink.parentElement.lang]
+      ink.setAttribute('aria-label',on?word+' → '+edit:word)
+    }
  }
- $('readPoem').onclick=()=>{
-    annotated(true)
+ function openPoem(poem){
+    const proof=poem===lastTrain
+    paper.classList.toggle('reply',proof)
+    paper.classList.remove('draft')
+    set('imprint',proof?'21 : 17':'月  读  星  轨')
+    set('place',proof?'二号站台':'春夜渡口')
+    set('leafTitle',poem.title);set('leafZh',poem.zh)
+    $('recto').replaceChildren();$('verso').replaceChildren()
+    paper.querySelector('.postscript').hidden=!proof
+    poem.lines.forEach((pair,n)=>{
+      if(proof&&n===13)return
+      const p=document.createElement('p')
+      typesetVerse(p,pair,n,proof)
+      $(n<8?'recto':'verso').append(p)
+    })
+    if(proof)annotated(true)
+    else $('lastLine').replaceChildren()
     paper.showModal()
     paper.scrollTop=0
  }
+ $('readPoem').onclick=()=>openPoem(lastTrain)
+ $('readNight').onclick=()=>openPoem(nightPassage)
  $('inkProof').onclick=()=>annotated(paper.classList.contains('draft'))
  $('fold').onclick=()=>paper.close()
+ paper.onclose=()=>{stamp=0}
  paper.onclick=e=>{
     if(e.target!==paper)return
     const r=paper.getBoundingClientRect()
@@ -376,11 +402,22 @@ async function inspect(){
    $('back').disabled=!lit()||!p.open
    set('back',book()?'合书':'收信')
    set('open',!p?'拿起诗集':book()?(p.open===1?'再翻一页':'打开诗集'):(p.open===1?'下一封':'拆开信封'))
-   if(p){
-     const copy=editions[use][p.reading]
+   const copy=p&&editions[use][p.reading]
+   $('readNight').hidden=!copy?.poem
+   $('bodyText').classList.toggle('bilingual',!!copy?.poem)
+   if(copy){
      set('tag',book()?'VERSE   /   '+copy.tag:'LETTER')
      set('index','0'+(p.reading+1)+' / 03')
-     set('heading',copy.title);set('bodyText',copy.text);set('sign',copy.sign?'—— '+copy.sign:copy.note||'')
+     set('heading',copy.title)
+     if(copy.poem){
+       const lines=copy.poem.lines.map((pair,n)=>{
+         const line=document.createElement('span')
+         typesetVerse(line,pair,n)
+         return line
+       })
+       $('bodyText').replaceChildren(...lines)
+     }else set('bodyText',copy.text)
+     set('sign',copy.sign?'—— '+copy.sign:copy.note||'')
    }else{
      set('tag','EXPRESSION');set('heading','神情');set('index','V.21')
      set('bodyText','选「诗集」看她捏住书角，或选「信封」拆开一封信。拖动时间轴可停在任意一帧。');set('sign','')
@@ -453,6 +490,16 @@ async function inspect(){
        if(mood==='speaking')recital.mouth=true
     }
     if(film)gesture(lastFilmAct,time,recital)
+    const cue=film&&words&&!capture?cueAt(elapsed):null
+    if(film&&!capture){
+      let en=cue?[cue.line,cue.extra].filter(Boolean).join(' '):''
+      let zh=cue?.zh||''
+      if(cue?.id==='proof'&&cue.clock>.65){
+        en+=' → '+en.replace(...correction.en)
+        zh+=' → '+zh.replace(...correction.zh)
+      }
+      set('spokenEn',en);set('spokenZh',zh)
+    }
     const longSide=Math.max(1,canvas.clientWidth,canvas.clientHeight)
     const scale=capture?Math.min(2880,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))/longSide:Math.min(2,Math.max(1.66,devicePixelRatio||1),1920/longSide)
     const w=Math.max(2,Math.round(canvas.clientWidth*scale)),h=Math.max(2,Math.round(canvas.clientHeight*scale))
@@ -501,7 +548,7 @@ async function inspect(){
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
     draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,lookAtLens:!!film,blink:recital.blink,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100,hairPaint:comb.valueAsNumber/100})
     if(art&&!transparent)printer.develop({...art,set:setId,seconds:elapsed,aperture,contact,
-      cue:film&&words&&!capture?cueAt(elapsed):null,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
+      cue,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
  }
 
  for(const bar of [ink,wash,comb])bar.oninput=()=>{syncPaint(bar);dirty=true}
@@ -581,7 +628,7 @@ async function inspect(){
  canvas.ondblclick=()=>{if(!film)home()}
  canvas.addEventListener('wheel',e=>{e.preventDefault();if(!film)zoom(Math.exp(.001*e.deltaY))},{passive:false})
  document.addEventListener('keydown',e=>{
-   if(e.defaultPrevented||film||!seen||e.altKey||e.metaKey||e.ctrlKey||e.target.type==='range'||e.target.localName==='video')return
+   if(e.defaultPrevented||film||paper.open||!seen||e.altKey||e.metaKey||e.ctrlKey||e.target.type==='range'||e.target.localName==='video')return
    if(e.code==='Space'&&e.target.localName!=='button'){if(!e.repeat)play(!running);e.preventDefault();return}
    if(e.code==='KeyK'&&!e.repeat){open();e.preventDefault();return}
    if(e.code==='Comma'||e.code==='Period'){seek((Math.round(time*fps)+(e.code==='Comma'?-1:1))/fps);e.preventDefault();return}
@@ -590,7 +637,7 @@ async function inspect(){
    e.preventDefault()
  })
  function tick(now){
-    if(!seen||document.hidden){stamp=0;requestAnimationFrame(tick);return}
+    if(!seen||document.hidden||paper.open){stamp=0;requestAnimationFrame(tick);return}
     const dt=stamp?clamp((now-stamp)*.001,0,.112):0
     if(!stamp||dirty||dt>.029){
       stamp=now
@@ -609,7 +656,7 @@ async function inspect(){
  const startAt=sets.indexOf(query.get('set')||'station')
  const first=startAt<0?1:startAt
  locationShot(readySets[scenery.findIndex(b=>b.dataset.set===sets[first])]?first:0)
- select('free');time=1
+ select('letter');time=.70
  update();render()
  const error=gl.getError()
  if(error)throw Error('WebGL '+error)

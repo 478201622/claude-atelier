@@ -1,9 +1,11 @@
+import {nightPassage} from '../poem.js'
+
 // Original texts for the local festival. The heading, page on the 3D prop
 // and accessible reading copy always use the same entry, including photos.
 export const editions={
  book:[
   {tag:'HAIKU',title:'渡口',text:'春の川\n舟より先に\n花ひとつ',note:'春水上，一瓣樱花比船先靠岸。'},
-  {tag:'SONNET',title:'夜航十四行',text:'桥下的水收下第一盏灯，\n你在桥上拆开第二颗星。\n纸翼擦过晚樱，没惊动风，\n只碰响你袖口的一枚铃。\n我把那声音藏进书脊，\n夹在昨夜和明早之间。\n每翻一页，就有一尾锦鲤\n把月光游成细细的线。\n后来船靠岸，灯市散了，\n潮水替我们抹去脚印。\n你问夜色都去了哪里，\n我听见铃声在纸里回音。\n合上书吧，等第一班渡船，\n我们把这一夜从头读完。'},
+  {tag:'SONNET',title:nightPassage.zh,poem:nightPassage,text:nightPassage.lines.map(([en])=>en).join('\n')},
   {tag:'OPUS',title:'灯笼校对记',text:'摊主请我校对桥上的一排灯笼。\n\n第三盏少了一个点。等我蘸好墨，一只萤火虫恰好落在那里。\n\n我收起笔，给它留了个位置。'}
  ],
  letter:[

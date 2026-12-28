@@ -1,3 +1,7 @@
+:root{
+  --hand:"Atelier Script","Monotype Corsiva","Apple Chancery",cursive;
+  --verse:"Atelier Text",Georgia,"Times New Roman",serif
+}
 :root{--ivory:#f7f2e8;--sepia:#382820;--print:#514039;--copper:#a44925;--gold:#ddab62;--line:#d4c4b0;--serif:Georgia,"Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif;--ui:"Segoe UI","Microsoft YaHei",sans-serif;--mono:Consolas,"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--sepia);font:15px/1.65 var(--ui)}html{scroll-behavior:smooth;scroll-padding-top:12px}
 a,button{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:0;transition:.2s;color:inherit}
@@ -241,7 +245,7 @@ footer{font-size:13px;color:#705547}
 #watch svg{width:13px;height:13px}
 .signature{align-items:center}
 .desk{padding:clamp(17px,2.45vh,28px) clamp(20px,2.48vw,36px);min-width:0}
-.signature h1{font-size:clamp(46px,4.3vw,65px)}
+.signature h1{font:700 clamp(65px,6vw,91px)/.76 var(--hand);letter-spacing:0;transform:translateY(.08em)}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(9px,1.43vh,18px)}
 .sets button{display:flex;align-items:center;flex-direction:column;gap:5px;line-height:1.52;font-size:13px;color:#73594c;white-space:nowrap}
 .sets button img,.sets button span{width:100%;height:clamp(48px,6.1vh,68px);object-fit:cover;border-radius:4px;position:relative;outline:1px solid #4c2a1a27;outline-offset:-1px}
@@ -289,7 +293,7 @@ body.showing{overflow:hidden;background:#0b090c}
  .desk .paper{padding-block:9px;margin-block:10px}
  .desk .paper h3{font-size:20px;margin:5px 0}
  .desk .held button{min-height:34px}
- .desk .signature h1{font-size:45px}
+ .desk .signature h1{font-size:63px}
  .sets{margin-top:8px}
  .sets button img,.sets button span{height:clamp(37px,6vh,49px)}
  .sets button{font-size:12px;gap:4px}
@@ -321,7 +325,7 @@ body.showing{overflow:hidden;background:#0b090c}
 @media(max-width:884px){
  .desk{padding-inline:15px}
  #watch{font-size:12px;gap:3px;padding:6px 9px}
- .desk .signature h1{font-size:42px}
+ .desk .signature h1{font-size:57px}
  #stage .glass button{padding:6px;gap:3px}
  #stage .topline .glass svg{display:none}
  #stage .topline{left:5px;right:5px}
@@ -335,7 +339,7 @@ body.showing{overflow:hidden;background:#0b090c}
  #stage .glass button{padding-inline:clamp(5px,1.63vw,11px)}
  #stage .tools{bottom:14px;left:6px;right:6px}
  #stage .topline{top:14px}
- .desk .signature h1{font-size:40px}
+ .desk .signature h1{font-size:55px}
  .desk .sets{margin-top:9px}
  .desk .sets button img,.desk .sets button span{height:clamp(41px,12vw,61px)}
  .desk .held button{min-height:38px}
@@ -427,69 +431,92 @@ body.showing{overflow:hidden;background:#0b090c}
  #stage.projecting.quiet,#stage.projecting.quiet #portrait{cursor:none}
 }
 
-/* The last spread of the book, at reading size. */
+.spokenCue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Reading copies share their type with the engraved paper on stage. */
 .screening #readPoem{color:#ffbe81;border-bottom:1px solid #d78550;padding-block:3px}
 .screening #words[aria-pressed=false]{color:#b8a799}
+.copyTitle{display:flex;gap:16px;align-items:center;justify-content:space-between}
+#readNight,#inkProof{color:#9d3c20;font:14px var(--ui);letter-spacing:.085em;border-bottom:1px solid #bd734584;padding:.22em 0}
+#copy p.bilingual{white-space:normal;letter-spacing:0;font:italic 500 17px/1.22 var(--verse)}
+.bilingual>span,.bilingual .zh{display:block}
+.bilingual>span+span{margin-top:.5em}
+.bilingual .zh{font:13px/1.55 var(--serif);color:#88513b}
 #letterpress{
-  --red:#b04124;--rule:#c89c64;
-  margin:auto;padding:0;border:0;max-width:none;width:min(92vw,906px);
-  max-height:94svh;background:#f8edd9;color:#422a20;font:clamp(16px,1.9vw,20px)/1.97 var(--serif);
-  box-shadow:0 12px 56px #0e0b15bb;overscroll-behavior:contain
+  --red:#a63216;--rule:#c89c64;
+  margin:auto;padding:0;border:0;max-width:none;width:min(94vw,1084px);
+  max-height:94svh;background:#f8edd9;color:#3f261c;font:clamp(16px,1.87vw,21px)/1.2 var(--serif);
+  box-shadow:0 12px 56px #0e0b15bb;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bb8866 #f8edd9
 }
-#letterpress::backdrop{background:#100e19b8;backdrop-filter:blur(7px)}
-.pages{display:grid;grid-template-columns:1fr 1fr}
+#letterpress::backdrop{background:#100e19bf;backdrop-filter:blur(7px)}
+html:has(#letterpress[open]){overflow:hidden}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pages article{
-  padding:2.1em clamp(28px,4.45vw,55px) 3.5em;
+  padding:1.63em 2.04em 1.96em;
   background:linear-gradient(to left,#64300825,transparent 9%),linear-gradient(119deg,#fff7e9,#f7e7d0);
-  outline:1px solid #cd985ea1;outline-offset:-.78em
+  outline:1px solid #cd985ea1;outline-offset:-.67em
 }
 .pages article+article{
   background:linear-gradient(to right,#4720032b,transparent 10%),linear-gradient(61deg,#faefd9,#fff6e5)
 }
 .imprint{display:flex;align-items:center;justify-content:space-between;
-  font:14px/1.3 var(--serif);color:#a05031;letter-spacing:.16em;
-  padding:.4em 0 .8em;border-bottom:1px solid var(--rule)
+  font:13px/1.3 var(--serif);color:#944420;letter-spacing:.15em;
+  padding:.26em 0 .67em;border-bottom:1px solid var(--rule)
 }
-#fold{display:flex;align-items:center;gap:8px;letter-spacing:.12em}
+#fold{display:flex;align-items:center;gap:7px;letter-spacing:.08em}
 #fold svg{width:16px;height:16px}
-#poemName{font:1.75em var(--serif);letter-spacing:.18em;margin:.84em 0 .77em}
-#verso{padding-top:1.83em}
-.pages p:nth-child(5){margin-top:.97em}
-#verso p:nth-child(5){margin-top:1.72em}
-.circle,.correction{position:relative}
-.circle:before{content:'';position:absolute;inset:-.14em -.24em;transform:rotate(-7deg);border:1.6px solid #b73a24d9;border-radius:52% 49% 42% 53%}
+#poemName{margin:.84em 0 .79em;display:flex;align-items:center;gap:.91em;font:inherit}
+#leafTitle{font:700 2.35em/1 var(--hand);color:#742f1c}
+#leafZh{letter-spacing:.16em;font-size:.78em;color:#8d4e2e}
+#verso{padding-top:3.98em}
+.reply #verso{padding-top:1.6em}
+.pages p{margin:0}
+.pages p+p{margin-top:.28em}
+.pages p:nth-child(5){margin-top:.9em}
+.pages .en,.pages .zh{display:block}
+.pages .en{font:italic 500 1em/1.17 var(--verse);text-wrap:pretty}
+.pages .zh{font:normal max(.65em,12px)/1.48 var(--serif);color:#795540;letter-spacing:.023em}
+.circle,.correction{position:relative;white-space:nowrap}
+.circle:before{content:'';position:absolute;inset:.07em -.16em;transform:rotate(-6deg);border:1.5px solid #b73a24d9;border-radius:51% 47% 42% 53%}
+.zh .circle:before{inset:-.08em -.23em}
+.reply #verso p:nth-child(5){margin-top:1.61em}
+.reply #verso p:nth-child(5) .zh{margin-top:.86em}
 #letterpress:not(.draft) .correction:before{
-  content:'';position:absolute;width:1.27em;height:2px;background:var(--red);
-  left:-.15em;top:52%;transform:rotate(-19deg)
+  content:'';position:absolute;inset:52% -.08em auto;height:1.6px;background:var(--red);transform:rotate(-15deg)
 }
 #letterpress:not(.draft) .correction:after{
-  content:'陪';position:absolute;top:-1.12em;left:.19em;transform:rotate(-8deg);font:1.16em KaiTi,STKaiti,serif;
+  content:attr(data-mark);position:absolute;bottom:89%;left:4%;transform:rotate(-9deg);font:700 1.47em/1 var(--hand);
   color:var(--red)
 }
-.postscript{margin-top:1.45em;color:var(--red);text-align:center}
-.postscript>span{display:flex;align-items:center;gap:15px;font:15px Georgia,serif;letter-spacing:.14em;color:#a45d33}
+#letterpress:not(.draft) .zh .correction:after{
+  left:.02em;bottom:100%;font:1.12em/1 KaiTi,STKaiti,serif
+}
+.postscript{margin-top:1.17em;color:var(--red)}
+.postscript>span{display:flex;align-items:center;gap:15px;font:14px Georgia,serif;letter-spacing:.14em;color:#a45d33}
 .postscript>span:before,.postscript>span:after{content:'';flex:1;height:1px;background:var(--rule)}
-.postscript em{display:block;text-align:right;margin-top:.3em;font:italic 1.43em Georgia,serif}
-#lastLine{min-height:1.66em;line-height:1.66;margin-top:.6em;font:1.26em/1.66 KaiTi,STKaiti,serif}
-.draft #lastLine{color:transparent;border-bottom:1px solid var(--rule)}
+.byline{display:flex;justify-content:space-between;align-items:center;margin-top:.72em}
+.byline em{font:700 2.16em/1 var(--hand);transform:rotate(-5deg)}
+#lastLine{min-height:2.5em;text-align:center;margin-top:.85em}
+#lastLine .en{font:700 1.55em/1.08 var(--hand)}
+#lastLine .zh{color:var(--red);margin-top:.25em}
+.draft #lastLine{border-bottom:1px solid var(--rule)}
 .draft .postscript em{visibility:hidden}
-#inkProof{display:block;position:relative;margin:-4.17em clamp(28px,4.45vw,55px) 2.35em auto;
-  color:var(--red);font:15px var(--ui);letter-spacing:.12em;border-bottom:1px solid #bd734584;padding:.3em 0}
-#inkProof:hover,#fold:hover{color:#78240e}
-@media(max-width:748px){
-  #letterpress{width:min(96vw,425px);font-size:clamp(15px,4.5vw,19px)}
+#readNight:hover,#inkProof:hover,#fold:hover{color:#78240e}
+@media(max-width:854px){
+  #letterpress{width:min(96vw,530px);font-size:clamp(16px,4.35vw,21px)}
   .pages{grid-template-columns:1fr;position:relative}
-  .pages article{padding:2.1em clamp(21px,7.3vw,39px) 2.5em}
-  .pages article+article{padding-bottom:5em}
-  #inkProof{margin:-4.85em 2em 2.1em auto;
-    background:#fff4de;padding:.6em .8em;border:1px solid var(--rule)}
-  #fold{position:absolute;top:calc(2.1 * clamp(15px,4.5vw,19px) + .4em);right:clamp(21px,7.3vw,39px)}
-  .pages article:first-child .imprint span+span{margin-right:5.66em}
+  .pages article{padding:1.7em clamp(22px,6.5vw,39px) 2em}
+  #fold{position:absolute;top:calc(1.7 * clamp(16px,4.35vw,21px) + .26em);right:clamp(22px,6.5vw,39px)}
+  #place{margin-right:5.1em}
+  #verso,.reply #verso{padding-top:1.4em}
+  #leafTitle{font-size:2.1em}
+  #leafZh{letter-spacing:.09em}
+  #lastLine .en{font-size:1.44em}
 }
 @media(max-width:590px){
   .reel-head p span{display:none}
   .reel-head>div{gap:13px}
 }
+@media(max-width:352px){#watch small{display:none}}
 @media(max-width:415px){
  .reel-head:has(#readPoem:not([hidden])) #words{display:none}
  .reel-head strong{white-space:nowrap}

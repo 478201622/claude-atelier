@@ -15,6 +15,17 @@
 <meta property="og:url" content="https://478201622.github.io/claude-atelier/">
 <link rel="canonical" href="https://478201622.github.io/claude-atelier/">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+<!-- Keep the canvas faces in a stable sheet, independent of layout breakpoints. -->
+<style>
+@font-face{
+  font-family:"Atelier Script";font-style:normal;font-weight:700;font-display:swap;
+  src:url("./assets/type/Tangerine-Bold.ttf") format("truetype")
+}
+@font-face{
+  font-family:"Atelier Text";font-style:italic;font-weight:400 800;font-display:swap;
+  src:url("./assets/type/EBGaramond-Italic.ttf") format("truetype")
+}
+</style>
 <link rel="stylesheet" href="./atelier.css">
 <script src="./credits.js" defer></script>
 <script type="module" src="./viewer.js"></script>
@@ -41,9 +52,10 @@
 </div>
 <div class="tools">
 <div class="glass" id="wideActions" hidden><button id="widePlay">暂停</button><button data-gear="book">诗集</button><button data-gear="letter">信封</button><button data-gear="free">空手</button></div>
-<div class="glass" id="angles"><button id="mainShot" data-view="portrait">人像</button><button data-view="full">全身</button><button data-view="bust">半身</button><button data-view="face" class="on">面部</button><button data-view="jewel" title="跟随头部的发饰特写">发饰</button><button data-view="hands">双手</button><button data-view="detail" id="detail" hidden title="跟着动作看细节">近看</button><button data-view="paper" id="readView" hidden>内页</button></div>
+<div class="glass" id="angles"><button id="mainShot" data-view="portrait">人像</button><button data-view="full">全身</button><button data-view="bust" class="on">半身</button><button data-view="face">面部</button><button data-view="jewel" title="跟随头部的发饰特写">发饰</button><button data-view="hands">双手</button><button data-view="detail" id="detail" hidden title="跟着动作看细节">近看</button><button data-view="paper" id="readView" hidden>内页</button></div>
 </div>
 <div class="screening" hidden id="screening">
+  <div class="spokenCue" role="status" aria-atomic="true"><span id="spokenEn" lang="en"></span> <span id="spokenZh"></span></div>
   <div class="reel-head">
     <p><span id="reelNumber">01 / 03</span><strong id="reelTitle">夕照站台</strong></p>
     <div><button id="readPoem" aria-haspopup="dialog" hidden>读全诗</button><button id="words" aria-pressed="true" aria-keyshortcuts="C" title="C 显示或隐藏短片字幕，保存剧照时自动隐藏">字幕 开</button><button id="reelSave">保存剧照</button><button id="leave" aria-label="退出放映">退出 <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
@@ -58,28 +70,27 @@
 <dialog id="letterpress" aria-labelledby="poemName">
   <div class="pages">
     <article>
-      <div class="imprint"><span>21 : 17</span><span>二号站台</span></div>
-      <h2 id="poemName">末班车</h2>
+      <div class="imprint"><span id="imprint"></span><span id="place"></span></div>
+      <h2 id="poemName"><span id="leafTitle" lang="en"></span><span id="leafZh"></span></h2>
       <div id="recto"></div>
     </article>
     <article>
-      <div class="imprint"><span>续页</span>
-        <button id="fold" autofocus aria-label="合上诗稿，返回片尾">合上 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+      <div class="imprint"><span>IX &nbsp; — &nbsp; XIV</span>
+        <button id="fold" autofocus aria-label="合上诗稿">合上 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
       </div>
       <div id="verso"></div>
       <div class="postscript">
         <span aria-hidden="true">XIV</span>
         <p id="lastLine"></p>
-        <em>Claude</em>
+        <div class="byline"><button id="inkProof" aria-pressed="true">对照原稿</button><em lang="en">Claude</em></div>
       </div>
     </article>
   </div>
-  <button id="inkProof" aria-pressed="true">对照原稿</button>
 </dialog>
 <div id="loading" role="status">正在准备三维预览…</div>
 </section>
 <section class="desk">
-<div class="signature"><h1>Claude</h1>
+<div class="signature"><h1 lang="en">Claude</h1>
  <button id="watch" title="放映《第十四行》，按 Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
 </div>
 <div class="sets" role="group" aria-label="更换布景和光线，保留人物动作">
@@ -91,25 +102,25 @@
 <p class="subtitle">拖动旋转 · 右键平移 · 滚轮缩放 · 选动作停帧</p>
 <div class="held" id="gear" aria-label="选择手持物">
 <button data-use="book"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-2v15q4-1 10 2 6-3 10-2V4q-5-1-10 2v15"/></svg>诗集</button>
-<button data-use="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 18l7-7m4 0 7 7"/></svg>信封</button>
-<button class="on" data-use="free" title="空手与神情预览"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg>空手<span class="more">· 神情</span></button>
+<button class="on" data-use="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 18l7-7m4 0 7 7"/></svg>信封</button>
+<button data-use="free" title="空手与神情预览"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg>空手<span class="more">· 神情</span></button>
 </div>
 <div class="take">
 <div class="progress">
  <div class="speedPanel"><button id="pause"><svg viewBox="0 0 24 24"><path d="M7 4L18 12L7 20Z" stroke-width="3"/></svg><span id="playText">继续</span></button><button id="speed" title="切换 1 倍、半速和四分之一速度">1×</button></div>
  <span id="phase"></span><output id="readout" for="timeline"></output>
 </div>
-<input type="range" id="timeline" aria-label="动作时间，拖动即暂停" min="0" max="270" value="0" step="1">
+<input type="range" id="timeline" aria-label="动作时间，拖动即暂停" min="0" max="270" value="21" step="1">
 <div id="cues" aria-label="动作停帧特写"></div>
 <div class="paints">
-<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="80" step="1"><output for="wash" id="washValue">80%</output></div>
-<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="75" step="1"><output for="ink" id="inkValue">75%</output></div>
-<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="100" step="1"><output for="comb" id="combValue">100%</output></div>
+<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="50" step="1"><output for="wash" id="washValue">50%</output></div>
+<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="50" step="1"><output for="ink" id="inkValue">50%</output></div>
+<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="75" step="1"><output for="comb" id="combValue">75%</output></div>
 </div>
 </div>
 <div class="paper">
 <div class="marks"><span class="tag" id="tag">EXPRESSION</span><small id="index">V.21</small></div>
-<h3 id="heading">神情</h3>
+<div class="copyTitle"><h3 id="heading">神情</h3><button id="readNight" aria-haspopup="dialog" hidden>读全诗</button></div>
 <div id="moods" role="group" aria-label="神情预览" hidden>
  <button data-mood="still" class="on" aria-pressed="true">平静</button>
  <button data-mood="pensive" aria-pressed="false">思索</button>
@@ -146,7 +157,7 @@
 <div class="section-title"><h2 id="credit-title"><i>03</i> 署名与许可</h2><a href="https://github.com/478201622/claude-atelier/blob/main/LICENSE.md">完整说明 ↗</a></div>
 <p class="creditline">角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　<span>3D 改编、绑定与动作 <a href="https://github.com/478201622">夏茵之梦</a></span></p>
 <p class="intro">仅限非商业使用。三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请保留两方署名、附来源和许可链接，注明改动并以相同许可共享。</p>
-<p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。</p>
+<p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。　字体许可　<a href="./assets/type/Tangerine-OFL.txt" target="_blank" rel="noopener">Tangerine</a> · <a href="./assets/type/EBGaramond-OFL.txt" target="_blank" rel="noopener">EB Garamond</a></p>
 <div class="credit-actions"><button id="copyCredit" hidden>复制署名</button><span role="status" id="result"></span></div>
 <textarea id="creditText" hidden readonly aria-label="可复制的完整署名"></textarea>
 </section>

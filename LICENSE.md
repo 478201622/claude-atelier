@@ -28,6 +28,13 @@
 
 夕照站台、雨夜书房和月下灯庭渲染图中的原创部分沿用上述 CC BY-NC-SA 4.0 许可。月下灯庭两张布景（`assets/moon.webp` 和 `assets/moon-floor.webp`）的远景取自 [月读漫游](https://yachiyo.hk/roam/)，经取景、调色后与新建的木平台、灯笼和花枝合成。该来源内容单独保留 © 2026 redchenk 及 [MIT 许可全文](assets/moon-LICENSE.txt)。分享含该远景的布景或截图时请一并保留这份声明。
 
+## 字体
+
+信札和诗行使用的两款字体按 SIL Open Font License 1.1 单独提供。分发字体文件时，请保留对应的署名和许可全文。
+
+- [Tangerine Bold](https://github.com/google/fonts/tree/main/ofl/tangerine) · © 2010 Toshi Omagari · [许可全文](assets/type/Tangerine-OFL.txt)
+- [EB Garamond Italic](https://github.com/google/fonts/tree/main/ofl/ebgaramond) · © 2017 The EB Garamond Project Authors · [许可全文](assets/type/EBGaramond-OFL.txt)
+
 ## 制作与参考
 
 使用 Blender、程序化建模与 Codex 辅助制作。造型研究含 AI 辅助生成的对照图。本次改编从平面设计建立三维几何与材质，增加骨骼和表情控制、独立动作与书信互动。角色名称及相关商标用于说明作品来源。此为独立同人项目，与 Anthropic 无隶属或赞助关系。
@@ -47,3 +54,5 @@
 The license is limited to these contributions. Rights in the original character design, third-party works, trademarks and viewer software remain separate. This is an independent, AI-assisted fan work with no affiliation with or endorsement by Anthropic.
 
 The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 terms. The distant scenery in `assets/moon.webp` and `assets/moon-floor.webp` is reframed and color graded from [Yachiyo Roam](https://yachiyo.hk/roam/) and composited with new scenery. This source material remains under its separate [MIT notice](assets/moon-LICENSE.txt), © 2026 redchenk. Keep this notice with copies that include the vista.
+
+The bundled fonts are distributed separately under the SIL Open Font License 1.1. Keep the copyright and license notices with the fonts. See [Tangerine](assets/type/Tangerine-OFL.txt) and [EB Garamond](assets/type/EBGaramond-OFL.txt).

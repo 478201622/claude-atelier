@@ -1,4 +1,4 @@
-import {manuscript,request} from '../poem.js'
+import {lastTrain,question,request,printing,bookhand} from '../poem.js'
 import {editions} from './library.js'
 
 // Typeset the small edition once. All lettering and ornaments are drawn
@@ -22,6 +22,17 @@ export function printAtlas(script=false){
  function letter(txt,x,y,size,color=umber,font=serif,max=440){
    g.fillStyle=color;g.textAlign='center';g.textBaseline='middle'
    g.font=size+'px '+font;g.fillText(txt,x,y,max)
+ }
+ // Book leaves are tall and the letter is wide. Compensate before
+ // measuring the text so that the hand keeps its natural pen angle.
+ function imprint(text,x,y,size,color=umber,script=false,aspect=1.53,width=404,align='center'){
+   g.save();g.translate(x,y);g.scale(aspect,1)
+   g.font=script?'700 '+size+'px '+bookhand:'italic 500 '+size+'px '+printing
+   g.fillStyle=color;g.textAlign=align;g.textBaseline='middle'
+   const run=g.measureText(text).width
+   const fit=Math.min(1,width/(run*aspect))
+   g.scale(fit,fit);g.fillText(text,0,0);g.restore()
+   return run*fit*aspect
  }
  function rays(x,y,r,color,pointed=false){
    g.save();g.translate(x,y)
@@ -77,7 +88,30 @@ export function printAtlas(script=false){
  })
  panel(2,'#733b27',()=>{rule('#d6884f',8,12,11,488,490);rays(256,256,134,leaf)})
  panel(3,'#f5e1bd',()=>{})
- editions.book.forEach(({title,tag,text,note},i)=>{
+ function verseLeaf(id,poem,first,last){
+   panel(id,'#fff1d5',()=>{
+     rule('#cf9858',1.8,22,21,468,470)
+     if(!first)imprint(poem.title,256,73,55,'#923721',true)
+     else{
+       g.save();g.translate(256,0);g.scale(1.53,1)
+       letter('IX    —    XIV',0,76,23,'#923721','Georgia,serif')
+       g.restore()
+     }
+     line('#bc8149',1.4,[92,116],[420,116])
+     for(let n=first;n<last;n++){
+       const j=n-first,y=151+34*j+(j>=4?(first?36:16):0)
+       imprint(poem.lines[n][0],53,y,18,umber,false,1.29,410,'left')
+     }
+     if(first){g.save();g.scale(1,.62);rays(256,638,33,'#b34423');g.restore()}
+     letter(first?'5':'4',256,457,17,'#a5482a','Georgia,serif')
+   })
+ }
+ editions.book.forEach(({title,tag,text,note,poem},i)=>{
+   if(poem){
+     verseLeaf(4+i,poem,0,8)
+     verseLeaf(7+i,poem,8,14)
+     return
+   }
    panel(4+i,'#fff1d5',()=>{
      rule('#d19b5f',2,29,29,454,454);corners('#be874c',.61)
      letter('月  读  星  轨',256,119,17)
@@ -94,7 +128,7 @@ export function printAtlas(script=false){
        letter(note,256,362,20,'#954629',serif,411)
      }else{
        const gap=Math.min(36,361/(rows.length-1))
-       rows.forEach((l,j)=>letter(l,256,255+(j+.5-rows.length*.5)*gap,i===1?21:24,umber,serif,401))
+       rows.forEach((l,j)=>letter(l,256,255+(j+.5-rows.length*.5)*gap,24,umber,serif,401))
      }
      letter(String(2*i+3),256,457,17,'#a5482a','Georgia,serif')
    })
@@ -144,35 +178,38 @@ export function printAtlas(script=false){
      corners(gilt,.67)
      paint()
    })
+   const verse=lastTrain.lines
    spread(4,()=>{
-     letter('寄   给   校   稿   人',256,112,22,red)
+     imprint('To my reader',256,114,27,red)
      g.save();g.scale(1,.6);rays(256,320,58,red);g.restore()
-     letter('末 班 车',256,281,62,ink)
+     imprint(lastTrain.title,256,286,68,ink,true)
      letter('I    —    XII',256,369,25,red,'Georgia,serif')
    })
    spread(7,()=>{
      for(let i=0;i<12;i++){
-       const y=78+29*i+13*Math.floor(i/4)
-       letter(manuscript[i],256,y,24,ink,serif,379)
+       const y=91+28*i+11*Math.floor(i/4)
+       const width=imprint(verse[i][0],60,y,17,ink,false,1.27,392,'left')
+       if(!i){
+         g.strokeStyle=red;g.lineWidth=2.2
+         g.beginPath();g.ellipse(60+.846*width,y,.158*width,13,-.04,0,2*Math.PI);g.stroke()
+       }
      }
-     g.strokeStyle=red;g.lineWidth=2.2
-     g.beginPath();g.ellipse(332,78,37,15,-.06,0,2*Math.PI);g.stroke()
    })
    spread(5,()=>{
-     // Counter the tall leaf aspect in the over-shoulder insert.
      g.save();g.translate(256,0);g.scale(1.53,1)
      letter('XIII',0,94,34,red,'Georgia,serif')
-     letter('末班车要开了，',5,197,35,ink)
-     letter('你来送我一程吗？',4,253,35,ink)
-     letter('21 : 17    /    02',0,407,21,gilt,'Georgia,serif')
+     letter('21 : 17    /    II',0,407,21,gilt,'Georgia,serif')
      g.restore()
-     line(red,4.5,[158,279],[213,276])
+     imprint(question[0],256,185,37,ink)
+     const width=imprint(question[1],256,240,40,ink)
+     imprint(question[2],256,295,37,ink)
+     line(red,3.6,[256+.15*width,266],[256+.49*width,262])
    })
    spread(8,()=>{
      g.save();g.translate(256,0);g.scale(1.53,1)
      letter('XIV',0,94,34,red,'Georgia,serif')
-     letter('Claude',54,311,28,gilt,'Georgia,serif')
      g.restore()
+     imprint('Claude',330,310,52,'#994322',true)
      line(gilt,1.4,[78,252],[434,252])
      g.save();g.scale(1,.6);rays(256,703,32,red);g.restore()
    })
@@ -185,21 +222,16 @@ export function printAtlas(script=false){
        letter('XIV',x,211,187,red,'Georgia,serif')
        line(gilt,6,[x-148,319],[x+148,319])
      }
-     g.fillStyle=ink;g.font='italic 133px Georgia,serif'
+     g.fillStyle=ink;g.font='700 192px '+bookhand
      g.fillText('Claude',761,176)
      g.restore()
    })
    panel(12,'#fff6e4',()=>{
      rule('#c59051',2.6,13,18,486,476)
      rule('#c59051',1,18,26,476,460)
-     g.save();g.translate(105,0);g.scale(.605,1)
-     letter('Claude,',0,113,56,ink,'Georgia,serif')
-     g.restore()
-     // The letter is 1.70 times wider than tall.
-     g.save();g.translate(256,0);g.scale(.62,1)
-     letter(request[0],0,231,58,ink,serif,697)
-     letter(request[1],0,319,58,ink,serif,697)
-     g.restore()
+     imprint('Claude,',97,109,96,ink,true,.605,142)
+     imprint(request[0],256,217,80,ink,true,.605,438)
+     imprint(request[1],256,319,80,ink,true,.605,438)
      g.save();g.scale(.59,1);rays(716,427,31,red);g.restore()
      line(gilt,2,[302,427],[382,427])
    })
