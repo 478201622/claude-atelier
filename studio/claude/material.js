@@ -1,3 +1,4 @@
+import {setLight} from '../illumination.js'
 // Atelier v21. The revised skin, mouth shapes and copper pigment are in
 // the vertex data. World lighting follows the same posed armature.
 // Moon Flight supplies the lens, stage lighting and shared depth buffer.
@@ -150,6 +151,7 @@ const float PI=3.141592654;
 centroid in vec3 ws;
 uniform highp sampler2D silkGrain;
 uniform highp sampler2D silkParams,fringeField;
+${setLight}
 vec3 W;
 const vec3 V=vec3(0.,1.,0.);
 float square(float s){return s*s;}
@@ -591,6 +593,8 @@ void main(){
   if(kind==41)c*=vec3(.803,.868,.926);
   if(kind==43)c*=.68;
   if(hair)c*=vec3(1.296,1.218,1.159);
+  c=onSet(c,N,W,ws,occ,face||vault,hair,eye,metal);
+  if(rig>0&&kind==42)c*=vec3(1.46,1.44,1.51);
   vec3 color=film(c);
   // Moon Flight grades character pixels separately from the sea and sky.
   frag=vec4(linearOut?pow(color,vec3(2.2)):color,1.);

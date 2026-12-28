@@ -1,3 +1,4 @@
+import {expose,setLight} from '../illumination.js'
 import {rigid,shader,transform as mul} from '../pilot.js'
 import {printAtlas} from './engraving.js'
 import {W,H,T} from './binding.js'
@@ -186,6 +187,7 @@ uniform bool linearOut;
 uniform sampler2D pages;
 uniform int first,second,note;
 uniform vec4 pads[30];
+${setLight}
 float contact(vec4 a,vec4 b,vec3 n){
   vec3 arm=b.xyz-a.xyz;
   float t=clamp(dot(P-a.xyz,arm)/max(dot(arm,arm),1.e-8),0.,1.);
@@ -245,6 +247,7 @@ void main(){
   // Narrow, warm penumbra. The back of a sheet cannot cast a shadow
   // for the finger touching the opposite side.
   c*=1.-paperShadow(n)*vec3(.48,.59,.635);
+  c=onSet(c,n,look,P,1.,false,false,false,foil);
   frag=vec4(linearOut?c:pow(c,vec3(.454545)),1.);
   pilotMark=vec4(0.,1.,0.,1.);
 }
@@ -290,11 +293,12 @@ export function stationery(g){
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
  g.generateMipmap(g.TEXTURE_2D)
  g.bindTexture(g.TEXTURE_2D,old)
- function paint(clipFromActor,eye,linear,q){
+ function paint(clipFromActor,eye,linear,q,lighting){
    g.useProgram(p)
    g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tex);g.activeTexture(g.TEXTURE0)
    g.uniformMatrix4fv(u.vp,false,clipFromActor);g.uniform3fv(u.eye,eye)
    g.uniform1i(u.linearOut,linear);g.uniform1i(u.pages,1)
+   expose(g,u,lighting)
    g.uniform4fv(u.pads,q.pads)
    g.uniform1i(u.first,q.turn>=1?q.next:q.page)
    g.uniform1i(u.second,q.turn>0?q.next:q.page);g.uniform1i(u.note,q.reading)

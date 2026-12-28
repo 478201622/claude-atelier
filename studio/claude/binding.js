@@ -96,7 +96,11 @@ export function bindVolume(state,chest,time,pace=0,sit=0){
  const L=hold(at(home,.09754,0,0),'sleeve',true,.067*(1-flap))
  L.hanging=1-ramp(.039,.498,liftArm)
  const change=ramp(.426,.592,o)
- const seal=at(home,0,.058,.003,-2.371*flap)
+ // Once released, the crease springs back behind the slip. Its pivot
+ // follows the folded rim from the outside of the wallet to the rear
+ // liner, so the moving card passes on the camera side of the hinge.
+ const release=ramp(.522,.629,o)
+ const seal=at(home,0,.058,.003-.0066*release,-2.371*flap-1.399*release)
  const lip=at(seal,-.005,-.073-.0053*ramp(.25,.576,flap),.00452)
  const press=at(home,0,0,0)
  const come=1-ramp(.211,.314,o)

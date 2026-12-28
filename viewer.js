@@ -1,4 +1,6 @@
 import {creditedPNG} from './studio/still.js'
+import {sets,titles,lamps,presets,illumination,projector} from './studio/cinema.js'
+import {composition,direct,gesture,acts} from './studio/sequence.js'
 import restFrames from './studio/rest.js'
 
 const $=s=>document.getElementById(s)
@@ -29,7 +31,7 @@ async function inspect(){
  const mark=(x,yes)=>{x.classList.toggle('on',yes);x.setAttribute('aria-pressed',String(yes))}
  const set=(k,v)=>{if($(k).textContent!==v)$(k).textContent=v}
  const outline={book:[['持书',.23,'spine'],['托底',2.64,'support'],['捏页',3.9,'pinch'],['松手',4.17,'flick']],
-   letter:[['启封',1.593,'wax'],['捏纸',2.47,'grasp'],['抽信',2.91,'draw'],['纸背',2.825,'rear']],
+   letter:[['启封',1.593,'wax'],['捏纸',2.47,'grasp'],['抽信',2.91,'draw'],['纸背',3.233,'rear']],
    free:[['正面',1,'front'],['侧脸',.721,'profile'],['垂手',0,'rest'],['后发',1.21,'locks'],['指尖',2.22,'hang']]}
  let use='book',view='bust',focus='',keyLight=0,speed=1
  let mood='still'
@@ -40,6 +42,154 @@ async function inspect(){
  // Match the numbered Blender timeline in both the HUD and saved poses.
  const sceneFrame=()=>({book:1,letter:272,free:543})[use]+Math.round(time*fps)
  const offset={yaw:0,pitch:0,dx:0,dy:0,zoom:1}
+ let lastControl=0,wide=false,setId=0,aperture=1,elapsed=0,film=null,lastFilmAct=-1,notice=0
+ const lightLabel=()=>lamps[keyLight]
+ let printer
+ try{printer=projector(gl)}
+ catch(e){console.warn('Cinema unavailable',e)}
+ const scenery=Array.from(all('[data-set]'))
+ const readySets=await Promise.all(scenery.map(async b=>{
+   if(b.dataset.set==='studio')return true
+   try{
+     await b.querySelector('img').decode()
+     return Boolean(printer?.use(sets.indexOf(b.dataset.set)))
+   }catch{return false}
+ }))
+ function report(message){
+   clearTimeout(notice)
+   set('loading',message);$('loading').classList.add('warn')
+   notice=setTimeout(()=>$('loading').classList.remove('warn'),4200)
+ }
+ function refreshLook(){
+   set('wideSet',titles[setId]+' ›')
+   set('lightName',lightLabel())
+   set('depthName',['深景深','浅景深','柔焦'][aperture])
+   set('cutout',setId?'透明':'存图')
+   $('still').hidden=$('fstop').hidden=!setId
+   stage.dataset.look=sets[setId]
+   scenery.forEach(b=>mark(b,b.dataset.set===sets[setId]))
+   dirty=true
+ }
+ function locationShot(id){
+   if(id&&!printer?.use(id)){report('布景暂时不可用，可继续在棚内看模型。');return}
+   setId=id;keyLight=presets[id]
+   refreshLook()
+ }
+ for(const el of all('.art img[hidden]'))el.addEventListener('load',()=>{dirty=true})
+ const clockText=n=>'00:'+String(Math.floor(n)).padStart(2,'0')
+ function reveal(){
+    if(!film)return
+    if(stage.classList.contains('quiet'))stage.classList.remove('quiet')
+    lastControl=performance.now()
+ }
+ for(const k of ['pointermove','pointerdown','focusin'])stage.addEventListener(k,reveal)
+ stage.addEventListener('keydown',reveal)
+ canvas.addEventListener('click',()=>{if(film)filmPause()})
+ function showFrame(pos){
+   if(!film)return
+   const total=film.pos=clamp(pos,0,27)
+   const act=Math.min(2,Math.floor(total/9))
+   if(act!==lastFilmAct){
+      lastFilmAct=act
+      use=acts[act];mood='still'
+      selected.book=0;selected.letter=0
+      locationShot(act+1)
+      set('reelTitle',titles[setId])
+      set('reelNumber','0'+(act+1)+' / 03')
+   }
+   time=total-9*act
+   elapsed=total
+   if(total===27)film.playing=false
+   stage.classList.toggle('quiet',film.playing&&performance.now()-lastControl>2350)
+   set('reelPlay',total===27?'重播':film.playing?'暂停':'继续')
+   set('reelCounter',clockText(total)+' / 00:27')
+   $('reelTime').value=Math.round(total*fps)
+   $('reelTime').style.setProperty('--frac',(100*total/27).toFixed(3)+'%')
+   $('reelTime').setAttribute('aria-valuetext',titles[setId]+'，'+total.toFixed(1)+' 秒')
+   dirty=true
+ }
+ function filmPause(){
+   if(!film)return
+   reveal();film.playing=!film.playing
+   stamp=0;showFrame(film.pos===27?0:film.pos)
+ }
+ function lockPage(on){
+   for(const el of all('header,footer,.desk,main>.folio'))el.inert=on
+   stage.classList.toggle('projecting',on)
+   $('screening').hidden=!on
+   document.body.classList.toggle('showing',on)
+   if(on){
+     stage.setAttribute('role','dialog');stage.setAttribute('aria-modal','true')
+     canvas.tabIndex=wide?0:-1
+   }else{
+     stage.removeAttribute('role');stage.removeAttribute('aria-modal')
+     canvas.tabIndex=0
+   }
+ }
+ function toggleWide(){
+   if(film)return
+   wide=!wide
+   lockPage(wide)
+   $('screening').hidden=true
+   $('wideActions').hidden=$('wideSet').hidden=!wide
+   stage.classList.toggle('wide',wide)
+   setWideLabel()
+   dirty=true
+   $('wide').focus({preventScroll:true})
+ }
+ function setWideLabel(){
+   $('wide').querySelector('span').textContent=wide?'返回':'宽幕'
+   mark($('wide'),wide)
+ }
+ $('wide').onclick=toggleWide
+ $('widePlay').onclick=()=>play(!running)
+ $('wideSet').onclick=()=>{
+   let next=setId
+   do{next=(next+1)%sets.length}
+   while(next!==setId&&next!==0&&!printer?.use(next))
+   locationShot(next)
+ }
+ for(const b of all('[data-gear]'))b.onclick=()=>select(b.dataset.gear)
+ function watch(){
+   if(film)return
+   film={saved:{use,view,focus,keyLight,speed,mood,time,mode,holdAt,direction,running,spin,elapsed,aperture,setId,
+     selected:{...selected},offset:{...offset}},pos:0,playing:true}
+   mode='';holdAt=0;spin=false;direction=1;aperture=1;stamp=0;lastFilmAct=-1
+   Object.assign(offset,{yaw:0,pitch:0,dx:0,dy:0,zoom:1})
+   reveal();lockPage(true)
+   $('reelPlay').focus({preventScroll:true});showFrame(0)
+ }
+ function leave(){
+    if(!film)return
+    const old=film.saved
+    reveal()
+    film=null;lastFilmAct=-1
+    Object.assign(offset,old.offset);Object.assign(selected,old.selected)
+    ;({use,view,focus,keyLight,speed,mood,time,mode,holdAt,direction,running,spin,elapsed,aperture,setId}=old)
+    lockPage(false)
+    refreshLook()
+    stamp=0;dirty=true
+    $('watch').focus({preventScroll:true})
+ }
+ $('watch').onclick=watch
+ $('reelPlay').onclick=filmPause
+ $('reelNext').onclick=()=>{if(film){film.playing=true;stamp=0;showFrame(((lastFilmAct+1)%3)*9)}}
+ $('leave').onclick=leave
+ $('reelTime').oninput=e=>{
+   if(film){film.playing=false;showFrame(e.target.valueAsNumber/fps)}
+ }
+ for(const b of scenery)b.onclick=()=>locationShot(sets.indexOf(b.dataset.set))
+ $('fstop').onclick=()=>{aperture=(aperture+1)%3;refreshLook()}
+ document.addEventListener('keydown',e=>{
+    if(wide&&e.code==='Escape'){e.preventDefault();toggleWide();return}
+    if(!film)return
+    if(e.code==='Escape'){e.preventDefault();leave()}
+    else if(e.code==='Space'&&!e.repeat&&e.target.localName!=='button'){e.preventDefault();filmPause()}
+    else if((e.code==='ArrowRight'||e.code==='ArrowLeft')&&e.target.type!=='range'){
+      e.preventDefault();film.playing=false;showFrame(film.pos+(e.code==='ArrowRight'?1:-1)/fps)
+    }
+ })
+
  function sample(){
    if(!lit())return null
    const speed=readingTime[use],changing=!book()&&mode==='next'
@@ -64,7 +214,7 @@ async function inspect(){
  }
  function play(v){
    running=v;dirty=true;stamp=0
-   set('playText',v?'暂停':'继续')
+   set('playText',v?'暂停':'继续');set('widePlay',v?'暂停':'继续')
    $('pause').querySelector('path').setAttribute('d',v?'M8 5v14M16 5v14':'M7 4L18 12L7 20Z')
    $('pause').setAttribute('aria-label',v?'暂停':'继续播放')
  }
@@ -75,8 +225,9 @@ async function inspect(){
    dirty=true
  }
  function camera(v,preset=''){
+    if(v==='portrait'){v='face';preset='cover'}
     home();view=v;focus=preset
-    for(const x of all('[data-view]'))mark(x,x.dataset.view===v)
+    for(const x of all('[data-view]'))mark(x,x.dataset.view===(preset==='cover'?'portrait':v))
  }
  function select(k){
     const previousProp=sample()
@@ -84,8 +235,10 @@ async function inspect(){
     use=k;time=.18;direction=1;mode='';holdAt=0
     $('moods').hidden=lit()
     $('moods').parentElement.classList.toggle('musing',!lit())
-    camera('bust');play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    $('mainShot').hidden=lit()
+    camera(lit()?'bust':'portrait');play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     for(const x of all('[data-use]'))mark(x,x.dataset.use===use)
+    for(const x of all('[data-gear]'))mark(x,x.dataset.gear===use)
     $('cues').replaceChildren()
     for(const [label,t,f] of outline[use]){
        const el=document.createElement('button')
@@ -160,7 +313,7 @@ async function inspect(){
    $('timeline').value=fr
    $('timeline').style.setProperty('--frac',(100*time/duration).toFixed(3)+'%')
    $('timeline').setAttribute('aria-valuetext',time.toFixed(2)+' 秒，'+state())
-   set('camera','F '+String(sceneFrame()).padStart(3,'0')+'   /   '+['棚光','夕照','月光'][keyLight])
+   set('camera','F '+String(sceneFrame()).padStart(3,'0')+'   /   '+titles[setId])
    for(const el of all('[data-cue]'))mark(el,el.dataset.cue===focus&&Math.abs(time-outline[use].find(q=>q[2]===el.dataset.cue)[1])<.034)
    const signature=[use,p?.reading,!!p?.open,p?.open===1].join(' ')
    if(signature===previous)return
@@ -217,13 +370,19 @@ async function inspect(){
    }
    if(o<.255)return[-11,4,.334,.01,-.004,0,.517,'home']
    if(o<.607)return[-17,5,.287,-.016,.019,.005,.448,'home']
-   if(view==='paper'||focus==='rear')return [180,5,o<.755?.231:.274,o<.755?-.043:-.017,.003,0,o<.898?.152:.265,'paper']
-   if(focus==='grasp'&&o<.824)return [111,34,.148,-.072,.033,0,.157,'paper']
+   if(view==='paper'||focus==='rear'){
+      // Look over the folded seal, then settle squarely on the type once
+      // the note clears the pocket. Reverse the move for the next note.
+      const slip=o+(.623-o)*smooth((Math.min(t,1-t)-.045)/.435)
+      const clear=smooth((slip-.812)/.089)
+      return [161+19*clear,33-25*clear,.221+.016*clear,-.021+.017*clear,.003,0,.165+.073*clear,'paper']
+   }
+   if(focus==='grasp'&&o<.824)return [133,32,.157,-.07,.032,0,.169,'paper']
    if(o<.745)return [9,8,.214,-.084,.025,.001,.303,'paper']
    if(o<.915)return [-15,5,.348,-.046,.051,.014,.572,'home']
    return [10,13,.242,-.08,.031,0,.329,'paper']
  }
- function render(capture=false){
+ function render(capture=false,transparent=false){
     const p=sample(),theta=time*(2*PI/duration),clock=6.17+1.05*sin(theta)+.18*sin(2*theta)
     const hero={gait:{time:p||mood==='still'?clock:studies[mood][0],phase:.12,amount:0,run:0,travel:true},yaw:0,p:[0,0,1.136]}
     hero.recital=groundPose(hero.gait)
@@ -239,12 +398,17 @@ async function inspect(){
        if(mood==='pensive')head.x=(head.x||0)+.045
        if(mood==='speaking')recital.mouth=true
     }
+    if(film)gesture(lastFilmAct,time,recital)
     const longSide=Math.max(1,canvas.clientWidth,canvas.clientHeight)
     const scale=capture?Math.min(2880,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))/longSide:Math.min(2,Math.max(1.66,devicePixelRatio||1),1920/longSide)
     const w=Math.max(2,Math.round(canvas.clientWidth*scale)),h=Math.max(2,Math.round(canvas.clientHeight*scale))
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    const [yaw,pitch,size,x,y,z,dist=0,frame='']=lens(p)
-    const aspect=view==='face'?.804:view==='hands'?1.114:view==='paper'?1.116:view==='detail'?.988:.677
+    const art=film?direct(lastFilmAct,time,w/h):setId?composition(setId,view,focus,w/h,elapsed,offset):null
+    const [yaw,pitch,size,x,y,z,dist=0,frame='']=art?.shot||lens(p)
+    const contact=[0,0,1,0]
+    // Hold enough horizontal space for the fingers on portrait screens.
+    const filmWidth=frame==='home'||art?.insert ? .94 : .745
+    const aspect=film ? filmWidth : view==='face'?.804:view==='hands'?1.114:view==='paper'?1.116:view==='detail'?.988:.677
     const span=size*offset.zoom*Math.max(1,aspect*h/w)
     const a=(yaw+offset.yaw)*rad,b=clamp(pitch+offset.pitch,-89,89)*rad
     const dot=(v,t)=>v[0]*t[0]+v[1]*t[1]+v[2]*t[2]
@@ -255,7 +419,8 @@ async function inspect(){
       const rotate=v=>m?[0,1,2].map(k=>m[k]*v[0]+m[k+4]*v[1]+m[k+8]*v[2]):v
       const u=rotate([cos(a),0,-sin(a)]),v=rotate([-sin(a)*sin(b),cos(b),-cos(a)*sin(b)]),d=rotate([sin(a)*cos(b),sin(b),cos(a)*cos(b)])
       const origin=rotate([x,y,z]).map((p,i)=>p+(m?m[12+i]:0))
-      const aim=add(add(origin,u,span*offset.dx),v,span*offset.dy)
+      const lift=!film&&setId&&view==='full'?Math.max(0,span-2.35)*.342:0
+      const aim=add(add(origin,u,span*offset.dx),v,span*offset.dy+lift)
       const sx=2*h/(w*span),sy=2/span
       const axis=i=>[u[i]*sx,v[i]*sy,-.246*d[i]]
       const VP=matrix(axis(0),axis(1),axis(2),[-sx*dot(u,aim),-sy*dot(v,aim),.246*dot(d,aim)])
@@ -266,19 +431,30 @@ async function inspect(){
          VP[k+3]=i===3?1+dot(d,aim)/dist:-d[i]/dist
          VP[k+2]=1.008*VP[k+3]-(i===3?.024/dist:0)
       }
-      return {VP,eye:add(aim,d,dist||3.05)}
+      if(art){
+        // Shift the film back without yawing around the subject.
+        for(let k=0;k<16;k+=4)VP[k]+=art.x*2*VP[k+3]
+        const foot=VP[15]
+        if(!frame&&foot>.1&&span>1.53){
+          contact[0]=.5+.5*VP[12]/foot;contact[1]=.5-.5*VP[13]/foot
+          contact[2]=1/(span*foot);contact[3]=smooth((span-1.53)/.39)*smooth((contact[1]-.698)/.116)
+        }
+      }
+      return {VP,eye:add(aim,d,dist||3.05),lighting:illumination(keyLight,u,v,d,elapsed)}
     }
     gl.viewport(0,0,w,h)
     gl.clearColor(0,0,0,0)
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
     draw({VP:identity(),eye:[0,1.42,3.05],track},identity(),{guest,time:clock,recital,ortho:!dist,portrait:true,folio:p,blink:blinkNow,studyLight:keyLight,handPaint:ink.valueAsNumber/100,facePaint:wash.valueAsNumber/100})
+    if(art&&!transparent)printer.develop({...art,set:setId,seconds:elapsed,aperture,contact,floor:!film&&(view==='full'||contact[3]>0&&contact[1]<1.031),fade:capture?1:art.fade})
  }
 
  for(const bar of [ink,wash])bar.oninput=()=>{syncPaint(bar);dirty=true}
  $('timeline').oninput=e=>{seek(Number(e.target.value)/fps)}
  $('lumi').onclick=()=>{
-   keyLight=(keyLight+1)%3
-   set('lightName',['棚光','夕照','月光'][keyLight]);dirty=true
+   const cycle=setId?[3,4,5,0]:[0,1,2]
+   keyLight=cycle[(cycle.indexOf(keyLight)+1)%cycle.length]
+   refreshLook()
  }
  $('speed').onclick=()=>{
    speed=speed===1?.5:speed===.5?.25:1
@@ -286,20 +462,27 @@ async function inspect(){
  }
  $('pause').onclick=()=>play(!running)
  $('reset').onclick=home
- $('snap').onclick=()=>{
-   const save=$('snap')
-   save.disabled=true;render(true)
-   const frame=sceneFrame(),file='Claude_v21_'+use+'_'+view+'_'+frame+'f.png'
-   canvas.toBlob(async blob=>{
-     save.disabled=false
-     if(!blob){set('loading','保存失败，请重试');$('loading').className='warn';return}
+ async function snapshot(button,transparent){
+   button.disabled=true
+   try{
+     render(true,transparent)
+     const frame=sceneFrame()
+     const id=transparent?'':sets[setId]
+     const file='Claude_v21_'+(id?id+'_':'')+use+'_'+(film?'film':view)+'_'+frame+'f.png'
+     const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
+     if(!blob)throw Error('Empty PNG')
      const a=document.createElement('a')
      a.download=file
-     a.href=URL.createObjectURL(await creditedPNG(blob,frame));a.click()
+     a.href=URL.createObjectURL(await creditedPNG(blob,frame,id))
+     a.click()
      setTimeout(()=>URL.revokeObjectURL(a.href),6000)
-   },'image/png')
-   dirty=true
+   }catch(e){
+     console.warn('PNG',e)
+     report('保存失败，请重试')
+   }finally{button.disabled=false;dirty=true}
  }
+ $('snap').onclick=e=>snapshot(e.currentTarget,true)
+ for(const k of ['still','reelSave'])$(k).onclick=e=>snapshot(e.currentTarget,false)
  $('open').onclick=open
  $('back').onclick=close
  $('spin').onclick=()=>orbitSpin(!spin)
@@ -313,6 +496,7 @@ async function inspect(){
  }
  const points=new Map()
  canvas.onpointerdown=e=>{
+   if(film)return
    orbitSpin(false)
    canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])
    canvas.focus({preventScroll:true})
@@ -338,10 +522,10 @@ async function inspect(){
  }
  for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,e=>points.delete(e.pointerId))
  canvas.addEventListener('contextmenu',e=>e.preventDefault())
- canvas.ondblclick=home
- canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(.001*e.deltaY))},{passive:false})
+ canvas.ondblclick=()=>{if(!film)home()}
+ canvas.addEventListener('wheel',e=>{e.preventDefault();if(!film)zoom(Math.exp(.001*e.deltaY))},{passive:false})
  document.addEventListener('keydown',e=>{
-   if(!seen||e.altKey||e.metaKey||e.ctrlKey||e.target.type==='range'||e.target.localName==='video')return
+   if(e.defaultPrevented||film||!seen||e.altKey||e.metaKey||e.ctrlKey||e.target.type==='range'||e.target.localName==='video')return
    if(e.code==='Space'&&e.target.localName!=='button'){if(!e.repeat)play(!running);e.preventDefault();return}
    if(e.code==='KeyK'&&!e.repeat){open();e.preventDefault();return}
    if(e.code==='Comma'||e.code==='Period'){seek((Math.round(time*fps)+(e.code==='Comma'?-1:1))/fps);e.preventDefault();return}
@@ -354,13 +538,22 @@ async function inspect(){
     const dt=stamp?clamp((now-stamp)*.001,0,.112):0
     if(!stamp||dirty||dt>.029){
       stamp=now
-      step(dt)
-      if(spin){offset.yaw+=dt*23;dirty=true}
-      if(dirty){update();render();dirty=false}
+      if(film){
+        if(film.playing)showFrame(film.pos+dt)
+      }else{
+        if(running)elapsed+=dt*speed
+        step(dt)
+        if(spin){offset.yaw+=dt*23;dirty=true}
+      }
+      if(dirty){if(!film)update();render();dirty=false}
     }
     requestAnimationFrame(tick)
  }
- select('free');time=1;camera('face','cover')
+ const query=new URLSearchParams(location.search)
+ const startAt=sets.indexOf(query.get('set')||'station')
+ const first=startAt<0?1:startAt
+ locationShot(readySets[scenery.findIndex(b=>b.dataset.set===sets[first])]?first:0)
+ select('free');time=1
  update();render()
  const error=gl.getError()
  if(error)throw Error('WebGL '+error)
@@ -368,7 +561,13 @@ async function inspect(){
  document.querySelectorAll('.desk button,.desk input').forEach(b=>b.disabled=false)
  $('back').disabled=!lit()||!sample()?.open
  document.querySelectorAll('.art button').forEach(b=>b.disabled=false)
- new ResizeObserver(()=>{dirty=true}).observe(stage)
+ scenery.forEach((b,i)=>{b.disabled=!readySets[i]})
+ $('watch').disabled=readySets.includes(false)
+ if(!setId&&first)report('布景载入失败，已切换至棚拍。')
+ if(query.get('play')==='1'&&!$('watch').disabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches)watch()
+ if(!film&&query.get('wide')==='1')toggleWide()
+ const resize=new ResizeObserver(()=>{dirty=true})
+ resize.observe(stage);resize.observe(canvas)
  new IntersectionObserver(([x])=>{seen=x.isIntersecting;dirty=true;stamp=0}).observe(stage)
  canvas.addEventListener('webglcontextlost',e=>e.preventDefault())
  canvas.addEventListener('webglcontextrestored',()=>location.reload())

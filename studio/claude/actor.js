@@ -1,6 +1,7 @@
 // One WebGL2 pass in the real scene, sharing its depth and character mask.
 // Only fetched for the guest. No external loader, extra canvas or clock.
 import {shader,transform} from '../pilot.js'
+import {expose} from '../illumination.js'
 import {stationery} from './folio.js'
 import {vertex,fragment} from './material.js'
 import {puppet,morphAmount,toLocal,unit} from './pose.js'
@@ -166,12 +167,14 @@ function build(g,info,images,data,start){
     g.uniform1f(u.facePaint,o.facePaint??.80)
     // Key direction contains a broad camera fill and a lower warm lamp.
     const study=o.studyLight
-    const keyDir=unit(study===1?[-.817,.38,.525]:study===2?[.69,.286,-.58]:
-       [.48+.13*eye[0]/distance,.59,.82+.11*eye[2]/distance])
+    expose(g,u,s.lighting)
+    const keyDir=unit(s.lighting?.key??(study===1?[-.817,.38,.525]:study===2?[.69,.286,-.58]:
+       [.48+.13*eye[0]/distance,.59,.82+.11*eye[2]/distance]))
     g.uniform3fv(u.rake,keyDir)
     g.uniform3fv(u.portraitKey,toLocal(head,keyDir,true))
-    g.uniform3f(u.moonDir,.63,.54,-.87)
-    if(study===1)g.uniform4f(u.lightCue,1.232,.709,.543,jewel[3])
+    g.uniform3fv(u.moonDir,s.lighting?.rim||[.63,.54,-.87])
+    if(s.lighting)g.uniform4f(u.lightCue,1.04,.88,.57,jewel[3])
+    else if(study===1)g.uniform4f(u.lightCue,1.232,.709,.543,jewel[3])
     else if(study===2)g.uniform4f(u.lightCue,.782,1.05,1.194,jewel[3])
     else g.uniform4f(u.lightCue,1.04,.94,.758,jewel[3])
     g.uniform3f(u.jewel,jewel[0],jewel[1],jewel[2])
@@ -195,7 +198,7 @@ function build(g,info,images,data,start){
     }
     g.bindVertexArray(null)
     g.bindBufferBase(g.UNIFORM_BUFFER,0,null)
-    if(key.folio)(pages??=stationery(g)).paint(view,eye,o.linear||o.cel?1:0,key.folio)
+    if(key.folio)(pages??=stationery(g)).paint(view,eye,o.linear||o.cel?1:0,key.folio,s.lighting)
     return key
   }
   return {paint,dispose}

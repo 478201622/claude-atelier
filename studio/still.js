@@ -16,7 +16,9 @@ function textBlock(key, value) {
   return chunk
 }
 
-export async function creditedPNG(blob, frame) {
+const gardenCredit = "Moon garden vista • 月读漫游\nhttps://yachiyo.hk/roam/\n\n# MIT License\n\nCopyright (c) 2026 redchenk\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+
+export async function creditedPNG(blob, frame, set = '') {
   const bytes = new Uint8Array(await blob.arrayBuffer())
   const view = new DataView(bytes.buffer)
   if (view.getUint32(0) !== 0x89504e47) throw Error('Expected a PNG')
@@ -32,6 +34,9 @@ export async function creditedPNG(blob, frame) {
         textBlock('Author', '角色原案 ZipZipPipe · 3D 改编 夏茵之梦'),
         textBlock('Copyright', '《Claude Atelier》v21 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/'),
         textBlock('Source', 'https://github.com/478201622/claude-atelier/blob/main/LICENSE.md'))
+      if (set) parts.push(textBlock('Description', 'Claude Atelier / ' + set))
+      if (set==='moon') parts.push(textBlock('Comment',
+        gardenCredit))
       tagged = true
     }
     if (!ignored.has(tag)) parts.push(bytes.subarray(i, end))

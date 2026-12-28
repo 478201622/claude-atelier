@@ -24,6 +24,10 @@
 
 具体条款见 [CC BY-NC-SA 4.0 法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)。网页查看器的程序代码另计，以上模型许可不授予程序代码的使用许可。
 
+## 网页布景
+
+夕照站台、雨夜书房和月下灯庭渲染图中的原创部分沿用上述 CC BY-NC-SA 4.0 许可。月下灯庭两张布景（`assets/moon.webp` 和 `assets/moon-floor.webp`）的远景取自 [月读漫游](https://yachiyo.hk/roam/)，经取景、调色后与新建的木平台、灯笼和花枝合成。该来源内容单独保留 © 2026 redchenk 及 [MIT 许可全文](assets/moon-LICENSE.txt)。分享含该远景的布景或截图时请一并保留这份声明。
+
 ## 制作与参考
 
 使用 Blender、程序化建模与 Codex 辅助制作。造型研究含 AI 辅助生成的对照图。本次改编从平面设计建立三维几何与材质，增加骨骼和表情控制、独立动作与书信互动。角色名称及相关商标用于说明作品来源。此为独立同人项目，与 Anthropic 无隶属或赞助关系。
@@ -41,3 +45,5 @@
 **3D adaptation, rigging, animation and paper props** by [夏茵之梦](https://github.com/478201622). The licensable creative contributions to the model, materials, textures, rig, weights, morphs, animation, props, original reading texts and renders are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This includes the editable Blender files, the GLB assets and the corresponding web model data. Credit both creators, link to [the project](https://github.com/478201622/claude-atelier) and the license, identify changes, and share adaptations under the same or a compatible license. Non-commercial use only. See the [legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
 
 The license is limited to these contributions. Rights in the original character design, third-party works, trademarks and viewer software remain separate. This is an independent, AI-assisted fan work with no affiliation with or endorsement by Anthropic.
+
+The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 terms. The distant scenery in `assets/moon.webp` and `assets/moon-floor.webp` is reframed and color graded from [Yachiyo Roam](https://yachiyo.hk/roam/) and composited with new scenery. This source material remains under its separate [MIT notice](assets/moon-LICENSE.txt), © 2026 redchenk. Keep this notice with copies that include the vista.
