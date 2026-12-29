@@ -1,23 +1,25 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Atelier · 动作室</title>
-<meta name="description" content="查看 V32 的长发侧影与衣饰细节，旋转镜头，逐帧播放散步、协调跑、冲刺、回头招手与小跑挥手。">
+<title>Claude Atelier · 衣装细作与动作室</title>
+<meta name="description" content="同机位对照 V32 与 V33 衣装，旋转镜头，逐帧播放散步、协调跑、冲刺、回头招手与小跑挥手。">
 <meta name="author" content="夏茵之梦">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./motion.css?v=32">
+<link rel="stylesheet" href="./motion.css?v=33">
 </head><body>
 <header>
  <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
- <div class="heading"><strong>动作室</strong><span> / </span><span>长发侧影　32</span></div>
+ <div class="heading"><strong>动作室</strong><span> / </span><span>衣装细作　33</span></div>
  <div class="about-row"><a href="./index.html">← 书页与来信</a><button id="info">关于作品 <span>↗</span></button></div>
 </header>
 <main>
 <section id="stage">
   <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
-  <div class="label"><span id="ver">V.32</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div class="label"><span id="ver">V.33</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div id="editions" role="group" aria-label="在同一个机位对照衣装，按 C 切换"><button id="then32" title="查看修改前的衣装 (C)">V32　原版</button><button id="now33" title="查看本次精修 (C)">V33　精修</button></div>
   <div class="tools"><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
+  <div id="lamp33"><button id="reset33" type="button" title="主光复位">主光</button><input id="sweep" aria-label="主光水平角度" type="range" min="-105" max="105" step="1" value="0"><output id="angle33" for="sweep">0°</output></div>
   <div id="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
   <div id="loading"><i>Claude</i><div id="loadTxt">正在准备画室…</div><div id="meter"><span></span></div></div>
 </section>
@@ -32,7 +34,7 @@
  <div class="feet"><div><b>左</b><i id="lmark"></i><span id="left"></span></div><div><b>右</b><i id="rmark"></i><span id="right"></span></div></div></div>
 </aside>
 <div class="playback">
- <div id="poseMenu"><span>定姿观察</span><span class="secondary">拖动旋转，滚轮拉近，按 <kbd>R</kbd> 复位。</span><button id="return">▶　播放动作</button></div>
+ <div id="poseMenu"><span>定姿观察</span><span class="secondary">拖动旋转，滚轮拉近　<kbd>C</kbd> 对照　<kbd>R</kbd> 复位</span><button id="return">▶　播放动作</button></div>
  <div id="transport"><button class="step" id="prev" aria-label="上一帧" title="上一帧（←）">❮</button><button id="play" aria-label="暂停" title="空格键"></button><button class="step" id="next" aria-label="下一帧" title="下一帧（→）">❯</button></div>
  <span id="current" class="time"></span>
  <div class="scrubber"><input type="range" min="0" max="240" step="1" value="0" id="slider" aria-label="动作进度"><div id="ticks"></div></div>
@@ -43,8 +45,8 @@
 </main>
 <footer><span id="count">60 FPS</span><span>空格 播放 / 暂停　　← → 逐帧　　1 — 5 选动作</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
 <dialog id="credits"><button id="close" aria-label="关闭">×</button>
-<h2>长发侧影</h2>
-<p>从「侧面半身」看后发如何沿着腰线落下，切到「发尾与裙面」看发梢的收束。拖到斜后方，可观察内外层起伏。按 R 复位，按空格键切换到当前动作。</p>
+<h2>衣装细作</h2>
+<p>拖动主光滑杆，观察「肩绣」和「裙绣」在不同方向的光线下如何变化，点「主光」复位。拉近「袖口」看双层花边，「花扣」看腰间金属压纹。按 C 可在同一机位切换前后两版。按空格播放动作。</p>
 <p>用 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> 的五段动作，驱动 Claude 原有的 160 根骨骼。按人物体态与长靴调整了步幅、步态循环和脚掌支撑。手腕、指节和衣发随身体动作单独调整。</p>
 <p>镜头在前进时跟随人物。点「显示落点」可检查靴底与地面的接触。绿色代表左脚，橙色代表右脚，小圈是后跟，大圈是前掌。「左手」「右手」跟随单侧手腕，便于逐帧看握姿。「后发」跟随背部，拖动可看侧面。切换为「顺序播放」可连续看完五段。</p>
 <p>角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289" target="_blank" rel="noopener">ZipZipPipe</a>　·　三维改编与绑定 <a href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">夏茵之梦</a><br>三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，仅限非商业使用。</p>
@@ -159,4 +161,4 @@ void main(){
  float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
  frag=vec4(col+n*.008,1.);
 }</script>
-<script type="module" src="./motion.js?v=32"></script></body></html>
+<script type="module" src="./motion.js?v=33"></script></body></html>

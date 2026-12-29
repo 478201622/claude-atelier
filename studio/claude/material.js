@@ -11,6 +11,12 @@ layout(location=4) in vec2 texcoord;
 layout(location=5) in vec4 joints;
 layout(location=6) in vec4 weights;
 layout(location=7) in vec2 sewing;
+layout(location=8) in vec2 fabricCoord;
+layout(location=9) in vec2 register33;
+layout(location=10) in float pleat;
+centroid out float depth33;
+centroid out vec2 loom;
+centroid out vec2 supportUV;
 centroid out vec2 weaveInfo;
 uniform mediump int kind;
 uniform vec4 micro;
@@ -30,7 +36,7 @@ centroid out vec3 ink;
 centroid out float ao;
 centroid out vec2 uv;
 void main(){
-  weaveInfo=vec2(sewing.x,sewing.y/65535.);
+  weaveInfo=vec2(sewing.x,sewing.y/65535.);loom=fabricCoord;supportUV=register33;depth33=pleat;
   mat4 skin=deform[int(joints.x)]*weights.x;
   if(weights.y>0.)skin+=deform[int(joints.y)]*weights.y;
   if(weights.z>0.)skin+=deform[int(joints.z)]*weights.z;
@@ -191,6 +197,12 @@ centroid in vec3 n,p,ink,formN,combT;
 centroid in vec2 uv;
 centroid in float ao;
 centroid in vec2 weaveInfo;
+centroid in vec2 loom;
+centroid in vec2 supportUV;
+centroid in float depth33;
+uniform highp sampler2D impression;
+uniform highp sampler2DArray needle33;
+uniform bool couture;
 uniform bool v29;
 uniform bool edition30;
 uniform bool shoulder31;
@@ -298,7 +310,7 @@ void main(){
   W=normalize(eye-ws);
   if(isolate30!=0){
     int id=int(floor(weaveInfo.x+.5));
-    bool hand=(kind>=50&&kind<=55)||(id>=12&&id<=17)||(id>=181&&id<=200);
+    bool hand=(kind>=50&&kind<=55)||(id>=12&&id<=17)||(id>=181&&id<=200)||id==276||id==277;
     if(!hand||float(isolate30)*p.x<0.)discard;
   }
 
@@ -859,6 +871,19 @@ void main(){
     int part29=int(floor(weaveInfo.x+.5));
     float shadeKey=silkShadow(ws,N);
     float vis=clamp(weaveInfo.y,0.,1.);
+    if(couture && supportUV.x>0.){
+      float clear=0.;
+      if(part29==18)clear=1.-smoothstep(.152,.187,uv.y);
+      if(part29==33)clear=(1.-smoothstep(.47,.55,uv.y))*.935;
+      if(part29==12||part29==15)clear=(1.-smoothstep(.214,.313,uv.y))*.928;
+      if(part29==188||part29==198)clear=.855;
+      if(part29==142)clear=(1.-smoothstep(.059,.136,uv.y))*.477;
+      if(part29==151)clear=(1.-smoothstep(.085,.193,uv.y))*.354;
+      if(part29==62)clear=(1.-smoothstep(.053,.162,uv.y))*.758;
+      if(part29==78||part29==81)clear=.799;
+      float seat33=texture(impression,supportUV).r;
+      vis=mix(vis,.998,clear)*(1.-seat33*.372);
+    }
     float edge=pow(sat(1.-k),2.45);
     float window29=sat(dot(N,L)*.73+.27);
     vec3 localN=normalize(cross(dFdx(p),dFdy(p))+vec3(1.e-15));
@@ -872,7 +897,7 @@ void main(){
     if(satin||nappa||whiteCloth||kind==72||redThread||tassel||braid||stitch){
       float yarn=satin29(p,localN,nappa?.675:1.06);
       float slubs=satin29(p+vec3(0.,0.,.0036),localN,nappa?1.5:2.34);
-      float grain29=.121*yarn+.042*slubs;
+      float grain29=(couture&&kind>=70?.135:1.)*(.121*yarn+.042*slubs);
       vec3 textile=base;
       float strength=.68;
       if(whiteCloth){
@@ -887,7 +912,7 @@ void main(){
       }
       if(kind==72)textile=mix(vec3(.562,.348,.308),base,.29);
       if(nappa){
-        if(kind==82)textile=mix(vec3(.912,.757,.663),base,.31);
+        if(kind==82)textile=mix(vec3(.912,.757,.663),base,couture?.127:.31);
         if(kind==74)textile=vec3(.092,.048,.033)+.64*base;
         if(kind==28||kind==34)textile=mix(vec3(.113,.052,.036),base,.54);
         grain29*=.61;
@@ -983,8 +1008,139 @@ void main(){
     }
     if(satin||nappa||whiteCloth||kind==72||redThread||tassel||braid||stitch||kind==24||kind>=76&&kind<85||kind==8||kind==7||kind==19){
       float freq=satin?.266:(nappa?.318:(whiteCloth?.33:.306));
+      if(couture&&kind>=70&&kind!=76&&kind!=77)freq*=whiteCloth?.572:.74;
       c*=1.-freq*shadeKey*vec3(.898,1.163,1.13);
     }
+      // V33. The loom follows the two material axes of the pattern, even in motion.
+      if(couture && kind>=70 && part29!=4 && part29!=5){
+        bool flounce=kind==71, weft=kind==70, inner33=part29==62||kind==72;
+        bool faille33=flounce||weft||kind==72;
+        bool ribbon33=(kind==73||kind==75)&&part29!=34&&part29!=262;
+        bool calf33=kind==74||kind==82;
+        bool petal33=(part29==166||part29==259)&&loom.x>=-.1;
+        bool hasMap33=faille33||ribbon33||calf33||petal33||kind==85;
+        int tile33=weft?0:(flounce?1:(ribbon33?2:(calf33?3:(petal33?4:5))));
+        vec2 dx33=dFdx(loom),dy33=dFdy(loom);
+        vec3 px33=dFdx(ws),py33=dFdy(ws);
+        vec3 tay=px33*dy33.y-py33*dx33.y;
+        vec3 tax=py33*dx33.x-px33*dy33.x;
+        // A signed frame also works on mirrored panels. The normal is face-forward.
+        float orient=sign(dx33.x*dy33.y-dx33.y*dy33.x);
+        vec3 A33=tay-N*dot(N,tay),B33=tax-N*dot(N,tax);
+        A33*=orient*inversesqrt(max(dot(A33,A33),1.e-23));
+        B33*=orient*inversesqrt(max(dot(B33,B33),1.e-23));
+        vec4 plate33=textureGrad(needle33,vec3(loom,float(tile33)),dx33,dy33)-.5;
+        float fibre=hasMap33?plate33.b:0.;
+        vec3 delta33=plate33.x*A33-plate33.y*B33;
+        float scale33=petal33?.912:(calf33?.628:(ribbon33?.735:.46));
+        vec3 warpN=normalize(N+delta33*scale33);
+        float directional33=dot(warpN,L)-dot(N,L);
+        float lit33=.5+.5*dot(N,L);
+        vec3 H33=normalize(W+L);
+        float V33=sat(dot(warpN,H33));
+        float haze33=pow(1.-sat(dot(N,W)),2.54);
+        if(faille33){
+          // Neutral silk in the window and cool bounce inside the turned hems.
+          vec3 bias33=flounce?vec3(1.069,1.121,1.158):vec3(1.023,1.096,1.126);
+          if(part29==62)bias33=vec3(1.03,1.082,1.091);
+          if(kind==72)bias33=vec3(.846,.915,.995);
+          c*=bias33;
+          float fres=pow(V33,flounce?11.:18.);
+          float return33=pow(sat(1.-abs(dot(B33,H33))),4.);
+          c*=1.+.947*fibre+.38*directional33;
+          float gloss33=(fres*(.56+.44*return33)+.33*haze33)*(flounce?.108:.078);
+          vec3 back33=vec3(.038,.042,.069)*(1.-lit33);
+          if(kind==72)back33*=.38;
+          c+=(vec3(1.,.935,.856)*gloss33+back33)*(.36+.64*vis)*(1.-.67*shadeKey);
+          if(flounce||part29==62){
+            float seam33=1.-smoothstep(.006,.047,uv.y);
+            c+=vec3(.065,.06,.047)*seam33*(.31+.69*lit33);
+          }
+          float valley33=min(depth33,0.);
+          c*=1.+.055*(lit33-.66);
+          float ecru33=(part29==142||part29==151||part29==12||part29==15)?.165:.074;
+          float pulse33=inner33?.29:ecru33;
+          c*=1.+pulse33*(.46*depth33+.78*valley33);
+          if(inner33){
+             // Occlusion at mounting seam, lighter where the ribbon rolls out.
+             c*=1.-.36*smoothstep(.045,.317,uv.y);
+             c+=vec3(.058,.043,.044)*max(depth33,0.)*sat(dot(N,W));
+          }
+          if(part29==18)c*=1.+.07*valley33;
+          if(part29==142)c*=vec3(1.005,.988,.961);
+          if(part29==151)c*=vec3(1.073,1.052,1.01);
+        }
+        if(part29==262||part29==34){
+          c*=vec3(.883,.884,.934)*(1.+.074*thread29(uv.y*24.));
+          c+=vec3(.026,.017,.011)*pow(sat(dot(N,H33)),14.);
+        }
+        if(ribbon33){
+          // Jacquard. The floating weft reverses inside each medallion.
+          float fig=smoothstep(.008,.148,fibre-.376*plate33.a);
+          float line33=dot(mix(B33,A33,fig),H33);
+          float rake33=exp(-16.*line33*line33)*pow(V33,5.);
+          float bronze=pow(V33,21.)*(.21+.79*fig);
+          c*=kind==75?vec3(1.002,.84,.727):vec3(.859,.826,.918);
+          c*=1.+1.09*fibre+.485*directional33;
+          vec3 silk33=kind==75?vec3(1.,.43,.13):vec3(1.,.71,.492);
+          c+=silk33*((.022+.062*fig)*rake33+.062*bronze+.026*haze33+.031*fig)*(.39+.61*vis)*(1.-.39*shadeKey);
+        }
+        if(calf33){
+          float counter=pow(V33,clamp(31.+plate33.a*114.,14.,56.));
+          float quiet33=pow(V33,7.);
+          c*=kind==82?vec3(1.01,1.079,1.116):vec3(.816,.781,.829);
+          c*=1.+(kind==82?.86:1.27)*fibre+.354*directional33;
+          float polish=(.026*quiet33+.038*counter+.018*haze33)*(.22+.78*lit33);
+          c+=vec3(1.,.814,.705)*(polish-.037*plate33.a)*(.45+.55*vis);
+        }
+        if(petal33){
+          // Two fans crossing a recessed midrib. Fade the thread map with mip level.
+          float fan33=loom.y*19.-abs(loom.x-.5)*4.07+sin(loom.y*6.283)*.31;
+          float bars33=thread29(fan33)+.25*thread29(fan33*2.);
+          float s33=smoothstep(.427,.573,loom.x);
+          float ridge33=abs(loom.x-.5)*2.;
+          vec3 stitch33=normalize(A33*.812+B33*mix(-.547,.547,s33)+1.e-6);
+          float sil33=pow(sat(1.-square(dot(stitch33,H33))),12.)*pow(V33,4.);
+          float grad33=.32+.68*sin(3.141593*clamp(loom.y,.0,1.));
+          float trough33=smoothstep(.0,.137,ridge33)*(1.-smoothstep(.61,.995,ridge33));
+          c*=vec3(.941,.818,.705)*(.824+.23*trough33+.14*grad33);
+          c*=1.+1.33*fibre+.75*directional33+.202*bars33;
+          c*=mix(vec3(.97,.713,.58),vec3(1.,1.21,1.32),.5+.5*loom.y);
+          c*=.91+.162*s33;
+          c*=vec3(.99,.864,.836);
+          c+=vec3(.263,.101,.025)*(.142+sil33*.664+.31*pow(V33,13.))*(.45+.55*trough33)*(.45+.55*grad33);
+        }else if(kind==78){
+          c*=vec3(.936,.842,.804);
+          if(part29==165||part29==261)c+=vec3(.092,.038,.009)*(.58+lit33);
+        }
+        if(kind==80||kind==79){
+          if(part29>=276&&part29<=280){
+            c*=vec3(1.055,1.093,1.106);
+            c+=vec3(.081,.068,.033)*pow(sat(dot(N,H33)),7.);
+          }else c*=vec3(1.055,1.112,1.102);
+        }
+        if(kind==81){
+          c*=vec3(.922,.8,.796);
+          float ply=thread29(uv.x*3.+uv.y*24.);
+          c*=1.+.103*ply;
+          c+=vec3(.067,.041,.027)*lobe(N,L,.282);
+        }
+        if(kind==85)c*=1.+1.04*fibre+.456*directional33;
+        if(part29==156){
+          float glow33=uv.y;
+          float shards33=.5+.5*cos(62.831853*uv.x);
+          c*=vec3(.846,.658,.557)+vec3(.086,.054,.017)*shards33+.192*smoothstep(.18,.86,glow33);
+          c+=vec3(.407,.143,.029)*pow(lit33,3.)*smoothstep(.47,.86,uv.y);
+          c+=vec3(.47,.334,.171)*lobe(N,F,.109);
+        }
+        if(kind==76||kind==77){
+          if(part29==281)c=c*.244+vec3(.097,.036,.008);
+          else if(part29==282)c=c*vec3(1.15,1.27,1.28)+vec3(.14,.079,.02);
+          else if(part29==36||part29==37)c*=vec3(.73,.649,.523);
+          else c=c*vec3(.989,1.03,1.018)+vec3(.025,.011,.003);
+        }
+      }
+
     if(edition30&&kind>=51&&kind<=55){
       float sheen=smoothstep(.43,1.,sat(dot(N,F)));
       if(kind==51||kind==55)c=mix(c,c*vec3(1.01,1.105,1.073)+vec3(.071,.055,.043)*sheen,.72);

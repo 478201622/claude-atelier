@@ -3,7 +3,7 @@
 import {shader,transform} from '../pilot.js'
 import {expose} from '../illumination.js'
 import {stationery} from './folio.js'
-import {vertex,fragment} from './material.js?v=32'
+import {vertex,fragment} from './material.js?v=33'
 import {puppet,morphAmount,toLocal,unit} from './pose.js'
 
 // Reuse the town's depth-tested star pass. No extra GL resources or
@@ -43,7 +43,7 @@ export async function readClaude(url,signal,onProgress){
   const tag=new DataView(data),start=8+tag.getUint32(4,true)
   if(tag.getUint32(0,true)!==0x3141434d||start>data.byteLength)throw Error('Claude 资源头异常')
   const info=JSON.parse(new TextDecoder().decode(new Uint8Array(data,8,start-8)))
-  if(!info.finishing?.startsWith("32 |")||info.version!==17||info.bones.length!==160)throw Error('Claude 骨架版本不符')
+  if(!info.finishing?.startsWith("33 |")||info.version!==17||info.bones.length!==160)throw Error('Claude 骨架版本不符')
   // Reassemble the lossless byte planes before binding any GPU buffers.
   // Arithmetic is modulo 256, including the original IEEE-754 bits.
   if(info.planes===1){
@@ -59,7 +59,7 @@ export async function readClaude(url,signal,onProgress){
       }
     }
     restore(info.index,4);restore(info.position,12);restore(info.normal,12)
-    restore(info.attributes,20);restore(info.sewing,4)
+    restore(info.attributes,20);restore(info.sewing,4);restore(info.loom,4);restore(info.contactUV,4)
     for(const list of [info.morph,info.activeMorph]){
       for(const [,,ids,delta] of list){restore(ids,4);restore(delta,24)}
     }
@@ -80,10 +80,12 @@ export async function readClaude(url,signal,onProgress){
 function build(g,info,images,data,start){
   const {p,u}=shader(g,vertex,fragment)
   const buffers=[],textures=[],vao=g.createVertexArray()
-  let pages,canopy,sunFbo,projector,shadow
+  let jacquard,impression,pages,canopy,sunFbo,projector,shadow
   function dispose(){
     pages?.dispose()
     if(canopy)g.deleteTexture(canopy)
+    if(jacquard)g.deleteTexture(jacquard)
+    if(impression)g.deleteTexture(impression)
     if(sunFbo)g.deleteFramebuffer(sunFbo)
     if(shadow)g.deleteProgram(shadow.p)
     if(projector)g.deleteProgram(projector.p)
@@ -118,6 +120,9 @@ function build(g,info,images,data,start){
     field(3,1,g.UNSIGNED_BYTE,true,20,15)
     field(4,2,g.HALF_FLOAT,false,20,16)
     upload(bytes(info.sewing));field(7,2,g.UNSIGNED_SHORT,false,4,0)
+    upload(bytes(info.loom));field(8,2,g.HALF_FLOAT,false,4,0)
+    upload(bytes(info.relief));field(10,1,g.BYTE,true,1,0)
+    upload(bytes(info.contactUV));field(9,2,g.UNSIGNED_SHORT,true,4,0)
     upload(bytes(info.index),g.ELEMENT_ARRAY_BUFFER)
     g.bindVertexArray(null)
     block=upload(160*64,g.UNIFORM_BUFFER,true)
@@ -141,6 +146,24 @@ function build(g,info,images,data,start){
     g.generateMipmap(g.TEXTURE_2D)
     g.bindTexture(g.TEXTURE_2D,old)
     g.useProgram(p);g.uniform1i(u.silkGrain,1);g.uniform1i(u.silkParams,2);g.uniform1i(u.fringeField,3)
+    jacquard=g.createTexture()
+    const oldLoom=g.getParameter(g.TEXTURE_BINDING_2D_ARRAY)
+    g.bindTexture(g.TEXTURE_2D_ARRAY,jacquard)
+    g.texImage3D(g.TEXTURE_2D_ARRAY,0,g.RGBA8,info.width,info.width,info.layers,0,g.RGBA,g.UNSIGNED_BYTE,bytes(info.swatch))
+    g.texParameteri(g.TEXTURE_2D_ARRAY,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
+    g.texParameteri(g.TEXTURE_2D_ARRAY,g.TEXTURE_MAG_FILTER,g.LINEAR)
+    g.generateMipmap(g.TEXTURE_2D_ARRAY)
+    g.bindTexture(g.TEXTURE_2D_ARRAY,oldLoom)
+    g.uniform1i(u.needle33,5)
+    impression=g.createTexture()
+    g.bindTexture(g.TEXTURE_2D,impression)
+    g.texImage2D(g.TEXTURE_2D,0,g.R8,4096,2048,0,g.RED,g.UNSIGNED_BYTE,bytes(info.imprint))
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE)
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+    g.generateMipmap(g.TEXTURE_2D)
+    g.bindTexture(g.TEXTURE_2D,old)
+    g.uniform1i(u.impression,6)
   }catch(error){dispose();throw error}
 
   const base=floats(info.position),smooth=floats(info.normal)
@@ -204,7 +227,10 @@ function build(g,info,images,data,start){
     expose(g,u,s.lighting)
     const keyDir=unit(s.lighting?.key??(study===1?[-.817,.38,.525]:study===2?[.69,.286,-.58]:
        [.48+.13*eye[0]/distance,.59,.82+.11*eye[2]/distance]))
-    lightSurface(keyDir,o.isolate||0)
+    lightSurface(keyDir,o.isolate||0,o.couture!==false)
+    g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,impression)
+    g.activeTexture(g.TEXTURE5);g.bindTexture(g.TEXTURE_2D_ARRAY,jacquard)
+    g.uniform1i(u.couture,o.couture===false?0:1)
     g.uniform3fv(u.rake,keyDir)
     g.uniform3fv(u.portraitKey,toLocal(head,keyDir,true))
     g.uniform3fv(u.moonDir,s.lighting?.rim||[.63,.54,-.87])
@@ -226,7 +252,7 @@ function build(g,info,images,data,start){
     g.depthMask(true);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL)
     g.disable(g.CULL_FACE);g.disable(g.BLEND)
     for(const mat of info.packets){
-      const [offset,count]=close?mat.close:mat.travel
+      const [offset,count]=o.couture===false?mat.prior:close?mat.close:mat.travel
       g.uniform3fv(u.albedo,mat.color);g.uniform3fv(u.emission,mat.emission)
       g.uniform1f(u.rough,mat.rough);g.uniform1f(u.metal,mat.metal)
       g.uniform1i(u.kind,mat.kind);g.uniform1i(u.skirt,mat.skirt)
@@ -255,14 +281,14 @@ function build(g,info,images,data,start){
       energy=exp(-v.y*1.76);
   }`,`in float energy;out vec4 frag;void main(){frag=vec4(energy,0.,0.,1.);}`)
   g.uniformBlockBinding(shadow.p,g.getUniformBlockIndex(shadow.p,'JointPalette'),0)
-  function cast(palette){
+  function cast(palette,refine=true){
     g.useProgram(shadow.p);g.bindBufferBase(g.UNIFORM_BUFFER,0,block);g.bufferSubData(g.UNIFORM_BUFFER,0,palette)
     g.disable(g.DEPTH_TEST);g.disable(g.CULL_FACE);g.enable(g.BLEND)
     g.blendEquation(g.MAX);g.blendFunc(g.ONE,g.ONE)
     g.bindVertexArray(vao)
     for(const mat of info.packets){
       if(mat.kind<10 || (mat.kind>13 && mat.kind<20) || mat.kind===50 || mat.kind>=70 && ![70,71,72,74,82].includes(mat.kind)) continue
-      const [start,num]=mat.travel
+      const [start,num]=refine?mat.travel:mat.prior
       g.drawElements(g.TRIANGLES,num,g.UNSIGNED_INT,start)
     }
     g.bindVertexArray(null)
@@ -300,7 +326,7 @@ function build(g,info,images,data,start){
   g.bindFramebuffer(g.FRAMEBUFFER,null)
   g.bindTexture(g.TEXTURE_2D,null)
   g.useProgram(p);g.uniform1i(u.canopy29,4)
-  function lightSurface(lamp,cutaway){
+  function lightSurface(lamp,cutaway,refine){
     const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
     const dir=unit(lamp)
     const H=unit(cross([0,1,.037],dir)),V=cross(dir,H)
@@ -321,7 +347,8 @@ function build(g,info,images,data,start){
       for(const mat of info.packets){
         if((mat.kind>=41&&mat.kind<50)||mat.kind===56||mat.kind===79||mat.kind===80)continue
         if(cutaway&&!(mat.kind>=50&&mat.kind<=55||[29,70,71,76,77,79,80,81].includes(mat.kind)))continue
-        const [start,num]=mat.close
+        if(refine&&mat.kind===78)continue
+        const [start,num]=refine?mat.close:mat.prior
         g.drawElements(g.TRIANGLES,num,g.UNSIGNED_INT,start)
       }
       g.bindVertexArray(null)

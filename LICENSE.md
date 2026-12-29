@@ -8,7 +8,7 @@
 
 可以直接复制下行，发布修改版时在后面加上改编者和具体改动。
 
-> 《Claude Atelier》v32 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 走跑与招手基于 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+> 《Claude Atelier》v33 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 走跑与招手基于 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ## 角色原案
 
@@ -16,7 +16,7 @@
 
 ## 模型与作品
 
-夏茵之梦将本仓库和 v32 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
+夏茵之梦将本仓库和 v33 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
 
 - 可以为非商业目的复制、分享和改编。
 - 分享时请适当署名，保留已有署名和权利说明，附上来源与许可链接，并指明是否作过修改。
@@ -26,7 +26,7 @@
 
 ## 走跑与招手
 
-V32 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
+V33 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
 
 ## 网页布景
 

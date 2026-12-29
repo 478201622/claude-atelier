@@ -30,9 +30,9 @@ export async function creditedPNG(blob, frame, set = '') {
     const tag = String.fromCharCode(...bytes.subarray(i + 4, i + 8))
     if (end > bytes.length) throw Error('Truncated PNG')
     if (tag === 'IDAT' && !tagged) {
-      parts.push(textBlock('Title', 'Claude Atelier v32 · F ' + frame),
+      parts.push(textBlock('Title', 'Claude Atelier v33 · F ' + frame),
         textBlock('Author', '角色原案 ZipZipPipe · 3D 改编 夏茵之梦'),
-        textBlock('Copyright', '《Claude Atelier》v32 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/'),
+        textBlock('Copyright', '《Claude Atelier》v33 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/'),
         textBlock('Source', 'https://github.com/478201622/claude-atelier/blob/main/LICENSE.md'))
       if (set) parts.push(textBlock('Description', 'Claude Atelier / ' + set))
       if (set==='moon') parts.push(textBlock('Comment',
