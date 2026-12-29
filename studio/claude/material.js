@@ -1,5 +1,5 @@
 import {setLight} from '../illumination.js'
-// Atelier v21. The revised skin, mouth shapes and copper pigment are in
+// Atelier v27. The revised skin, mouth shapes and copper pigment are in
 // the vertex data. World lighting follows the same posed armature.
 // Moon Flight supplies the lens, stage lighting and shared depth buffer.
 export const vertex=`
@@ -23,7 +23,7 @@ vec3 swing(vec3 p,vec3 axis,float a){
   return c*p+sin(a)*cross(axis,p)+(1.-c)*dot(axis,p)*axis;
 }
 layout(std140) uniform JointPalette { mat4 deform[160]; };
-centroid out vec3 n,p,ws,formN;
+centroid out vec3 n,p,ws,formN,combT;
 centroid out vec3 ink;
 centroid out float ao;
 centroid out vec2 uv;
@@ -50,7 +50,7 @@ void main(){
   // Compute the broad surface in the bind pose, before swinging the hair.
   // The crown follows one ellipsoid. Below the jaw the curtain fans out
   // towards the hem, with the front pieces resting on the shoulders.
-  formN=N;
+  formN=N;combT=vec3(0.,1.,0.);
   if(kind>=11&&kind<=13){
     float drop=1.-smoothstep(1.429,1.574,pos.y);
     float end=1.-smoothstep(.91,1.41,pos.y);
@@ -61,6 +61,10 @@ void main(){
     vec3 tail=vec3(side,-.049-.124*end,2.*forward-1.);
     vec3 shape=mix(cap,tail,drop);
     formN=mat3(skin)*shape;
+    vec3 shell=normalize(shape);
+    vec3 flow=vec3(-pos.x*(.59+.94*end),1.,mix(.102,-.03,forward)*drop);
+    vec3 along=flow-shell*dot(flow,shell);
+    combT=mat3(skin)*along*inversesqrt(max(.001,dot(along,along)));
   }
   // The cape, stitched trim and sunflower have matching blends between
   // chest and upper arm. Linear skinning pinches the cloth into the sleeve
@@ -180,7 +184,7 @@ void main(){
 }
 `
 export const fragment=`
-centroid in vec3 n,p,ink,formN;
+centroid in vec3 n,p,ink,formN,combT;
 centroid in vec2 uv;
 centroid in float ao;
 layout(location=0) out vec4 frag;
@@ -224,19 +228,19 @@ void main(){
   // Light the hair as a whole, preserving each strand's true normal for
   // fibre direction and fine contact lines. This never moves the geometry.
   vec3 lockNormal=N;
-  float softHair=(kind>=11&&kind<=13&&rig>0)?hairPaint:0.;
+  float softHair=(kind>=11&&kind<=13)?(rig>0?.241+.75*hairPaint:.52):0.;
   float insideHair=0.;
   if(softHair>0.){
     vec3 form=formN*inversesqrt(max(dot(formN,formN),1.e-6));
     float front=dot(form,W);
     // The underside visible behind the jaw receives less bounce.
-    insideHair=(1.-smoothstep(-.77,.015,front))*(1.-smoothstep(1.48,1.598,p.y));
+    insideHair=(1.-smoothstep(-.77,.015,front))*(1.-smoothstep(1.495,1.609,p.y));
     // Roll through the tangent without a hard normal flip on turns.
     form=normalize(form+W*(sqrt(front*front+.034)-front));
     float crown=smoothstep(1.558,1.696,p.y);
     float tips=1.-smoothstep(.83,1.26,p.y);
     float fringe=smoothstep(.02,.077,p.z)*smoothstep(1.512,1.581,p.y);
-    float blend=.807+.125*crown-.085*tips+.046*fringe;
+    float blend=.879+.083*crown-.16*tips-.037*fringe;
     N=normalize(mix(N,form,softHair*blend));
   }
   float k=sat(dot(N,W));
@@ -399,28 +403,30 @@ void main(){
       float backlit=1.-smoothstep(-.57,.14,H.z);
       cel+=vec3(1.05,1.36,1.65)*point*detail*(1.-.43*backlit);
       cel+=key*(tip*1.528+.141*exp(-square((x-H.x*1.64)/2.9)-square((y-11.)/5.6)))*(1.-.41*backlit);
-      // The outer lip seam follows both UV islands through every vowel.
-      // Keep a warm, tapered broken line and a single lower-lip glint.
-      float v=(uv.y-.59277)*62.;  // row 83 of 140 after half-float packing
-      float lips=1.-smoothstep(7.8,10.56,ax);
-      float mouth=(1.-smoothstep(9.46,14.6,ax))*(1.-smoothstep(1.57,4.18,abs(v)));
-      float line=exp(-square(v/(.384+.068*width)));
-      float ends=(.98-.346*exp(-square((x+.31)/1.24)))*(1.-.28*smoothstep(3.8,9.85,ax));
-      // Shade the lip base with the surrounding face. Feather the tint in
-      // UV space to avoid a pale patch at the corners in backlight.
-      vec3 lipLight=fill*(1.-vec3(.317,.302,.226)*backlit);
-      mouth*=1.-backlit*smoothstep(.43,1.31,square(x/12.9)+square(v/3.92));
-      vec3 lipGround=lipLight*vec3(.833,.52,.436);
-      float stain=exp(-square((v-.29)/1.575));
-      vec3 red=lipGround*(1.-vec3(-.072,.239,.301)*stain*lips);
-      red=mix(red,vec3(.593,.144,.086)*lipLight,ends*line*lips);
-      cel=mix(cel,red,mouth*.984);
-      float pearl=exp(-square((x-.93)/1.68)-square((v-2.015)/.295));
-      cel+=pearl*vec3(.993,.875,.749)*mouth*detail*(1.-.65*backlit);
-      // The lip shadow lives below the vermilion and ends before
-      // the corners. Follow the moving UV border while she speaks.
-      float hollow=exp(-square(x/7.7)-square((v-3.12)/1.92));
-      cel*=1.-vec3(.175,.289,.274)*hollow;
+      // A thin band follows the two moving borders in UV space. The
+      // copper half-tone recedes at the corners. Below the opening the
+      // light catches two short facets on the crest, above its soft seat.
+      float v=(uv.y-.59277)*62.;
+      float lips=1.-smoothstep(7.16,10.18,ax);
+      float mouth=(1.-smoothstep(7.2,13.85,ax))*(1.-smoothstep(2.73,6.36,abs(v)));
+      float rimAA=min(1.,fwidth(v));
+      float line=exp(-square(v/(.215-.055*exp(-square(x/2.39))+.081*rimAA)));
+      float ends=(.99-.191*exp(-square(x/1.94)))*(1.-.201*smoothstep(4.3,9.84,ax));
+      vec3 lipLight=fill*(1.-vec3(.298,.287,.211)*backlit);
+      mouth*=1.-backlit*smoothstep(.71,1.51,square(x/12.9)+square(v/4.37));
+      float upperTint=exp(-square((v+.70)/1.97)-square(x/8.5));
+      float lowerTint=exp(-square((v-.76)/1.14)-square(x/7.3));
+      float seat=exp(-square(x/6.13)-square((v-3.14)/1.72));
+      vec3 pigment=vec3(.776,.509,.412);
+      pigment-=vec3(.017,.151,.162)*upperTint+vec3(-.032,.098,.078)*lowerTint;
+      pigment-=vec3(.069,.138,.15)*seat;
+      pigment=mix(pigment,vec3(.477,.084,.055),ends*line*lips);
+      cel=mix(cel,pigment*lipLight,mouth*.917);
+      float lx=x-.39*H.x;
+      float sparkle=exp(-square((lx-1.37)/.492)-square((v-1.941)/(.277+.088*rimAA)));
+      float gloss=exp(-square((lx+1.05)/.82)-square((v-1.905)/(.274+.094*rimAA)));
+      float catchLight=(1.46*sparkle+.65*gloss)*detail*(1.-.55*backlit)*smoothstep(.09,.72,k);
+      cel+=vec3(.783,.726,.667)*catchLight;
       float chinLine=smoothstep(36.,44.,.612*ax-y)*smoothstep(5.,20.,ax);
       float chinLight=exp(-square(x/13.)-square((y+30.)/6.));
       cel+=vec3(.058,.056,.049)*chinLight;
@@ -450,12 +456,16 @@ void main(){
   if(hair){
     // The UV warp runs along the comb line. Keep the fibre field on the
     // deformed surface so a camera move never turns into moving grain.
-    vec3 dye=kind==11?texture(silkGrain,uv,.64).rgb:vec3(1.);
-    vec3 grain=kind==11?texture(silkParams,uv,.81).rgb:vec3(.5,.51,.073);
+    vec3 dye=kind==11?texture(silkGrain,uv,-.16).rgb:vec3(1.);
+    vec3 grain=kind==11?texture(silkParams,uv,.18).rgb:vec3(.5,.51,.073);
     vec2 ux=dFdx(uv),uy=dFdy(uv);
     vec3 axis=(dFdy(ws)*ux.x-dFdx(ws)*uy.x)*sign(ux.x*uy.y-uy.x*ux.y);
     axis-=lockNormal*dot(axis,lockNormal);
     axis=length(axis)>1.e-13?normalize(axis):V;
+    vec3 order=combT*inversesqrt(max(dot(combT,combT),1.e-6));
+    axis=dot(axis,order)<0.?-axis:axis;
+    float parting=smoothstep(1.51,1.639,p.y);
+    axis=normalize(mix(axis,order,(.34+.50*softHair)*(.77+.23*parting)));
     // Soft, broken highlights on groups of fibres, with a second low-contrast
     // transmission lobe. Deep auburn at the part and apricot at the fine ends.
     float root=smoothstep(1.64,1.727,p.y);
@@ -463,7 +473,14 @@ void main(){
     float u=uv.x*118.61+sin(uv.y*13.72+uv.x*19.84)*.095;
     float fade=1.-smoothstep(.034,.67,fwidth(u));
     float offset=(mix(hash1(vec2(floor(u),1.)),hash1(vec2(ceil(u),1.)),smoothstep(.0,1.,fract(u)))-.5)*fade;
-    float tuft=.52*(grain.r-.50)+.127*offset+.054*sin(13.1*uv.y+16.*uv.x);
+    float tuft=.328*(grain.r-.50)+.086*offset+.023*sin(13.1*uv.y+16.*uv.x);
+    // Two non-commensurate thread scales, locked to UV. Each fades
+    // before it aliases in motion, even over the very last tapered rows.
+    float warp=uv.x*57.7+sin(uv.y*7.63+13.5*uv.x)*.137;
+    float silk=uv.x*142.71+.17*sin(uv.y*8.3+uv.x*26.3);
+    float coarse=mix(hash1(vec2(floor(warp),7.)),hash1(vec2(ceil(warp),7.)),smoothstep(.0,1.,fract(warp)))-.5;
+    float fine=mix(hash1(vec2(floor(silk),17.)),hash1(vec2(ceil(silk),17.)),smoothstep(.0,1.,fract(silk)))-.5;
+    float filament=coarse*(1.-smoothstep(.12,.62,fwidth(warp)))+.72*fine*(1.-smoothstep(.15,.64,fwidth(silk)));
     float soft=2.18+1.64*sat(grain.g);
     vec3 hl=normalize(W+L);
     float incl=dot(axis,hl);
@@ -477,7 +494,7 @@ void main(){
     float fringe=(1.-smoothstep(.082,.117,abs(p.x)))*smoothstep(-.037,.041,p.z)*smoothstep(1.553,1.587,p.y);
     float paint=exp(-square((p.y-1.643)/.0212))*fringe;
     float taper=smoothstep(.413,.716,base.r);
-    vec3 color=base*mix(vec3(1.),vec3(.781,.672,.712),paint*(.55+.45*taper));
+    vec3 color=base*mix(vec3(1.),vec3(.974,.94,.921),paint*(.55+.45*taper));
     color=mix(color,vec3(.484,.086,.042)*(.79+.52*color.r),.148*fringe);
     vec3 albedoFibre=color*mix(vec3(1.),dye,.91)*mix(vec3(1.07,1.09,1.11),vec3(.935,.924,.923),root);
     albedoFibre*=vec3(1.,1.+.142*tip,1.+.165*tip);
@@ -485,7 +502,8 @@ void main(){
     // gradient across an entire lock even at a glancing viewing angle.
     float side=.5+.5*sat(dot(N,R));
     vec3 wash=mix(irradiance,.76*sky+.35*key+.054*rim,.228);
-    c=albedoFibre*wash*mixAO*(.977+.05*offset);
+    c=albedoFibre*wash*mixAO*(.998+.064*offset);
+    c*=vec3(1.04,1.045,.972)+vec3(.183,.216,.194)*filament;
     vec3 scattered=key*vec3(.246,.178,.131)*(ndl*(l1+.367*l2)+.216*f*halo);
     c+=scattered*fleck*mixAO*(.85-.36*root);
     c+=vec3(.34,.082,.048)*albedoFibre*(.56*tip+.37*side)*sat(dot(N,-L))*(.22+.78*mixAO);
@@ -495,7 +513,7 @@ void main(){
     // below one pixel, allowing the silhouette to stay stable in motion.
     float cut=smoothstep(.16,.59,fleck+.8*offset+.65*grain.r-.49);
     float shine=exp(-square((incl+tuft-.028)*(9.1-1.8*softHair)))*(.24+.76*cut);
-    shine*=1.-.51*softHair;
+    shine*=1.-.64*softHair;
     c+=key*vec3(.312,.232,.141)*shine*(.38+.62*ndl)*mixAO*(.45+.55*fringe);
     // Each broad glint terminates at the combed edge of its lock. The
     // edge softens continuously when the camera is too far to resolve it.
@@ -506,19 +524,50 @@ void main(){
     float aa=.012+min(.19,fwidth(band));
     float slash=(1.-smoothstep(w-aa,w+aa,band))*(1.-smoothstep(.16,.34,shape));
     float luster=(.28+.72*fringe)*(.33+.67*ndl)*mixAO*cut;
-    c+=key*vec3(.324,.233,.164)*slash*luster*(1.-.64*softHair);
+    c+=key*vec3(.167,.117,.074)*slash*luster*(1.-.67*softHair);
+    float sheen=exp(-square((incl+tuft*.7-.06)*5.48));
+    float blade=smoothstep(.063,.10,p.z)*(1.-smoothstep(.04,.081,abs(p.x)));
+    float shoulder=smoothstep(1.512,1.608,p.y);
+    float glint=(.43+.57*sat(3.5*grain.b+.73*filament+.26*offset))*sheen;
+    c+=key*vec3(.141,.086,.051)*glint*(.47+.53*ndl)*mixAO*(.28+.52*shoulder);
+    if(rig==0){
+      // The soft box spans the fringe. Fill and a warm rake trace only
+      // the left silhouette, even when the head turns away from the key.
+      float high=exp(-square((p.y-1.643+.016*abs(p.x))/.024));
+      float catchLight=sat(dot(N,normalize(vec3(-.34,.23,.93))));
+      c+=vec3(.211,.155,.087)*high*(.34+1.05*filament+.09*cut)*catchLight;
+      c*=vec3(1.)+vec3(.16,.19,.212)*(-N.x)*(.4+.6*shoulder);
+      float line=pow(sat(dot(N,normalize(vec3(-.91,.19,.25)))),6.);
+      c+=vec3(.58,.233,.127)*line*(.43+.57*shoulder)*(.80+.97*filament);
+    }
     float occluded=1.-smoothstep(.38,.92,a);
     float edge=1.-smoothstep(.13,.57,k);
     float roots=smoothstep(1.672,1.748,p.y);
     float underLock=1.-smoothstep(.30,.76,ink.r);
     // The interlock and Fresnel masks overlap along the comb. Bound the
     // combined shadow and return a little transmitted coral at the seam.
-    float seam=max(.235*occluded,.223*edge)+.063*min(occluded,edge);
+    float seam=max(.173*occluded,.167*edge)+.048*min(occluded,edge);
     c*=1.-seam-.077*roots-.062*underLock;
     c+=albedoFibre*vec3(.205,.123,.129)*(.97*occluded+.226*underLock);
     c+=vec3(.019,.004,.003)*edge*(.46+.54*occluded);
     c+=.027*vec3(1.,.41,.26)*pow(sat(ndl),4.)*mixAO;
     c*=mix(vec3(.948,.91,.935),vec3(1.048,1.063,1.071),smoothstep(.14,.62,albedoFibre.r));
+    // Short-range visibility comes from tracing adjacent layers on the real
+    // rest mesh. Modulate the specular as well as the diffuse in a crease.
+    if(kind==11){
+      float interleaf=1.-smoothstep(.17,1.,ao);
+      c*=1.-vec3(.468,.610,.601)*interleaf;
+      c*=vec3(.947,.942,.945)+vec3(.083,.102,.092)*filament;
+      float rimWisp=pow(sat(dot(N,normalize(vec3(-.89,.19,.37)))),6.);
+      float copper=pow(sat(dot(N,normalize(vec3(.62,.22,.76)))),8.);
+      float arc=smoothstep(1.493,1.608,p.y);
+      c*=1.-.183*copper*arc;
+      float glints=pow(sat(.23+grain.r*.46+filament*.895+.23*offset),3.);
+      c+=key*vec3(.97,.74,.595)*glints*(.22+.78*arc)*(.06+l1*.31+rimWisp*.69)*(1.-interleaf);
+      float patina=smoothstep(1.538,1.643,p.y)*(1.-smoothstep(1.67,1.712,p.y));
+      float combLine=sat(.60+grain.r-.6*coarse+.91*filament);
+      c*=1.+.112*(combLine-.65)*patina;
+    }
   } else if(!eye) {
     float silk=((kind==73||kind==75||kind==70))?.075:0.;
     float spec=(cheek || kind==15 || kind==50)  ? .0158 : (face?.033:.061+silk);
@@ -633,6 +682,13 @@ void main(){
     float upper=1.-smoothstep(.198,.38,uv.y);
     c+=lipGlow*(vec3(.053,.009,.012)*lower+vec3(.207,.167,.144)*upper);
     c*=1.-.089*micro.z;
+    // The contact seam receives bounced vermilion at closure. Opening
+    // the mouth reveals the original cavity and tooth row again.
+    float seal=1.-smoothstep(.01,.131,micro.y);
+    vec3 contact=vec3(.473,.095,.067)+vec3(.045,.035,.023)*exp(-square(p.x/.00162));
+    contact=mix(contact,vec3(.78,.421,.345),smoothstep(.00742,.01065,abs(p.x)));
+    c=mix(c,contact*mix(vec3(1.),key,.21),seal*.953);
+    if(rig>0)N=normalize(mix(N,W-.175*gate[1],.39+.54*seal));
   }
   if(eye){
     c+=micro.x*.021*base;
@@ -683,7 +739,27 @@ void main(){
   if(softHair>0.){
     float line=1.-smoothstep(.075,.452,dot(lockNormal,W));
     float overlap=line*(.3+.7*smoothstep(.28,.71,k));
-    c*=1.-softHair*(vec3(.25,.39,.32)*overlap+vec3(.558,.546,.47)*insideHair);
+    c*=1.-softHair*(vec3(.33,.43,.414)*overlap+vec3(.47,.533,.512)*insideHair);
+    float inside=insideHair*(1.-smoothstep(-.041,.029,p.z));
+    c*=1.-inside*vec3(.703,.836,.836);
+    if(kind==11){
+      float sideP=smoothstep(.054,.091,abs(p.x))*smoothstep(.018,.072,p.z);
+      float upper=smoothstep(1.51,1.59,p.y);
+      float lift=pow(sat(dot(N,normalize(vec3(-.792,.358,.48)))),8.);
+      float seamLight=pow(sat(dot(N,normalize(vec3(.585,.3,.75)))),5.);
+      float arc=exp(-square((p.y-1.641)/.0215));
+      float shadeBreak=1.-smoothstep(.61,.87,ao);
+      float silver=pow(clamp(.66+.43*(ink.r-.59)+.25*sin(uv.x*236.)*(1.-smoothstep(.3,2.55,fwidth(uv.x*236.))),0.,1.),4.);
+      c*=1.-vec3(.136,.182,.161)*seamLight*upper;
+      c*=1.-vec3(.05,.148,.181)*arc*upper;
+      float wing=smoothstep(.023,.043,abs(p.x))*(1.-smoothstep(.051,.076,abs(p.x)))*smoothstep(.046,.079,p.z);
+      c*=1.-wing*upper*vec3(.115,.194,.208);
+      float fore=(1.-smoothstep(.015,.036,abs(p.x)))*smoothstep(.049,.077,p.z);
+      c*=1.+fore*upper*vec3(.045,.047,.029);
+      float tips=(1.-smoothstep(1.549,1.608,p.y))*smoothstep(1.448,1.512,p.y);
+      c*=1.-sideP*tips*vec3(.06,.085,.13);
+      c+=key*vec3(.597,.253,.137)*sideP*(.13+.87*lift)*(.45+.81*silver)*(.6+.4*upper)*(1.-.8*shadeBreak);
+    }
   }
   if(rig>0&&kind==42)c*=vec3(1.46,1.44,1.51);
   vec3 color=film(c);

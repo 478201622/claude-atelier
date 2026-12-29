@@ -3,7 +3,7 @@
 import {shader,transform} from '../pilot.js'
 import {expose} from '../illumination.js'
 import {stationery} from './folio.js'
-import {vertex,fragment} from './material.js'
+import {vertex,fragment} from './material.js?v=27'
 import {puppet,morphAmount,toLocal,unit} from './pose.js'
 
 // Reuse the town's depth-tested star pass. No extra GL resources or

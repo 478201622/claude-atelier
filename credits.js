@@ -5,7 +5,7 @@ const [design,model] = document.querySelectorAll('.creditline a')
 const license = document.querySelector('#credit a[rel="license"]')
 const source = document.querySelector('nav .git')
 area.value = [
-  '《Claude Atelier》v21',
+  '《Claude Atelier》v27',
   '角色原案 ' + design.textContent + ' ' + design.href,
   '3D 改编、绑定与动作 ' + model.textContent + ' ' + source.href,
   '仅限非商业。三维改编贡献采用 ' + license.textContent + ' ' + license.href
