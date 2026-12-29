@@ -1,12 +1,23 @@
 # Claude Atelier · 书页与来信
 
-[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=27)](https://478201622.github.io/claude-atelier/)
+[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=32)](https://478201622.github.io/claude-atelier/)
 
-**[打开三维演示](https://478201622.github.io/claude-atelier/)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v27)　·　[署名与许可](LICENSE.md)**
+**[打开三维演示](https://478201622.github.io/claude-atelier/)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v32)　·　[署名与许可](LICENSE.md)**
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
 
-**v27 · 发型与唇形**　刘海改为斜向交叠的薄发片，耳侧与后发沿同一走向收拢。闭唇时可看到暖色唇线、轻微的下唇弧度和两点细小的反光。选「素色棚拍 → 空手 · 神情 → 正面」，再切到侧脸和后发检查轮廓。
+**V32 · 长发侧影**　[直接看侧面半身](https://478201622.github.io/claude-atelier/motion.html?view=profile)　·　[后发](https://478201622.github.io/claude-atelier/motion.html?view=back)　·　[走跑和招手](https://478201622.github.io/claude-atelier/motion.html)
+
+后发在肩背处更薄，发尾顺着裙面回落。手指、肩部披肩和衣料也有细调。书信演出与动作室共用这版人物。
+
+### 动作室
+
+- 「查看细节」有 15 个定姿机位。拖动旋转，右键平移，滚轮缩放，R 复位。
+- 按 1 到 5 切换[散步](https://478201622.github.io/claude-atelier/motion.html?take=walk)、[协调跑](https://478201622.github.io/claude-atelier/motion.html?take=run)、[冲刺](https://478201622.github.io/claude-atelier/motion.html?take=sprint)、[回头招手](https://478201622.github.io/claude-atelier/motion.html?take=06-wave)和[小跑挥手](https://478201622.github.io/claude-atelier/motion.html?take=run-hello)。空格暂停或继续，左右方向键逐帧查看。
+- 选择「手腕」「后发」「靴底」可跟随动作观察。点「显示落点」可看前掌、后跟的支撑变化。
+- 这五段动作基于 [Ajian Motion 6.3.1](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples) 的示例重新适配，原始动作数据的 [MIT 许可](assets/Ajian-Motion-LICENSE.txt) 随包提供。
+
+### 书页与来信
 
 原创短片《第十四行》里，Claude 收到一首待校的诗。最后一行空着，寄信人想读一句她自己的话。短片用网页里的同一套模型和骨骼实时演出。点击画面可以暂停，拖动进度条看细节，按 Esc 回到放映前的机位。按 M 或点音符切换配乐。浏览器限制自动出声时，点「点击开声」即可从当前画面接入。切到其他标签页会暂停放映。
 
@@ -31,26 +42,18 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [Claude_Studio_v27.blend](https://github.com/478201622/claude-atelier/releases/download/v27/Claude_Studio_v27.blend) · 93.2 MB | 动作工程，分镜相机、书信道具与三个动作 |
-| [Claude_Library_v27.glb](https://github.com/478201622/claude-atelier/releases/download/v27/Claude_Library_v27.glb) · 155.0 MB | 动作模型，内含翻书、拆信、垂手三段动画 |
-| [Claude_Atelier_v27.blend](https://github.com/478201622/claude-atelier/releases/download/v27/Claude_Atelier_v27.blend) · 68.2 MB | 造型母版，编辑五官、材质、手型与骨架 |
-| [Claude_Atelier_v27.glb](https://github.com/478201622/claude-atelier/releases/download/v27/Claude_Atelier_v27.glb) · 150.7 MB | 基础模型，绑定和形态键，可另配动作 |
+| [Claude_Atelier_v32.blend](https://github.com/478201622/claude-atelier/releases/download/v32/Claude_Atelier_v32.blend) · 146.1 MB | 可编辑 Blender 工程，含五段动作、材质与绑定 |
+| [Claude_Atelier_v32.glb](https://github.com/478201622/claude-atelier/releases/download/v32/Claude_Atelier_v32.glb) · 174.9 MB | glTF 2.0 模型，含贴图、160 个关节与五段动作 |
+| [Claude_Atelier_v32.html](https://github.com/478201622/claude-atelier/releases/download/v32/Claude_Atelier_v32.html) · 64.1 MB | 离线书页与来信，含布景、翻书、拆信和配乐短片 |
+| [Claude_Motion_v32.html](https://github.com/478201622/claude-atelier/releases/download/v32/Claude_Motion_v32.html) · 57.3 MB | 离线动作室，含定姿、走跑与招手 |
 
-[独立离线网页 v27](https://github.com/478201622/claude-atelier/releases/download/v27/Claude_Atelier_v27.html) 包含同版模型、三套布景和完整的配乐短片，下载后直接用浏览器打开。模型文件与 [SHA-256 校验值](https://github.com/478201622/claude-atelier/releases/download/v27/SHA256SUMS.txt) 位于 [Releases](https://github.com/478201622/claude-atelier/releases/tag/v27)。GitHub 自动生成的 Source code 压缩包包含在线查看器源码与网页用模型数据。
+两个离线网页均可直接打开。若要在两页之间跳转，请把它们放在同一文件夹并保留原文件名。[完整发布](https://github.com/478201622/claude-atelier/releases/tag/v32) 附有 [SHA-256 校验值](https://github.com/478201622/claude-atelier/releases/download/v32/SHA256SUMS.txt)。
 
 ## 在 Blender 里查看
 
-工程用 Blender 5.2.4 保存，贴图已内嵌。要看动作，请打开 **Claude_Studio_v27.blend**。默认停在第 543 帧。将时间轴移到第 1 帧后按空格播放，三段之间直接切镜。
+工程用 Blender 5.2.4 保存，贴图已内嵌。默认停在回头招手第 121 帧。在动作编辑器切换动作及角色槽，在相机列表选择 10、11、12 可分别查看披肩、发梢和侧面半身。工程内的文本编辑器保留了操作说明与署名。
 
-| 帧段 · 30 fps | 内容 | 适合停帧的画面 |
-| --- | --- | --- |
-| 1–271 | 捧书、展开、翻页、合书 | 第 115 帧捏书角 |
-| 272–542 | 挑开封舌、抽出信纸、展读、收回 | 第 366 帧抽信 |
-| 543–813 | 放松垂手、呼吸、眨眼 | 第 543 帧站姿 |
-
-要修改造型，请打开 **Claude_Atelier_v27.blend**。在 01 场景里选择「00  •  表情与手势」，在自定义属性里调整视线、表情和左右手。02 至 04 场景可检查全身和头部三视图。文本编辑器中保留了控制器说明、原案出处与许可。
-
-GLB 使用 glTF 2.0，含 160 个关节。动作版提供三个独立的 9 秒片段，导入后可分别选择。GLB 保留几何、骨骼、表情和顶点色。网页与 Blender 的发丝、皮肤及唇部光照各有独立的材质实现，通用查看器中的反光会随渲染器变化。
+本版工程和 GLB 的五段动作以 60 fps 制作。网页中的书信和诗集互动由实时程序驱动。若需要此前翻书、拆信和垂手的分镜工程或带道具的 GLB，可下载 [V27 书信归档](https://github.com/478201622/claude-atelier/releases/tag/v27)。网页和 Blender 的发丝、皮肤及唇部采用各自的材质实现，通用查看器中的反光会随渲染器变化。
 
 ## 在本地运行网页源码
 
@@ -60,4 +63,4 @@ GLB 使用 glTF 2.0，含 160 个关节。动作版提供三个独立的 9 秒�
 
 三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [Editable Blender projects and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v27). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [Motion studio](https://478201622.github.io/claude-atelier/motion.html) · [Editable Blender project and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v32). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).

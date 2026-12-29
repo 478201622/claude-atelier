@@ -8,7 +8,7 @@
 
 可以直接复制下行，发布修改版时在后面加上改编者和具体改动。
 
-> 《Claude Atelier》v27 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+> 《Claude Atelier》v32 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 走跑与招手基于 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ## 角色原案
 
@@ -16,13 +16,17 @@
 
 ## 模型与作品
 
-夏茵之梦将本仓库和 v27 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
+夏茵之梦将本仓库和 v32 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
 
 - 可以为非商业目的复制、分享和改编。
 - 分享时请适当署名，保留已有署名和权利说明，附上来源与许可链接，并指明是否作过修改。
 - 对外分享改编成果时请按相同许可或兼容许可提供。不得附加限制许可所授自由的法律条款或技术措施。
 
 具体条款见 [CC BY-NC-SA 4.0 法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)。网页查看器的程序代码另计，以上模型许可不授予程序代码的使用许可。
+
+## 走跑与招手
+
+V32 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
 
 ## 网页布景
 
@@ -58,6 +62,8 @@
 The license is limited to these contributions. Rights in the original character design, third-party works, trademarks and viewer software remain separate. This is an independent, AI-assisted fan work with no affiliation with or endorsement by Anthropic.
 
 The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 terms. The distant scenery in `assets/moon.webp` and `assets/moon-floor.webp` is reframed and color graded from [Yachiyo Roam](https://yachiyo.hk/roam/) and composited with new scenery. This source material remains under its separate [MIT notice](assets/moon-LICENSE.txt), © 2026 redchenk. Keep this notice with copies that include the vista.
+
+The five locomotion and waving clips adapt [Ajian Motion 6.3.1 examples](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples), © 2026 Ajian Motion contributors. The source motions retain their [MIT license](assets/Ajian-Motion-LICENSE.txt).
 
 The instrumental score and paper sounds for *The Fourteenth Line* were generated with OpenAI Sound and edited and mixed to the action. The project's licensable contributions to the sound edit and mix are covered by the same CC BY-NC-SA 4.0 terms.
 

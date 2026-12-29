@@ -541,3 +541,9 @@ html:has(#letterpress[open]){overflow:hidden}
   #stage.quiet .screening:has(#music.locked) :is(.reel-head,.reel-tail>:not(#music)){opacity:0}
   #stage.projecting.quiet:has(#music.locked) #music{cursor:pointer}
 }
+
+nav a.motion-nav,.motion-inline{color:#943f20;font-weight:600}
+.motion-inline{text-underline-offset:.22em;margin-inline:.2em}
+@media(max-width:940px){header .brand small{display:none}}
+@media(max-width:725px){nav a[href="#credit"]{display:none}}
+@media(max-width:355px){.brand svg{display:none}header nav{gap:8px}}

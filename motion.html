@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Atelier · 动作室</title>
+<meta name="description" content="查看 V32 的长发侧影与衣饰细节，旋转镜头，逐帧播放散步、协调跑、冲刺、回头招手与小跑挥手。">
+<meta name="author" content="夏茵之梦">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./motion.css?v=32">
+</head><body>
+<header>
+ <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
+ <div class="heading"><strong>动作室</strong><span> / </span><span>长发侧影　32</span></div>
+ <div class="about-row"><a href="./index.html">← 书页与来信</a><button id="info">关于作品 <span>↗</span></button></div>
+</header>
+<main>
+<section id="stage">
+  <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
+  <div class="label"><span id="ver">V.32</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div class="tools"><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
+  <div id="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
+  <div id="loading"><i>Claude</i><div id="loadTxt">正在准备画室…</div><div id="meter"><span></span></div></div>
+</section>
+<aside>
+ <div class="rubric" id="edition-title"><small>01</small><h2>造型</h2><button id="toggle">查看细节</button></div>
+ <div id="parts" role="group" aria-label="定姿观察"></div>
+ <div class="rubric"><small>02</small><h2>动作</h2><span>5 TAKES</span></div>
+ <div id="clips"></div>
+ <div class="rubric" id="motion-title"><small>03</small><h2>镜头</h2></div>
+ <div id="angles"><button>推荐</button><button>正面</button><button>侧面</button><button>背面</button><button>手腕</button><button>靴底</button><button>左手</button><button>右手</button><button>后发</button></div>
+ <div id="inspector"><div class="rubric"><small>04</small><h2>支撑</h2><button id="pins">显示落点</button></div>
+ <div class="feet"><div><b>左</b><i id="lmark"></i><span id="left"></span></div><div><b>右</b><i id="rmark"></i><span id="right"></span></div></div></div>
+</aside>
+<div class="playback">
+ <div id="poseMenu"><span>定姿观察</span><span class="secondary">拖动旋转，滚轮拉近，按 <kbd>R</kbd> 复位。</span><button id="return">▶　播放动作</button></div>
+ <div id="transport"><button class="step" id="prev" aria-label="上一帧" title="上一帧（←）">❮</button><button id="play" aria-label="暂停" title="空格键"></button><button class="step" id="next" aria-label="下一帧" title="下一帧（→）">❯</button></div>
+ <span id="current" class="time"></span>
+ <div class="scrubber"><input type="range" min="0" max="240" step="1" value="0" id="slider" aria-label="动作进度"><div id="ticks"></div></div>
+ <span id="end" class="time"></span>
+ <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option><option value="1.25">1.25×</option></select>
+ <button id="cycle">单段循环</button>
+</div>
+</main>
+<footer><span id="count">60 FPS</span><span>空格 播放 / 暂停　　← → 逐帧　　1 — 5 选动作</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
+<dialog id="credits"><button id="close" aria-label="关闭">×</button>
+<h2>长发侧影</h2>
+<p>从「侧面半身」看后发如何沿着腰线落下，切到「发尾与裙面」看发梢的收束。拖到斜后方，可观察内外层起伏。按 R 复位，按空格键切换到当前动作。</p>
+<p>用 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> 的五段动作，驱动 Claude 原有的 160 根骨骼。按人物体态与长靴调整了步幅、步态循环和脚掌支撑。手腕、指节和衣发随身体动作单独调整。</p>
+<p>镜头在前进时跟随人物。点「显示落点」可检查靴底与地面的接触。绿色代表左脚，橙色代表右脚，小圈是后跟，大圈是前掌。「左手」「右手」跟随单侧手腕，便于逐帧看握姿。「后发」跟随背部，拖动可看侧面。切换为「顺序播放」可连续看完五段。</p>
+<p>角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289" target="_blank" rel="noopener">ZipZipPipe</a>　·　三维改编与绑定 <a href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">夏茵之梦</a><br>三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，仅限非商业使用。</p>
+<details><summary>Ajian Motion 动作数据许可</summary><pre>MIT License
+
+Copyright (c) 2026 Ajian Motion contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></dialog>
+<script id="ground" type="text/plain">in vec2 coord;
+uniform vec3 eye,dir,U,V;
+uniform vec2 lens,px;
+uniform float path;
+uniform sampler2D shadowMap;
+uniform int set;
+uniform bool inspect;
+uniform bool board;
+uniform vec4 heels;
+uniform vec4 toes;
+uniform vec2 clearance;
+uniform vec3 heelL,heelR,ballL,ballR;
+float ring(vec2 p,vec3 center,float r){
+ float d=length(p-center.xy);
+ float width=clamp(fwidth(d)*.86,.001,.008);
+ float rim=1.-smoothstep(.002,.005+width,abs(r-d));
+ float pool=1.-smoothstep(r-.025,r,d);
+ return (rim*.94+.29*pool)*center.z;
+}
+out vec4 frag;
+float sq(float x){return x*x;}
+float line(float x, float width){
+ float d=abs(fract(x+.5)-.5);
+ float f=max(.0001,fwidth(x));
+ return (1.-smoothstep(width*.5,width+f*.78,d))*min(1.,width/f*1.5);
+}
+float foot(vec2 p,vec2 h,vec2 t,float alt){
+ vec2 D=normalize(t-h);vec2 along=vec2(D.y,-D.x);
+ vec2 k=vec2(dot(p-h,along),dot(p-h,D));
+ float w=.047+min(.08,alt*.8);
+ float heel=exp(-sq((k.y+.021)/(w+.01))-sq(k.x/w));
+ float ball=exp(-sq((k.y-.089)/(w+.027))-sq(k.x/(w+.009)));
+ return (heel*.39+ball*.48)*exp(-alt*19.);
+}
+void main(){
+ vec3 ray=normalize(U*coord.x*lens.x+V*coord.y*lens.y-dir);
+ // View-independent studio with a subtly changing floor to show the travelled distance.
+ float farY=ray.y;
+ float wall=clamp((farY+.32)*2.2,0.,1.);
+ vec3 light=normalize(vec3(.26,.13,.38));
+ float side=dot(ray,light);
+ float pane=.5+.5*cos(dot(ray,vec3(8.,-5.,11.))+path*.27);
+ float beam=smoothstep(.39,.94,pane);
+ bool evening=set==1;
+ vec3 base=evening?vec3(.078,.111,.148):vec3(.349,.285,.304);
+ vec3 high=evening?vec3(.214,.288,.332):vec3(.532,.434,.394);
+ vec3 col=mix(high,base,smoothstep(-.24,.029,farY));
+ float glow=smoothstep(.21,1.,1.-abs(side-.036));
+ col+=beam*(.50+.50*glow)*(evening?vec3(.038,.045,.051):vec3(.083,.065,.043));
+ col+=pow(max(0.,glow),3.)*(evening?vec3(.057,.039,.018):vec3(.068,.046,.027));
+ // Broad bands of high window light. A single brass inlay indicates the run lane.
+ if(ray.y<-.001){
+  float t=-eye.y/ray.y;
+  vec2 x=eye.xz+ray.xz*t;
+  vec2 q=x+vec2(0.,path);
+  float fog=exp(-.021*dot(x,x));
+  vec3 floorC=evening?vec3(.235,.287,.311):vec3(.684,.583,.508);
+  float windowZ=q.x*.35+q.y*.185;
+  float sun=.76+.24*cos(windowZ*3.14159+.6);
+  float mottled=.14+.86*smoothstep(.16,.37,sun)*smoothstep(.55,.82,sun);
+  floorC+=(.61*mottled+.28*glow+.26*beam)*(evening?vec3(.079,.054,.047):vec3(.155,.133,.106));
+  float seams=max(line(q.y*1.25,.002),line(q.x-.5,.002));
+  if(!board)floorC-=seams*(evening?.039:.052);
+  float ticks=smoothstep(.43,.437,abs(q.x))*(1.-smoothstep(.463,.47,abs(q.x)))*line(q.y*6.25,.013);
+  float rule=line((abs(q.x)-.488)*.25,.00072);
+  if(!board)floorC=mix(floorC,evening?vec3(.777,.61,.387):vec3(.667,.407,.233),.61*max(ticks,rule));
+  vec2 uv=.5+x*.3075;
+  float mask=(1.-smoothstep(.45,.5,max(abs(uv.x-.5),abs(uv.y-.5))));
+  float total=textureLod(shadowMap,uv,4.2).r*.56+textureLod(shadowMap,uv,3.5).r*.33+textureLod(shadowMap,uv,1.4).r*.11;
+  float shadow=mask*(.30*sqrt(total)+.059*total);
+  shadow+=.146*exp(-dot(x,x)*3.4);
+  shadow+=foot(x,heels.xy,toes.xy,clearance.x)+foot(x,heels.zw,toes.zw,clearance.y);
+  floorC*=1.-vec3(1.,.956,.876)*min(.81,shadow);
+  if(inspect){
+    float left=max(ring(x,heelL,.052),ring(x,ballL,.068));
+    float right=max(ring(x,heelR,.052),ring(x,ballR,.068));
+    floorC=mix(floorC,vec3(.034,.66,.53),left);
+    floorC=mix(floorC,vec3(.99,.384,.12),right);
+  }
+  col=mix(col,floorC,fog);
+ }
+ if(board&&!evening)col=mix(col,vec3(.349,.263,.295),.166);
+ if(!evening){
+   col+=vec3(.085,.061,.046)*exp(-dot(coord,coord)*1.46);
+   col*=1.-dot(coord,coord)*.097;
+ }else col*=1.-dot(coord,coord)*.047;
+ float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+ frag=vec4(col+n*.008,1.);
+}</script>
+<script type="module" src="./motion.js?v=32"></script></body></html>
