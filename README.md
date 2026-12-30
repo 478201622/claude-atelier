@@ -1,14 +1,24 @@
 # Claude Atelier · 书页与来信
 
-[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=42)
+[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=43)
 
-**[打开 V42 画廊](https://478201622.github.io/claude-atelier/gallery/?v=42)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v42)　·　[署名与许可](LICENSE.md)**
+**[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V43 画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[下载 V42 模型](https://github.com/478201622/claude-atelier/releases/tag/v42)　·　[署名与许可](LICENSE.md)**
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
 
-## V42 · 腰饰、叠裙与长发
+## V43 · 页边来信
 
-**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=42)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
+[![夕照站台上的 Claude，点击播放配乐短片](film/sunset-v43.jpg)](https://478201622.github.io/claude-atelier/film/)
+
+[播放 41 秒短片](https://478201622.github.io/claude-atelier/film/)　·　[直接打开 MP4](https://478201622.github.io/claude-atelier/film/marginalia-v43.mp4)　·　[完整互动演出](https://478201622.github.io/claude-atelier/gallery/?v=43)
+
+从书房的摇头到站台上渐快的脚步，最后落下一枚封印。影片为 1080p、30 帧，配有中英字幕，点播放即可听到音乐与拟音。演职信息收在「关于作品」和[署名与许可](LICENSE.md)。
+
+互动版点「开启声音」或按 **M**，旁边的下拉菜单可分别调整配乐与音效。按 **D** 进入动作室。选「后发跑动」再按空格暂停，可用 **C** 在同一帧切换 V42 与 V43 的后发。新版调整了手指屈伸与脸颊光影，内外发梢错开，近景与远景随步伐移动。
+
+### 造型与取景
+
+**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
 
 腰扣下的橙缎向外反折，流苏落在棕色短带前。裙摆由象牙白罩裙、橙色里衬和深色绣花侧裙叠在一起。进入「前裙细节」，镜头停在「低眉思考」第 44 帧。点「完整叠裙」逐层查看，再点可恢复。
 
@@ -18,11 +28,11 @@
 
 ### 流动画廊《页边来信》
 
-从一朵掌心的花开始，跟着一页手稿，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。首次载入约 127 MB，之后可使用浏览器缓存。启用减少动态效果时，点击播放开始。
+从花窗前的一次邀请开始，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。三维模型与动作数据约 113 MB，可使用浏览器缓存。启用减少动态效果时，点击播放开始。
 
 拖动旋转，滚轮缩放。按 **F** 隐藏操作栏，空格暂停，左右方向键换景，上下方向键切换动作。按 **E** 开关特效，按 **T** 切换字幕。按 **D** 进入动作室，点「回到画廊」接着看。
 
-### [模型与离线画廊下载](https://github.com/478201622/claude-atelier/releases/tag/v42)
+## [V42 模型与离线画廊下载](https://github.com/478201622/claude-atelier/releases/tag/v42)
 
 | 文件 | 大小 | 内容 |
 | --- | --- | --- |
@@ -90,4 +100,4 @@
 
 三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [V42 gallery](https://478201622.github.io/claude-atelier/gallery/?v=42) · [Editable Blender project and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v42). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [V43 gallery](https://478201622.github.io/claude-atelier/gallery/?v=43) · [Editable Blender project and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v42). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).

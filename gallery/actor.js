@@ -3,7 +3,7 @@
 import {shader,transform} from '../studio/pilot.js'
 import {expose} from '../studio/illumination.js'
 import {stationery} from '../studio/claude/folio.js'
-import {vertex,fragment} from './material.js?v=42'
+import {vertex,fragment} from './material.js?v=43'
 import {puppet,morphAmount,toLocal,unit} from '../studio/claude/pose.js'
 
 // Reuse the town's depth-tested star pass. No extra GL resources or
@@ -208,7 +208,7 @@ function build(g,info,images,data,start){
       ids:new Uint32Array(data,start+a,c/4),delta:floats(b),weight:0
   }))
   const [begin35,range35]=info.lining35
-  const change35=floats(range35)
+  const current43=floats(range35),older43=floats(info.oldLining43)
   let fall42=true
   const previous42=info.hair42.map(([at,count,p0,n0,a0])=>[at,count,floats(p0),floats(n0),bytes(a0)])
   function hair42(on){
@@ -232,6 +232,7 @@ function build(g,info,images,data,start){
   function lining(on){
     if(on===last35)return
     last35=on
+    const change35=fall42?current43:older43
     const len=change35.length/6,lo=begin35*3,L=len*3
     if(fall42){
         pos.set(base.subarray(lo,lo+L),lo);norm.set(smooth.subarray(lo,lo+L),lo)
@@ -292,7 +293,7 @@ function build(g,info,images,data,start){
   let current37=true,stud=false
   function edition37(latest,pierced){current37=!!latest;stud=!!pierced}
   function select37(mat){
-    if(mat.fine42&&!fall42)return blank42
+
     if(mat.drape42!==undefined && (solo42===2||solo42===1&&mat.drape42!==0||solo42===3&&mat.drape42===2))return blank42
     if(stud&&layers>=4&&mat.stud37)return mat.stud37[layers][+current37]
     return (current37?mat.sets:mat.old37)[layers]

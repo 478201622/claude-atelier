@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Atelier · 页边来信 · 后发与侧裙 V42</title>
-<meta name="description" content="Claude Atelier · 页边来信。六处布景，四卷来信。走进动作室，近看腰间的缎带、独立叠裙和奔跑时分层起落的长发。">
+<title>Claude Atelier · 页边来信 · 光影与步声 V43</title>
+<meta name="description" content="Claude Atelier · 页边来信。四卷书信，六处布景。听见站台的脚步，跟着她的视线看向夕阳。">
 <link rel="canonical" href="https://478201622.github.io/claude-atelier/gallery/">
+<meta property="og:image" content="https://478201622.github.io/claude-atelier/film/sunset-v43.jpg">
 <meta name="author" content="夏茵之梦">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../assets/sun.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./motion.css?v=42">
+<link rel="stylesheet" href="./motion.css?v=43">
 </head><body class="home40">
 <div id="foyer40" aria-label="流动画廊">
   <div class="mast40">
@@ -21,7 +22,13 @@
         <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" stroke="currentColor" fill="none"><path d="m3 6 5 5 5-5" stroke-width="1.5"/></svg>
       </label>
     </div>
-    <div class="door40">
+    <div class="door40"><div class="audio43" data-state="false">
+      <button type="button" class="listen43" aria-pressed="false" aria-label="配乐和音效" aria-keyshortcuts="M">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off43" d="m16.5 9.5 5 5m0-5-5 5"/><path class="on43" d="M16 8q3.7 4 0 8m3-11q6.5 7 0 14"/></svg>
+      <span>开启声音</span></button>
+      <button type="button" aria-controls="mix43" aria-expanded="false" aria-label="分别调整配乐和音效音量" title="配乐和音效音量">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></div>
       <button type="button" id="about40">关于作品</button>
       <button type="button" id="desk40" title="在动作室查看这一段（D）">
        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx=".7"/><rect x="10" y="1" width="5" height="5" rx=".7"/><rect x="1" y="10" width="5" height="5" rx=".7"/><rect x="10" y="10" width="5" height="5" rx=".7"/></svg>动作室
@@ -45,15 +52,31 @@
     </div>
   </div>
 </div>
+
+<fieldset id="mix43" hidden>
+  <legend>配乐与音效</legend>
+  <button type="button" id="done43" aria-label="关闭声音面板">×</button>
+  <label>配乐<input type="range" id="scoreGain43" aria-label="配乐音量" min="0" max="100"><output for="scoreGain43">52%</output></label>
+  <label>音效<input type="range" id="noiseGain43" aria-label="音效音量" min="0" max="100"><output for="noiseGain43">68%</output></label>
+  <div><span><i>Marginalia</i>　页间曲</span><button type="button" id="monitor43">开启声音</button></div>
+</fieldset>
+<audio id="music43" preload="none" hidden src="./assets/marginalia43.mp3"></audio>
+<audio id="sprite43" preload="none" hidden src="./assets/handsandheels43.mp3"></audio>
 <header>
  <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
  <nav id="stations42" aria-label="造型展示"><button id="sashStation42" title="自然站姿 · 正面查看短带和挂链">腰饰近景</button><button id="skirtStation42" title="低眉思考 · 第 44 帧 · 斜侧面">前裙细节</button><button id="hairStation42" title="协调跑 · 后发近景">后发跑动</button></nav>
- <div class="about-row"><button type="button" id="page40">回到画廊</button><button id="info">关于作品 <span>↗</span></button></div>
+ <div class="about-row"><div class="audio43" data-state="false">
+      <button type="button" class="listen43" aria-pressed="false" aria-label="配乐和音效" aria-keyshortcuts="M">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off43" d="m16.5 9.5 5 5m0-5-5 5"/><path class="on43" d="M16 8q3.7 4 0 8m3-11q6.5 7 0 14"/></svg>
+      <span>开启声音</span></button>
+      <button type="button" aria-controls="mix43" aria-expanded="false" aria-label="分别调整配乐和音效音量" title="配乐和音效音量">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button></div><button type="button" id="page40">回到画廊</button><button id="info">关于作品 <span>↗</span></button></div>
 </header>
 <main>
 <section id="stage">
   <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
-  <div class="label"><span id="ver">V.42</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div class="label"><span id="ver">V.43</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
   <div id="editions" role="group" aria-label="在同一个机位对照侧脸，按 C 切换"><button id="then32" title="查看原来的唇部轮廓 (C)">V35　原版</button><button id="now33" title="查看调整后的轮廓 (C)">V36　微调</button></div>
   <div class="tools"><button id="focus42" title="切换裙摆近景与推荐镜头">裙摆</button><button id="layer42" title="逐层查看白色罩裙、橙色里衬、金边侧裙和白色内裙">完整叠裙</button><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
   <div id="lamp33"><button id="reset33" type="button" title="主光复位">主光</button><input id="sweep" aria-label="主光水平角度" type="range" min="-105" max="105" step="1" value="0"><output id="angle33" for="sweep">0°</output></div>
@@ -122,7 +145,7 @@
 <dialog id="credits"><button id="close" aria-label="关闭">×</button>
 <h2>页边来信　<small>42</small></h2>
  <p>在六个地方，读一封写在书页边的信。跟着奔跑的信纸、落在鞋尖的花瓣和指下的蜡印走完四卷。开篇约 99 秒，每一卷走过全部 24 段动作。每卷的动作顺序、景别和来信都不同，第四卷后回到开篇。点左上篇名选卷。</p>
- <p>底部划分每一景。用 <b>← →</b> 换景、<b>↑ ↓</b> 跳动作、<b>空格</b> 暂停，<b>F</b> 进入纯画面，轻点画面恢复。播放时可以拖动和滚轮缩放，松开片刻后镜头会慢慢归位。<b>R</b> 立即复位，<b>S</b> 存图。下次打开从上次停留处继续。</p>
+ <p>底部划分每一景。用 <b>← →</b> 换景、<b>↑ ↓</b> 跳动作、<b>空格</b> 暂停，<b>F</b> 进入纯画面，轻点画面恢复。播放时可以拖动和滚轮缩放，松开片刻后镜头会慢慢归位。<b>R</b> 立即复位，<b>S</b> 存图。</p>
  <p>按 <b>D</b> 进入动作室，当前段会暂停，字幕切回单段原句。可选单段循环、逐帧和造型细节。点「回到画廊」接着看。</p>
  <h3>腰饰、前裙与后发</h3>
  <p>「腰饰近景」从正面查看橙色长飘带、橙色反折、棕色短带和金色流苏。选中动作后，镜头随腰部移动。「镜头」里还可以切到「裙花近景」。</p>
@@ -134,9 +157,11 @@
  <p>沿着空中信笺、袖口和鞋尖看。手部、靴底、后发、落点、分层和造型细节检查时，字幕与特效自动暂隐。切回完整造型和全身镜头即可恢复。存图包含画面上正在显示的文字与特效。</p>
  <p>英文手写体沿用 Tangerine Bold，© 2010 Toshi Omagari，SIL OFL 1.1。字体许可见下方。</p>
  <p>「花窗画室」「暮色书页」「星图之夜」分别配暖窗、霞光、月光。选「随景」自动配光，指定灯光可在不同展厅保留同一套人物照明。拖动主光角度查看发丝、五官和衣纹的明暗。</p>
+ <p>点击「开启声音」或按 M 切换声音。旁边的下拉按钮可分别调整配乐和音效。画面暂停时，声音也会暂停。</p>
+ <p>原创配乐《页间曲》与鞋跟、衣料、纸张、笔尖、报时钟及封蜡拟音使用 OpenAI Sound 生成，按镜头及接触时刻编排。</p>
  <p>选动作分类，按 ↑ ↓ 换段，P 停在关键姿势。点「单段循环」可按分类连播。G 切换展厅，N 开关前景，F 放大，R 复位。</p>
- <p>背景取材自画室、黄昏与手稿，参考 <a href="https://github.com/opsCar/claude-daxiaojie-assets" target="_blank" rel="noopener">opsCar《Claude 大小姐的日记本》</a> 的文字设定。展厅为本次生成的静态绘景，角色、投影和主光实时渲染。</p>
- <p>选「细节」查看耳廓、耳坠与衣领，按 C 对照 V36 和 V37 的局部调整。V42 加入独立裙片、细化的腰饰和五段后发骨链。</p>
+ <p>背景取材自画室、黄昏与手稿，参考 <a href="https://github.com/opsCar/claude-daxiaojie-assets" target="_blank" rel="noopener">opsCar《Claude 大小姐的日记本》</a> 的文字设定。展厅以分层绘景呈现，脚步带动场景视差。角色、投影和主光实时渲染。</p>
+ <p>选「细节」查看耳廓、耳坠与衣领，按 C 对照 V36 和 V37 的局部调整。V43 调整了后发内外层、脸颊光影和赞许手势。四卷画廊的走跑镜头会跟随脚步移动。</p>
  <p>协调跑、冲刺和小跑挥手分别保留了发尾延迟和回落的关键帧。按 L 标出内层、中层、表层和细丝。</p>
  <p>选长发正面、侧面或背面可查看等比例三视图。切到「人体底模」可查看练功服下的身体、膝弯和足趾。点任一动作即可试播。</p>
 <p>选「侧脸与口型」，按 C 对照 V35 和 V36。V36 填顺了鼻底到上唇的凹陷，收拢下唇，保留嘴角和下巴。正侧视图从没有流苏的一侧看，点「另一侧」可查看发饰一侧的轮廓。</p>
@@ -262,7 +287,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre></details>
- <p>书房与站台沿用本项目绘景，月下灯庭远景来自 <a href="https://yachiyo.hk/roam/" target="_blank" rel="noopener">redchenk · roam</a>。<a href="../" target="_blank" rel="noopener">书页与来信 ↗</a>　<a href="https://github.com/478201622/claude-atelier/releases/tag/v42" target="_blank" rel="noopener">下载 V42 模型 ↗</a></p>
+ <p>书房与站台沿用本项目绘景，月下灯庭远景来自 <a href="https://yachiyo.hk/roam/" target="_blank" rel="noopener">redchenk · roam</a>。<a href="../" target="_blank" rel="noopener">模型库 ↗</a>　<a href="../film/" target="_blank" rel="noopener">41 秒配乐短片 ↗</a></p>
  <details><summary>月下灯庭 · MIT License</summary><pre>Moon garden vista • 月读漫游
 https://yachiyo.hk/roam/
 
@@ -287,7 +312,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</pre></details></dialog><div hidden id="fgImages"><img src="./assets/flowers.png" data-front="1" alt=""><img src="./assets/sheets.png" data-front="2" alt=""><img src="./assets/sphere.png" data-front="3" alt=""></div><script type="text/plain" id="foreground-vs">
+</pre></details></dialog><div hidden id="wings43"><img src="./assets/set-beyond.webp" alt=""><img src="./assets/set-blossoms.webp" alt=""><img src="./assets/set-stacks.webp" alt=""><img src="./assets/set-maple.webp" alt=""><img src="./assets/set-oak.webp" alt=""><img src="./assets/set-rail.webp" alt=""><img src="./assets/set-desk.webp" alt=""></div><div hidden id="pierPasses43"><img src="./assets/pier-sky.webp" alt="" data-pass="Sky"><img src="./assets/pier-tiles.webp" alt="" data-pass="Tiles"><img src="./assets/pier-seat.webp" alt="" data-pass="Seat"><img src="./assets/pier-rail.webp" alt="" data-pass="Rail"><img src="./assets/pier-posts.webp" alt="" data-pass="Posts"><img src="./assets/pier-canopy.webp" alt="" data-pass="Canopy"><img src="./assets/pier-wire.webp" alt="" data-pass="Wire"><img src="./assets/pier-bare.webp" alt="" data-pass="Bare"></div><div hidden id="fgImages"><img src="./assets/flowers.png" data-front="1" alt=""><img src="./assets/sheets.png" data-front="2" alt=""><img src="./assets/sphere.png" data-front="3" alt=""></div><script type="text/plain" id="foreground-vs">
 out vec2 uv;
 out float lane;
 uniform vec4 box;
@@ -372,6 +397,237 @@ uniform float haze38;
 uniform vec4 tour40;  // seconds, lead room ID, trailing ID, style
 uniform vec4 lens40;  // horizontal track, height, soft zoom, tracking speed
 uniform vec4 glide40;
+uniform sampler2D pierSky,pierRail,pierTiles,pierSeat,pierWire,pierCanopy,pierPosts,pierBare;
+uniform vec4 track43;   // metres, metres, movement amount, seconds
+vec3 layer43(sampler2D tex, vec3 bg, vec2 p, vec2 centre, vec2 metres, float blur, bool single){
+    vec2 v=.5+(p-centre)*vec2(1.,-1.)/metres;
+    if(v.y<=0.||v.y>=1.||(single && (v.x<=0.||v.x>=1.)))return bg;
+    vec4 fg=textureLod(tex,v,blur);
+    // Blending in associated alpha is essential for the thin cast-iron bars.
+    return bg*(1.-fg.a)+fg.rgb;
+}
+float wrap43(float t,float w){return mod(t+.5*w,w)-.5*w;}
+vec3 station43(float focus,float lod,vec2 motion){
+    vec3 ray=U*coord.x*lens.x+V*coord.y*lens.y-dir;
+    vec3 fwd=-normalize(vec3(dir.x,0.,dir.z));
+    float projection=max(dot(ray,fwd),.09);
+    vec2 slope=vec2(dot(ray,U),ray.y)/projection;
+    float distance=-dot(eye,fwd);
+    // Continue the floor through a low-angle shot without putting the lens
+    // under the boards. Keep its projection fixed at the actor's feet.
+    float height=.27+.5*(eye.y-.27+length(vec2(eye.y-.27,.106)));
+    slope.y+=(eye.y-height)/max(distance,.3);
+    vec2 origin=vec2(dot(eye,U)+motion.x,height);
+    float t=track43.w;
+    float shallow=1.22+focus*2.39+lens40.w*1.35+.43*track43.z;
+    vec2 sky=vec2(.5,.498)+slope*vec2(.53,-1.13);
+    sky.x+=.006*sin(.061*motion.x);
+    sky=clamp(sky,vec2(.036,.047),vec2(.964,.765));
+    float sea=smoothstep(.511,.548,sky.y);
+    sky.x+=sea*.00092*sin(sky.y*423.+t*.95+sky.x*162.);
+    vec3 colour=textureLod(pierSky,sky,1.87+shallow).rgb;
+    float glint=exp(-abs(sky.x-.404)*49.)*sea;
+    colour+=vec3(.113,.09,.053)*glint*(.64+.36*sin(sky.y*402.+2.45*t+sin(sky.x*75.-t)));
+    vec2 wires=origin+slope*(distance+10.55);
+    wires.y=max(.273,wires.y+.08);
+    colour=layer43(pierWire,colour,wires,vec2(-.93,2.25),vec2(13.44,4.2),1.46+shallow,false);
+    float depth=-height/min(-.00001,slope.y)-distance;
+    if(slope.y<-.00001 && depth<3.07){
+        vec2 tile=vec2(origin.x+slope.x*(distance+depth),depth);
+        // Vertical parallax has its own ground mapping. Fade its relief
+        // directly under the set when the camera is following head-on.
+        float strip=1.-smoothstep(.57,1.08,abs(tile.y));
+        float walked=motion.y;
+        vec2 uv=vec2(.5+tile.x/10.56,.5-(tile.y-.10)/5.94);
+        float du=clamp(abs(depth)*.83+.64+focus*2.,0.,4.24);
+        vec3 floorA=textureLod(pierTiles,uv,du).rgb;
+        vec3 floorB=textureLod(pierTiles,vec2(uv.x,.5-(mod(tile.y+walked+1.0735,1.732)-1.1735)/5.94),du).rgb;
+        float forward=abs(dot(dir.xz,vec2(0.,1.)));
+        float mixFloor=strip*smoothstep(.06,.29,forward)*smoothstep(.001,.23,abs(walked));
+        vec3 field=textureLod(pierTiles,vec2(uv.x,.5-(mod(tile.y+walked+1.0735,1.732)-1.1735)/5.94),5.1).rgb;
+        vec3 light=textureLod(pierTiles,uv,5.1).rgb;
+        colour=mix(floorA,light*clamp((floorB+.06)/(field+.06),.34,1.38),mixFloor);
+        colour*=vec3(1.28,1.22,1.19);
+        float slopeSun=abs(slope.x+.178);
+        float pathSun=exp(-slopeSun*18.)*(.67+.33*smoothstep(0.,.47,colour.r));
+        float post=wrap43(tile.x-.28*depth+1.31,10.56);
+        float band=1.-.57*exp(-17.*post*post);
+        colour+=vec3(.56,.373,.229)*pathSun*band;
+        float seat=wrap43(tile.x+2.02,31.68);
+        vec2 shadow=vec2(max(abs(seat)-.97,0.)/.29,(tile.y-.94)/.32);
+        vec2 feet=vec2(min(abs(seat+1.08),abs(seat-.86))/.144,(tile.y-1.073)/.188);
+        float columns=min(abs(wrap43(tile.x+2.31,10.56)),abs(wrap43(tile.x-2.70,10.56)));
+        vec2 pillars=vec2(columns/.194,(tile.y-2.075)/.216);
+        colour*=1.-.43*exp(-dot(shadow,shadow))-.52*exp(-dot(feet,feet))-.58*exp(-dot(pillars,pillars));
+        colour+=vec3(.083,.043,.036)*smoothstep(-1.5,2.,depth);
+    }
+    if(slope.y>=0.)colour=mix(colour,vec3(.4,.24,.2),.30*smoothstep(.54,2.1,slope.y));
+    vec2 rail=origin+slope*(distance+3.04);
+    colour=layer43(pierRail,colour,rail,vec2(.0,.562),vec2(10.56,1.2),.42+shallow,false);
+    vec2 p=origin+slope*(distance+2.075);
+    if(abs(wrap43(p.x,31.68))<5.28)
+        colour=layer43(pierPosts,colour,p,vec2(0.,1.77),vec2(10.56,3.7),.30+shallow,false);
+    else colour=layer43(pierBare,colour,p,vec2(0.,1.77),vec2(10.56,3.7),.30+shallow,false);
+    colour=layer43(pierCanopy,colour,p,vec2(0.,3.352),vec2(10.56,1.),.27+shallow,false);
+    vec2 seat=origin+slope*(distance+1.073);
+    seat.x=wrap43(seat.x+2.02,31.68);
+    colour=layer43(pierSeat,colour,seat,vec2(0.,.515),vec2(2.88,1.2),.14+shallow,true);
+    vec2 sun=(sky-vec2(.404,.433))*vec2(7.1,4.15);
+    return colour+vec3(.119,.075,.042)*exp(-dot(sun,sun));
+}
+
+uniform highp sampler2DArray walls43,boards43;
+uniform sampler2D rails43,writer43;
+uniform vec2 walk43;
+
+// Projection in the instantaneous horizontal camera frame. Panel origins are
+// fixed to architectural elements. The view, the stride and the focal length
+// can change without screen-space scrolling of the floor or distant moon.
+void viewRay43(out vec2 slope,out float d,out vec2 origin,out float depth,vec2 xy){
+    vec3 ray=U*coord.x*lens.x+V*coord.y*lens.y-dir;
+    vec3 fwd=-normalize(vec3(dir.x,0.,dir.z));
+    float projection=max(dot(ray,fwd),.09);
+    slope=vec2(dot(ray,U),ray.y)/projection;
+    d=-dot(eye,fwd);
+    float h=.27+.5*(eye.y-.27+length(vec2(eye.y-.27,.106)));
+    slope.y+=(eye.y-h)/max(d,.3);
+    origin=vec2(dot(eye,U)+xy.x,h);
+    depth=-h/min(-.00001,slope.y)-d;
+}
+float softSeam43(float a,float cycle,float blur){
+    float offset=abs(wrap43(a,cycle));
+    return 1.-smoothstep(.0002,.0018+blur,offset);
+}
+// A plank is sampled wholly between joints. We roll the grain at the pace
+// of the shoes and keep the lighting tied to the lamps and window.
+vec3 wood43(vec2 p,vec2 xy,bool moon,float lod){
+    vec2 metres=moon?vec2(7.236,4.824):vec2(8.856,5.904);
+    vec2 st=vec2(.5)+vec2((p.x-(moon?0.:.216))/metres.x,-p.y/metres.y);
+    float layer=moon?0.:1.;
+    vec3 co=textureLod(boards43,vec3(st,layer),lod).rgb;
+    float strip=1.-smoothstep(.7,1.56,abs(p.y));
+    if(strip>.0001&&abs(xy.y)>.0001){
+        float dy=moon?mod(p.y+xy.y+1.0875,2.115)-1.0875:wrap43(p.y+xy.y,2.12);
+        vec2 t=vec2(st.x,.5-dy/metres.y);
+        vec3 field=textureLod(boards43,vec3(t,layer),lod).rgb;
+        vec3 blur=textureLod(boards43,vec3(t,layer),max(lod+1.,5.4)).rgb;
+        vec3 base=textureLod(boards43,vec3(st,layer),max(lod+1.,5.4)).rgb;
+        float q=strip*smoothstep(.0,.15,abs(xy.y));
+        co=mix(co,base*clamp((field+.032)/(blur+.032),.44,1.47),q);
+    }
+    return co;
+}
+vec3 wing43(float room,vec2 xy,float focus,float lod){
+    vec2 slope,origin;
+    float d,depth;
+    viewRay43(slope,d,origin,depth,xy);
+    float blur=1.29+focus*2.29+lens40.w*.91+.39*track43.z;
+    bool moon=room>5.5;
+    vec3 colour;
+    float t=track43.w;
+    float front=moon?3.15:1.98;
+    vec2 farLayer=origin+slope*(d+front);
+    if(moon){
+        // The dome and lantern are at quite different distances.
+        vec2 sky=vec2(.597+.016*sin(xy.x*.058),.386)+slope*vec2(.843,-1.686);
+        sky=clamp(sky,vec2(.014,.006),vec2(.986,.687));
+        colour=textureLod(walls43,vec3(sky,0.),blur+1.48).rgb;
+        vec2 halo=(sky-vec2(.776,.182))*vec2(9.2,4.6);
+        colour+=vec3(.051,.071,.12)*exp(-dot(halo,halo));
+    }else{
+        vec2 st=.5+(farLayer-vec2(.216,2.025))*vec2(1.,-2.)/8.856;
+        st.y=clamp(st.y,.19,.954);
+        vec3 books=textureLod(walls43,vec3(st,2.),blur+.39).rgb;
+        vec2 rain=vec2(wrap43(farLayer.x+.265,8.856),farLayer.y);
+        float win=(1.-smoothstep(1.38,1.53,abs(rain.x)))*smoothstep(.75,.93,rain.y);
+        vec2 bin=vec2(rain.x*25.-rain.y*.58,rain.y*2.65);
+        float seed=fract(sin(floor(bin.x)*32.93)*524.31);
+        float stripe=(1.-smoothstep(0.,.143,abs(fract(bin.x)-.5)))*smoothstep(.759,1.,seed);
+        float drop=smoothstep(.67,.89,fract(bin.y+3.*t+seed*37.));
+        books+=vec3(.046,.091,.17)*win*stripe*drop;
+        colour=books*(1.-.35*smoothstep(3.28,4.01,farLayer.y));
+    }
+    if(slope.y<-.00001&&depth<front){
+        vec2 tile=vec2(origin.x+slope.x*(d+depth),depth);
+        float du=clamp(abs(depth)*.61+.55+focus*2.,0.,4.2);
+        colour=wood43(tile,xy,moon,du);
+        if(moon){
+            float post=wrap43(tile.x+3.065,7.236);
+            float red=exp(-2.12*post*post);
+            colour*=vec3(1.06,1.06,1.13);
+            colour+=vec3(.126,.071,.036)*red;
+            colour+=vec3(.05,.084,.135)*exp(-.94*abs(wrap43(tile.x-1.695,7.236)));
+            colour*=1.-.40*exp(-8.*abs(2.42-depth)-3.5*abs(post));
+        }else{
+            float desk=wrap43(tile.x+.442,17.712);
+            float amber=exp(-1.1*abs(desk+.565));
+            colour+=vec3(.157,.095,.043)*amber;
+            colour+=vec3(.053,.055,.116)*exp(-1.14*abs(wrap43(tile.x,8.856)));
+            vec2 occ=vec2(max(0.,abs(desk)-1.52)/.23,(depth-1.295)/.58);
+            colour*=1.-.62*exp(-dot(occ,occ));
+            colour*=1.-.24*smoothstep(1.76,2.,depth);
+        }
+    }
+    if(moon){
+        colour=layer43(rails43,colour,farLayer,vec2(0.,.401),vec2(7.236,1.005),blur+.28,false);
+        vec2 p=origin+slope*(d+2.42);
+        vec2 st=.5+(p-vec2(0.,1.73))*vec2(1.,-2.)/7.236;
+        if(st.y>.0&&st.y<1.){
+            vec4 flowers=textureLod(walls43,vec3(st,1.),blur+.35);
+            colour=colour*(1.-flowers.a)+flowers.rgb;
+        }
+        vec2 flame=vec2(wrap43(p.x+2.794,7.236),p.y-2.22);
+        colour+=vec3(.22,.096,.026)*exp(-6.*dot(flame,flame))*(.965+.035*sin(4.13*t));
+    }else{
+        vec2 p=origin+slope*(d+1.365);
+        p.x=wrap43(p.x+.442,17.712);
+        colour=layer43(writer43,colour,p,vec2(0.,1.15),vec2(4.8,2.44),blur-.29,true);
+        vec2 flame=p-vec2(-.776,1.655);
+        colour+=vec3(.27,.151,.042)*exp(-7.1*dot(flame,flame))*(.974+.026*sin(2.71*t));
+    }
+    return colour;
+}
+vec3 canvas43(sampler2D hall,float room,vec2 xy,vec2 pos,float lod,float focus){
+    // A sequence of wall bays reading in the same direction. The breaks
+    // in the wall are covered with mouldings, never reflected lettering.
+    float w=room==1.?11.24:room==2.?14.36:29.71;
+    float a=.5+(pos.x-.5)*(room==3.?.755:.944)+xy.x/w;
+    vec2 p=vec2(fract(a)*.954+.023,pos.y);
+    vec3 co=textureLod(hall,p,lod+.33).rgb;
+    float u=wrap43(a,1.);
+    float col=abs(u);
+    float edge=.007+.012*focus;
+    float floorLine=room==1.?.75:room==2.?.653:.629;
+    if(col<.04&&p.y<floorLine+.005){
+        float band=(1.-smoothstep(.012,.012+edge,col))*(1.-smoothstep(floorLine-.006,floorLine+.005,p.y));
+        vec3 tint=room==1.?vec3(.23,.164,.117):room==2.?vec3(.511,.336,.33):vec3(.095,.104,.171);
+        float inlay=exp(-abs(col-.007)*512.)+exp(-abs(col-.012)*511.);
+        vec3 mould=tint*(.71+.28*cos(u*341.))+vec3(.27,.183,.09)*inlay;
+        co=mix(co,mould,band);
+    }
+    if(p.y>=floorLine-.006){
+        vec2 slope,origin;float d,depth;
+        viewRay43(slope,d,origin,depth,xy);
+        vec2 plan=vec2(origin.x+slope.x*(d+depth),depth+xy.y);
+        float m=smoothstep(floorLine-.006,floorLine+.09,p.y);
+        float b=.004+.014*min(3.,abs(depth));
+        float lineX=softSeam43(plan.x+.43*floor(plan.y/.531+.5),1.724,b);
+        float lineZ=softSeam43(plan.y-.2655,.531,b);
+        float attenuation=1.-smoothstep(1.1,4.,abs(depth));
+        vec3 floorC=textureLod(hall,vec2( .5+.157*sin(.542*plan.x+.33*depth),p.y),max(lod,4.1)).rgb;
+        float r=wrap43(plan.x+depth*.44-1.333,6.82);
+        float pool=exp(-.69*r*r);
+        floorC*=.915+.12*pool-.21*max(lineX,lineZ)*attenuation;
+        float mullion=1.-smoothstep(.24,.34,abs(wrap43(plan.x+depth*.31,.891)));
+        float bounce=.49+.42*mullion+.092*sin(49.3*plan.y);
+        if(room==1.)floorC+=vec3(.156,.106,.063)*pool*bounce;
+        else floorC+=vec3(.052,.048,.039)*pool;
+        floorC=mix(floorC,co,.135);
+        co=mix(co,floorC,m);
+    }
+    return co;
+}
+
 vec2 region40(vec2 uv,float room,float focus,vec2 walk){
     float wide=step(3.5,room);
     float ratio=framing.x/mix(1.5,16./9.,wide);
@@ -382,12 +638,12 @@ vec2 region40(vec2 uv,float room,float focus,vec2 walk){
     vec2 drift=pan38;
     if(tour40.x>=0.){
        float z=lens40.z+.013*sin(1.37*room+.211*tour40.x);
-       scale-=vec2(z+.103*walk.y);
+       scale-=vec2(z);
        vec2 space=vec2(.5)-s*scale*.5;
        vec2 track=vec2(lens40.x+.12*sin(.16*tour40.x+room),lens40.y);
        drift+=clamp(track,-.83,.83)*space;
        // A tracking shot moves the set in the opposite direction to the runner.
-       drift.x+=walk.x*.075*walk.y;
+       drift.x+=clamp(walk.x,-1.,1.)*.009;
        drift.x=clamp(drift.x,-space.x*.97,space.x*.97);
        // Leave the floor under the soles on the outdoor sets.
        drift.y+=wide*.036*(1.-focus);
@@ -445,12 +701,18 @@ vec3 paintedRoom(out float influence){
     if(fw.x>.00001){
         vec2 pos=region40(uv,tour40.y,focus,glide40.xy);
         float bias=step(3.5,tour40.y)*.62;
-        photo+=fw.x*breathe40(textureLod(hallA,pos,lod+bias).rgb,pos,tour40.y);
+        if(tour40.y==5.)photo+=fw.x*station43(focus,lod,glide40.xy);
+        else if(walk43.x>.5&&tour40.y>3.5)photo+=fw.x*wing43(tour40.y,glide40.xy,focus,lod);
+        else if(walk43.x>.5)photo+=fw.x*canvas43(hallA,tour40.y,glide40.xy,pos,lod,focus);
+        else photo+=fw.x*breathe40(textureLod(hallA,pos,lod+bias).rgb,pos,tour40.y);
     }
     if(fw.y>.00001){
         vec2 pos=region40(uv,tour40.z,focus,glide40.zw);
         float bias=step(3.5,tour40.z)*.62;
-        photo+=fw.y*breathe40(textureLod(hallB,pos,lod+bias).rgb,pos,tour40.z);
+        if(tour40.z==5.)photo+=fw.y*station43(focus,lod,glide40.zw);
+        else if(walk43.y>.5&&tour40.z>3.5)photo+=fw.y*wing43(tour40.z,glide40.zw,focus,lod);
+        else if(walk43.y>.5)photo+=fw.y*canvas43(hallB,tour40.z,glide40.zw,pos,lod,focus);
+        else photo+=fw.y*breathe40(textureLod(hallB,pos,lod+bias).rgb,pos,tour40.z);
     }
     photo/=max(.0001,influence);
     float beam=smoothstep(-1.2,1.35,-coord.x+.36*coord.y);
@@ -550,4 +812,4 @@ void main(){
  float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
  frag=vec4(col+n*.008,1.);
 }</script>
-<script type="module" src="./motion.js?v=42"></script></body></html>
+<script type="module" src="./motion.js?v=43"></script></body></html>

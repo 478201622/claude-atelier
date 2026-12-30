@@ -354,6 +354,12 @@ void main(){
   vec3 T=normalize(vec3(-.87,.35,-.64));
   vec3 F=normalize(vec3(-.78,.62,.73));
   vec3 base=ink*albedo;
+  float malar43=0.;
+  if (kind==14 && uv.x<1.57) {
+    vec3 a43=vec3(abs(p.x),p.y,p.z)*1000.;
+    malar43=smoothstep(9.,22.,a43.x)*(1.-smoothstep(56.,73.,a43.x))*
+         smoothstep(19.,44.,a43.z)*smoothstep(1491.,1506.,a43.y)*(1.-smoothstep(1544.,1558.,a43.y));
+  }
   float shade=.54*(1.-smoothstep(.27,.95,ao));
   float occ=clamp(ao,.0,1.);
   // The eye socket is covered by several independently moving layers.
@@ -382,6 +388,9 @@ void main(){
     occ=mix(occ,ambient,band);
     shade*=1.-.54*band;
   }
+  float grad43=.967-.168*smoothstep(.043,.077,abs(p.x))-.055*(1.-smoothstep(1.49,1.518,p.y));
+  occ=mix(occ,grad43,.73*malar43);
+  shade=mix(shade,.54*(1.-smoothstep(.27,.95,grad43)),.72*malar43);
   float a=pow(occ,.78);
   float mk=metal,r=rough;
   bool hair=(kind==11||kind==12||kind==13),eye=(kind==20||kind==21||kind==22||(kind>=41&&kind<=49)||kind==56);
@@ -473,7 +482,8 @@ void main(){
       float height=exp(-square((y+6.)/21.));
       float cut=ax-.733*y+4.72*height-9.*brow-12.4*dir+.0095*square(min(y+16.,0.));
       float edge=47.15+6.*max(-.12,H.z)-1.87*under+2.92*exp(-square((y+16.)/9.2));
-      float band=smoothstep(edge-1.22-.68*width,edge+1.43+.72*width,cut);
+      float soft43=11.8*malar43;
+      float band=smoothstep(edge-1.22-.68*width-soft43,edge+1.43+.72*width+soft43,cut);
       float turning=smoothstep(edge-21.,edge+13.,cut);
       float side=1.-smoothstep(-.26,.25,tilt);
       float forehead=brow*(1.-.37*sat(tilt));
@@ -539,11 +549,11 @@ void main(){
       float gloss=exp(-square((lx+1.05)/.82)-square((v-1.905)/(.274+.094*rimAA)));
       float catchLight=(1.46*sparkle+.65*gloss)*detail*(1.-.55*backlit)*smoothstep(.09,.72,k);
       cel+=vec3(.783,.726,.667)*catchLight;
-      float chinLine=smoothstep(36.,44.,.612*ax-y)*smoothstep(5.,20.,ax);
+      float chinLine=smoothstep(36.-soft43*.72,44.+soft43*.69,.612*ax-y)*smoothstep(5.,20.,ax);
       float chinLight=exp(-square(x/13.)-square((y+30.)/6.));
       cel+=vec3(.058,.056,.049)*chinLight;
       float underside=1.-smoothstep(-.36,.12,tilt);
-      float outline=smoothstep(.25,.82,chinLine+.24*contour);
+      float outline=smoothstep(.25-.24*malar43,.82+.15*malar43,chinLine+.24*contour);
       cel*=1.-vec3(.077,.144,.146)*outline*(.51+.49*underside);
       // The fringe field is cut from the actual locks above the brow.
       // Project with the head-local key. The half-tone is soft enough to
@@ -558,7 +568,7 @@ void main(){
       cel*=1.-vec3(.045,.10,.096)*leafLight*smoothstep(-14.,14.,y);
       // Keep fine normal detail quiet where the mouth moves; allow a
       // little more light to travel around the lower cheek and nose.
-      float wash=.683+.186*mouth*(1.-.39*backlit)+.032*brow+.087*shadow;
+      float wash=.683+.186*mouth*(1.-.39*backlit)+.032*brow+.087*shadow+.169*malar43;
       diffuse=mix(diffuse,cel,wash*front*facePaint);
     }
   }

@@ -5,7 +5,7 @@ const [design,model] = document.querySelectorAll('.creditline a')
 const license = document.querySelector('#credit a[rel="license"]')
 const source = document.querySelector('nav .git')
 area.value = [
-  '《Claude Atelier》v42',
+  '《Claude Atelier》V43 在线画廊 · V42 工程',
   '角色原案 ' + design.textContent + ' ' + design.href,
   '3D 改编、绑定与动作 ' + model.textContent + ' ' + source.href,
   '动作参考 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion 和 Quaternius · CC0 1.0 https://quaternius.com/',
