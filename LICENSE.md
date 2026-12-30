@@ -8,7 +8,7 @@
 
 可以直接复制下行，发布修改版时在后面加上改编者和具体改动。
 
-> 《Claude Atelier》v36 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 走跑与招手基于 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+> 《Claude Atelier》v42 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 动作参考 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion 和 Quaternius · CC0 1.0 https://quaternius.com/ ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ## 角色原案
 
@@ -16,7 +16,7 @@
 
 ## 模型与作品
 
-夏茵之梦将本仓库和 v36 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
+夏茵之梦将本仓库和 v42 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
 
 - 可以为非商业目的复制、分享和改编。
 - 分享时请适当署名，保留已有署名和权利说明，附上来源与许可链接，并指明是否作过修改。
@@ -28,9 +28,9 @@
 
 V36 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
 
-## 流动画廊 V41
+## V42 模型与流动画廊
 
-《页边来信》使用 V37 人物造型与 V38 动作。24 段动作中，13 段来自上述 Ajian Motion 示例，7 段改编自 Quaternius 的 [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) 和 [Universal Animation Library 2](https://quaternius.com/packs/universalanimationlibrary2.html) 标准版（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)），其余 4 段为本项目原创。改编时重做了手腕、指节、落脚和衣发跟随。
+《页边来信》和本次发布的 Blender、GLB、离线网页使用 V42 模型与动作。V42 在之前的造型和动作基础上，重做腰间的短带和流苏，将侧裙、里衬和罩裙分层绑定，延长后发骨链，调整跑动和袖口轨迹。24 段动作中，13 段来自上述 Ajian Motion 示例，7 段改编自 Quaternius 的 [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) 和 [Universal Animation Library 2](https://quaternius.com/packs/universalanimationlibrary2.html) 标准版（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)），其余 4 段为本项目原创。改编时重做了手腕、指节、落脚和衣发跟随。
 
 画室、暮色书页与星图展厅使用为本项目生成的绘景，文字设定参考 [opsCar《Claude 大小姐的日记本》](https://github.com/opsCar/claude-daxiaojie-assets)。月下灯庭沿用下方的月读漫游远景。画廊内可许可的原创部分沿用上述 CC BY-NC-SA 4.0。动作、字体及第三方布景的独立许可见本页与画廊的「关于作品」。
 
@@ -71,7 +71,7 @@ The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 
 
 The five locomotion and waving clips adapt [Ajian Motion 6.3.1 examples](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples), © 2026 Ajian Motion contributors. The source motions retain their [MIT license](assets/Ajian-Motion-LICENSE.txt).
 
-The V41 gallery includes 13 adaptations of those Ajian Motion examples, 7 adaptations from Quaternius’ Universal Animation Libraries 1 and 2 (Standard, CC0 1.0) and 4 original motions. Third-party assets retain their respective licenses.
+The V42 gallery, Blender project, GLB and offline viewer include 13 adaptations of those Ajian Motion examples, 7 adaptations from Quaternius’ Universal Animation Libraries 1 and 2 (Standard, CC0 1.0) and 4 original motions. Third-party assets retain their respective licenses.
 
 The instrumental score and paper sounds for *The Fourteenth Line* were generated with OpenAI Sound and edited and mixed to the action. The project's licensable contributions to the sound edit and mix are covered by the same CC BY-NC-SA 4.0 terms.
 

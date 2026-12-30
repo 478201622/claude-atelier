@@ -5,10 +5,10 @@ const [design,model] = document.querySelectorAll('.creditline a')
 const license = document.querySelector('#credit a[rel="license"]')
 const source = document.querySelector('nav .git')
 area.value = [
-  '《Claude Atelier》v36',
+  '《Claude Atelier》v42',
   '角色原案 ' + design.textContent + ' ' + design.href,
   '3D 改编、绑定与动作 ' + model.textContent + ' ' + source.href,
-  '走跑与招手基于 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion',
+  '动作参考 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion 和 Quaternius · CC0 1.0 https://quaternius.com/',
   '仅限非商业。三维改编贡献采用 ' + license.textContent + ' ' + license.href
 ].join(' ｜ ')
 action.hidden = false

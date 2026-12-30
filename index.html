@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Atelier · 书页与来信</title>
-<meta name="description" content="放映原创配乐短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。进入动作室，观察四层长发与完整人体底模，试播走跑和招手。">
+<meta name="description" content="放映原创配乐短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。进入 V42 流动画廊，查看独立侧裙、腰饰与跑动时的长发，试播 24 段动作。">
 <meta name="author" content="夏茵之梦">
 <meta name="theme-color" content="#f7f2e8">
 <meta name="referrer" content="no-referrer">
@@ -27,7 +27,7 @@
 }
 </style>
 <link rel="stylesheet" href="./atelier.css?v=41">
-<script src="./credits.js?v=36" defer></script>
+<script src="./credits.js?v=42" defer></script>
 <script type="module" src="./viewer.js?v=36"></script>
 </head>
 <body id="home">
@@ -35,7 +35,7 @@
 <div class="wrap">
 <header>
 <div class="brand"><svg viewBox="-18 -18 36 36" aria-hidden="true"><g id="ray"><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(30)"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(60)"/></g><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/><circle r="2" fill="currentColor"/></svg>书页与来信<small>CLAUDE &nbsp; ATELIER</small></div>
-<nav aria-label="站内导航"><a class="gallery41" href="./gallery/" title="四卷来信，六处布景，连续播放">流动画廊</a><a class="motion-nav" href="./motion.html" title="查看头发、人体与五段动作">动作室</a><a href="#stills">图集</a><a href="#credit">署名与许可</a><a class="git" href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">GitHub ↗</a><a class="download" href="#models">下载模型 ↓</a></nav>
+<nav aria-label="站内导航"><a class="gallery41" href="./gallery/?v=42" title="V42 · 四卷来信，六处布景，连续播放">流动画廊</a><a class="motion-nav" href="./gallery/?studio=1" title="V42 · 腰饰、前裙、后发与 24 段动作">动作室</a><a href="#stills">图集</a><a href="#credit">署名与许可</a><a class="git" href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">GitHub ↗</a><a class="download" href="#models">下载模型 ↓</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -137,14 +137,18 @@
 </div>
 <noscript>启用 JavaScript 后可以旋转人物、翻书和拆信。下方可直接查看渲染图和下载源文件。</noscript>
 <section class="folio" id="stills" aria-labelledby="plate-title">
-<div class="section-title"><h2 id="plate-title"><i>01</i> 长发与动作</h2><span>WEBGL &nbsp; / &nbsp; V36</span></div>
-<div class="explore36" role="navigation" aria-label="新版模型快速取景">
-<a class="motion-inline" href="./motion.html?take=run&amp;hair=1">看分层跑动 <b>↗</b></a>
-<a href="./motion.html?view=hair-back">长发三视图 <b>↗</b></a>
-<a href="./motion.html?view=body">完整人体 <b>↗</b></a>
-<a href="./motion.html?view=profile">侧脸与口型 <b>↗</b></a>
-<a href="./motion.html?view=shoulder">衣装细节 <b>↗</b></a>
+<div class="section-title"><h2 id="plate-title"><i>01</i> 长发与动作</h2><span>WEBGL &nbsp; / &nbsp; V42</span></div>
+<div class="explore36" role="navigation" aria-label="V42 模型快速取景">
+<a class="motion-inline" href="./gallery/?view=waist">腰饰近景 <b>↗</b></a>
+<a href="./gallery/?view=skirt">前裙分层 <b>↗</b></a>
+<a href="./gallery/?view=running-hair">后发跑动 <b>↗</b></a>
+<a href="./gallery/?view=hair-back">长发三视图 <b>↗</b></a>
+<a href="./gallery/?view=body">完整人体 <b>↗</b></a>
+<a href="./gallery/?view=profile">侧脸与口型 <b>↗</b></a>
 </div>
+<a class="sheet36" href="./gallery/?view=waist" title="打开 V42 腰饰近景">
+<img src="./assets/waist-skirt-v42.jpg" width="1600" height="960" loading="lazy" decoding="async" alt="V42 腰饰初版与定稿对照，橙缎反折、棕色短带与金色流苏"></a>
+<p class="intro">下面收录了 <a class="motion-inline" href="./motion.html">V36 动作室</a> 的长发三视图和《书页与来信》剧照。</p>
 <a class="sheet36" href="./assets/hair-motion-v36.jpg" target="_blank" rel="noopener" title="打开头发与动作展示图">
 <img src="./assets/hair-motion-v36.jpg" width="3600" height="5065" loading="lazy" decoding="async" alt="Claude 的长发正侧背三视图、回头招手和跑动瞬间"></a>
 <div class="plates">
@@ -154,19 +158,19 @@
 </div>
 </section>
 <section class="folio" id="models" aria-labelledby="files-title">
-<div class="section-title"><h2 id="files-title"><i>02</i> 下载模型</h2><a href="https://github.com/478201622/claude-atelier/releases/tag/v36">全部文件与校验值 ↗</a></div>
-<p class="intro">V36 补全了衣装下的人体，微调了侧脸与说话口型。跑动时，后发的内层、中层、表层和细丝分别起落。<a href="./motion.html?view=profile" class="motion-inline">在动作室查看</a></p>
+<div class="section-title"><h2 id="files-title"><i>02</i> 下载模型</h2><a href="https://github.com/478201622/claude-atelier/releases/tag/v42">全部文件与校验值 ↗</a></div>
+<p class="intro">V42 将象牙白罩裙、橙色里衬与深色刺绣侧裙分开制作。进入<a href="./gallery/?view=skirt" class="motion-inline">前裙细节</a>，点「完整叠裙」逐层查看。也可以下载<a class="motion-inline" href="https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.html">离线画廊</a>，直接打开查看全部 24 段动作。</p>
 <div class="downloads">
-<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Atelier_v36.blend"><span class="ext">.blend</span><span class="filename"><strong>V36 · Blender 工程</strong><small>完整人体、四层长发与 27 个机位</small></span><span class="size">179.2 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Atelier_v36.glb"><span class="ext">.glb</span><span class="filename"><strong>V36 · 动作模型</strong><small>208 个关节、20 张贴图与五段动作</small></span><span class="size">226.2 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.blend"><span class="ext">.blend</span><span class="filename"><strong>V42 · Blender 工程</strong><small>独立裙片、四层长发与 24 段动作</small></span><span class="size">248.6 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.glb"><span class="ext">.glb</span><span class="filename"><strong>V42 · 动作模型</strong><small>240 个关节、20 张贴图与 24 段动作</small></span><span class="size">268.6 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
 </div>
-<p class="footnote">工程使用 Blender 5.2.4 保存。打开后为侧脸跟随机位，切换到相机 24 可看全身。翻书、拆信和垂手的原始动作工程可在 <a href="https://github.com/478201622/claude-atelier/releases/tag/v27">V27 归档</a> 下载。</p>
+<p class="footnote">工程使用 Blender 5.2.4 保存。默认打开 32 号全身机位。旧版短片和五段动作室保留在 <a href="https://github.com/478201622/claude-atelier/releases/tag/v36">V36 归档</a>。翻书、拆信和垂手的原始动作工程可在 <a href="https://github.com/478201622/claude-atelier/releases/tag/v27">V27 归档</a> 下载。</p>
 </section>
 <section class="folio" id="credit" aria-labelledby="credit-title">
 <div class="section-title"><h2 id="credit-title"><i>03</i> 署名与许可</h2><a href="https://github.com/478201622/claude-atelier/blob/main/LICENSE.md">完整说明 ↗</a></div>
 <p class="creditline">角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　<span>3D 改编、绑定与动作 <a href="https://github.com/478201622">夏茵之梦</a></span></p>
 <p class="intro">仅限非商业使用。三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请保留两方署名、附来源和许可链接，注明改动并以相同许可共享。</p>
-<p class="vista-source">走跑与招手改编自 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> · <a href="./assets/Ajian-Motion-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a></p>
+<p class="vista-source">动作来源　 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> · <a href="./assets/Ajian-Motion-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>　·　<a href="https://quaternius.com/packs/universalanimationlibrary.html" target="_blank" rel="noopener">Quaternius</a> · CC0 1.0　·　另含四段原创动作。</p>
 <p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。　字体许可　<a href="./assets/type/Tangerine-OFL.txt" target="_blank" rel="noopener">Tangerine</a> · <a href="./assets/type/EBGaramond-OFL.txt" target="_blank" rel="noopener">EB Garamond</a>。　《第十四行》配乐与纸声由 OpenAI Sound 生成，经剪辑与混音。</p>
 <div class="credit-actions"><button id="copyCredit" hidden>复制署名</button><span role="status" id="result"></span></div>
 <textarea id="creditText" hidden readonly aria-label="可复制的完整署名"></textarea>

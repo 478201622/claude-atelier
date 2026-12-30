@@ -602,3 +602,17 @@ body.home40:not([data-ready]) #foyer40{display:none}
  #foyer40 #desk40{padding:5px 8px}
  body.home40{--gutter:11px}
 }
+
+#stations42{position:absolute;left:50%;transform:translateX(-50%);display:flex;padding:3px;border-radius:6px;gap:2px;background:#ece4d9;white-space:nowrap}
+#stations42 button{border:0;background:transparent;color:#684434;font:600 15px var(--serif);letter-spacing:.09em;line-height:31px;border-radius:4px;padding:0 22px}
+#stations42 button:hover{background:#faf5eb}
+#stations42 button[aria-pressed=true]{background:#713a26;color:#fff6e9;box-shadow:0 1px 3px #53301b20}
+@media(max-width:1024px){#stations42 button{padding:0 13px}}
+@media(max-width:800px){#stations42 button{font-size:13px;letter-spacing:0;padding:0 10px}}
+@media(max-width:665px){#stations42{position:static;transform:none;margin-left:auto}header .about-row #info{display:none}header .logo i{display:none}}
+.tools .picked42{color:#f7d8a9;background:rgba(166,91,54,.5);border-radius:5px}
+#layer42[hidden]{display:none!important}
+#layer42{border:1px solid #ecbe9190;border-radius:4px;margin-left:4px;display:inline-flex;align-items:center;gap:7px}
+#layer42::after{content:"";width:6px;height:6px;display:inline-block;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+#layer42:hover{background:#a7643e9c}
+@media(max-width:725px){.tools button#focus42{display:none} .tools #layer42{font-size:11px;padding:0 5px}}

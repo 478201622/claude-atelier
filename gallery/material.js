@@ -30,7 +30,7 @@ vec3 swing(vec3 p,vec3 axis,float a){
   float c=cos(a);
   return c*p+sin(a)*cross(axis,p)+(1.-c)*dot(axis,p)*axis;
 }
-layout(std140) uniform JointPalette { mat4 deform[208]; };
+layout(std140) uniform JointPalette { mat4 deform[240]; };
 centroid out vec3 n,p,ws,formN,combT;
 centroid out vec3 ink;
 centroid out float ao;
@@ -203,7 +203,7 @@ centroid in float depth33;
 uniform highp sampler2D impression;
 uniform highp sampler2DArray needle33;
 uniform bool couture;
-uniform bool revision34,guide35;
+uniform bool revision34,guide35,fall42;
 uniform bool v29;
 uniform bool edition30;
 uniform bool shoulder31;
@@ -331,6 +331,10 @@ void main(){
   // fibre direction and fine contact lines. This never moves the geometry.
   vec3 lockNormal=N;
   float softHair=(kind>=11&&kind<=13)?(v29?.291+.735*hairPaint:(rig>0?.241+.75*hairPaint:.52)):0.;
+  // A shared soft light across the rear: retain filament direction and
+  // the original V41 pass for the A/B toggle, fringe, and crown.
+  bool rear42=fall42&&kind>=11&&kind<=13&&loom.y>30.5&&loom.y<34.5;
+  float silk42=rear42?1.-smoothstep(1.329,1.549,p.y):0.;
   float insideHair=0.;
   if(softHair>0.){
     vec3 form=formN*inversesqrt(max(dot(formN,formN),1.e-6));
@@ -342,7 +346,7 @@ void main(){
     float crown=smoothstep(1.558,1.696,p.y);
     float tips=1.-smoothstep(.83,1.26,p.y);
     float fringe=smoothstep(.02,.077,p.z)*smoothstep(1.512,1.581,p.y);
-    float blend=.879+.083*crown-.16*tips-.037*fringe;
+    float blend=.879+.083*crown-.16*tips-.037*fringe+(.064+.059*tips)*silk42;
     N=normalize(mix(N,form,softHair*blend));
   }
   float k=sat(dot(N,W));
@@ -657,7 +661,7 @@ void main(){
     // The interlock and Fresnel masks overlap along the comb. Bound the
     // combined shadow and return a little transmitted coral at the seam.
     float seam=max(.173*occluded,.167*edge)+.048*min(occluded,edge);
-    c*=1.-seam-.077*roots-.062*underLock;
+    c*=1.-seam*(1.-.29*silk42)-.077*roots-.062*underLock;
     c+=albedoFibre*vec3(.205,.123,.129)*(.97*occluded+.226*underLock);
     c+=vec3(.019,.004,.003)*edge*(.46+.54*occluded);
     c+=.027*vec3(1.,.41,.26)*pow(sat(ndl),4.)*mixAO;
@@ -707,10 +711,10 @@ void main(){
           vec3 under=incident*vec3(.916,.938,.914)*(1.+.035*brush29);
           under+=vec3(.611,.419,.311)*gloss*(pile*.44+trace*.38);
           under+=vec3(.402,.215,.116)*glaze*line29*(.19+.75*pile);
-          under+=vec3(.316,.228,.166)*windowFibre*hairAO*(.23+.71*line29);
+          under+=vec3(.316,.228,.166)*windowFibre*hairAO*(.23+.71*line29)*(1.-.26*silk42);
           // Pigment follows the strands even as the broad highlight travels.
           float comb=uv.x*6.2831853+.077*sin(uv.y*10.14+uv.x*6.2831853);
-          float veil=.64*sin(4.*comb+uv.y*1.44)+.36*sin(8.*comb-.94*uv.y);
+          float veil=(.64*sin(4.*comb+uv.y*1.44)+.36*sin(8.*comb-.94*uv.y))*(1.-.52*silk42);
           float tone=smoothstep(.81,1.52,p.y);
           under*=mix(vec3(.978,.985,.911),vec3(.798,.754,.753),tone);
           under*=1.+vec3(.114,.169,.123)*veil;
@@ -720,7 +724,7 @@ void main(){
           c=mix(c,under,.29+.48*zone);
         }
       }
-      float interleaf=1.-smoothstep(.17,1.,ao);
+      float interleaf=(1.-smoothstep(.17,1.,ao))*(1.-.16*silk42);
       c*=1.-(v29?vec3(.305,.402,.416):vec3(.468,.610,.601))*interleaf;
       c*=vec3(.947,.942,.945)+vec3(.083,.102,.092)*filament;
       float rimWisp=pow(sat(dot(N,normalize(vec3(-.89,.19,.37)))),6.);
@@ -1139,6 +1143,14 @@ void main(){
           c+=vec3(.067,.041,.027)*lobe(N,L,.282);
         }
         if(kind==85)c*=1.+1.04*fibre+.456*directional33;
+        if(part29>=288 && part29<=294){
+          // Dark, densely woven face. Reduce the satin's white glaze in folds.
+          if(kind==73)c*=vec3(.623,.637,.715);
+          if(kind==75)c*=vec3(.925,.914,.932);
+          if(kind==79)c=c*vec3(.904,.837,.689)+vec3(.030,.014,.001)*lit33;
+          if(kind==78)c*=vec3(1.038,.944,.807);
+          if(!gl_FrontFacing)c*=.774;
+        }
         if(part29==156){
           float glow33=uv.y;
           float shards33=.5+.5*cos(62.831853*uv.x);
@@ -1351,7 +1363,7 @@ void main(){
     float brow34=smoothstep(1.468,1.577,p.y)*smoothstep(.014,.077,p.z);
     float long34=(1.-smoothstep(1.414,1.595,p.y))*smoothstep(.068,.134,p.z);
     float strip34=smoothstep(-.068,.049,p.z);
-    float amp34=.038+.008*brow34+.009*long34;
+    float amp34=.038+.008*brow34+.009*long34+.006*silk42;
     float u34=uv.x+.0047*sin(uv.y*9.3+uv.x*24.)+.0021*cos(uv.y*11.2+uv.x*50.);
     float t34=thread29(33.57*u34+uv.y*.283);
     float t2=thread29(78.1*u34+.212*sin(7.7*uv.y));

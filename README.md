@@ -1,20 +1,46 @@
 # Claude Atelier · 书页与来信
 
-[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/)
+[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=42)
 
-**[打开三维演示](https://478201622.github.io/claude-atelier/)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v36)　·　[署名与许可](LICENSE.md)**
+**[打开 V42 画廊](https://478201622.github.io/claude-atelier/gallery/?v=42)　·　[下载模型](https://github.com/478201622/claude-atelier/releases/tag/v42)　·　[署名与许可](LICENSE.md)**
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
 
-## V41 · 流动画廊
+## V42 · 腰饰、叠裙与长发
 
-**[进入《页边来信》](https://478201622.github.io/claude-atelier/gallery/)　·　[浏览 24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
+**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=42)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
 
-从一朵掌心的花开始，跟着一页手稿，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。可以直接观看，也可以拖动旋转、滚轮缩放。按 F 隐藏操作栏，空格暂停，左右方向键换景，上下方向键切换动作。按 E 开关特效，按 T 切换字幕。启用减少动态效果时，点播放开始。
+腰扣下的橙缎向外反折，流苏落在棕色短带前。裙摆由象牙白罩裙、橙色里衬和深色绣花侧裙叠在一起。进入「前裙细节」，镜头停在「低眉思考」第 44 帧。点「完整叠裙」逐层查看，再点可恢复。
 
-画廊使用 V37 造型和 V38 动作，首次访问需载入约 98 MB。下方的模型下载、五段动作室和配乐短片仍为 V36。
+「后发跑动」从协调跑开始。16 组后发骨链由三段延伸到五段，内层、中层、表层与细丝跟着步伐错开回落。按空格暂停，按 **C** 在同一帧对照前后两版后发，按 **L** 给四层发束标色。
 
-## V36 · 长发与动作
+[![腰扣、棕色短带、橙缎反折和流苏的前后对照](assets/waist-skirt-v42.jpg)](https://478201622.github.io/claude-atelier/gallery/?view=waist)
+
+### 流动画廊《页边来信》
+
+从一朵掌心的花开始，跟着一页手稿，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。首次载入约 127 MB，之后可使用浏览器缓存。启用减少动态效果时，点击播放开始。
+
+拖动旋转，滚轮缩放。按 **F** 隐藏操作栏，空格暂停，左右方向键换景，上下方向键切换动作。按 **E** 开关特效，按 **T** 切换字幕。按 **D** 进入动作室，点「回到画廊」接着看。
+
+### [模型与离线画廊下载](https://github.com/478201622/claude-atelier/releases/tag/v42)
+
+| 文件 | 大小 | 内容 |
+| --- | --- | --- |
+| [Claude_Atelier_v42.blend](https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.blend) | 248.6 MB | Blender 5.2.4 工程，含完整人体、材质、绑定、裙片形态键与 24 段动作 |
+| [Claude_Atelier_v42.glb](https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.glb) | 268.6 MB | glTF 2.0 模型，240 个关节、20 张内嵌贴图与 24 段动作 |
+| [Claude_Atelier_v42.html](https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Atelier_v42.html) | 169.3 MB | 单文件离线画廊，从腰饰近景打开，点「回到画廊」看四卷连播 |
+| [Claude_Waist_Skirt_v42.mp4](https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Waist_Skirt_v42.mp4) | 19.3 MB | 腰饰与侧裙的五组同机位对照，12 秒，1600 × 960 |
+| [Claude_Hair_Motion_v42.mp4](https://github.com/478201622/claude-atelier/releases/download/v42/Claude_Hair_Motion_v42.mp4) | 19.3 MB | 协调跑、冲刺与小跑挥手的后发对照，12 秒，1600 × 960 |
+
+[SHA-256 下载校验值](https://github.com/478201622/claude-atelier/releases/download/v42/SHA256SUMS.txt)　·　[使用与署名](LICENSE.md)
+
+工程打开时为 32 号全身机位。动作编辑器中有 24 段每秒 60 帧的动作。集合 07 中的七片主布各有 Release、Trail、Return 三个形态键，跟随骨架上的 Cloth 属性。可在文本编辑器中打开「42 · 裙片与动作」查看顶点组、挂饰与发束的编辑方法。网页和通用查看器使用的材质与光照不同。
+
+动作来源包括 13 段 [Ajian Motion](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples) 示例改编、7 段 [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html) 标准动作改编和 4 段原创表演。各项来源与许可见 [LICENSE.md](LICENSE.md)。
+
+## V36 · 书页与来信及五段动作室
+
+[进入书信演示](https://478201622.github.io/claude-atelier/)　·　[下载 V36 原版工程和离线演示](https://github.com/478201622/claude-atelier/releases/tag/v36)　·　[V27 书信分镜与道具](https://github.com/478201622/claude-atelier/releases/tag/v27)
 
 **[看分层跑动](https://478201622.github.io/claude-atelier/motion.html?take=run&hair=1)　·　[完整人体](https://478201622.github.io/claude-atelier/motion.html?view=body)　·　[侧脸与口型](https://478201622.github.io/claude-atelier/motion.html?view=profile)**
 
@@ -56,30 +82,12 @@
 
 布景由 Blender 分机位预渲染，人物、书信、灯光、景深、雨痕与花瓣由 WebGL 2 实时绘制。可绕人物取景，布景采用固定视角。灯庭远景改编自 [月读漫游](https://yachiyo.hk/roam/)，© 2026 redchenk，随附 [MIT 许可](assets/moon-LICENSE.txt)。
 
-## 下载
-
-| 文件 | 用途 |
-| --- | --- |
-| [Claude_Atelier_v36.blend](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Atelier_v36.blend) · 179.2 MB | 可编辑 Blender 工程，含材质、绑定、五段动作与 27 个机位 |
-| [Claude_Atelier_v36.glb](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Atelier_v36.glb) · 226.2 MB | glTF 2.0 模型，含 20 张内嵌贴图、208 个关节与五段动作 |
-| [Claude_Atelier_v36.html](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Atelier_v36.html) · 91.8 MB | 离线书页与来信，含翻书、拆信、配乐短片与画廊 |
-| [Claude_Motion_v36.html](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Motion_v36.html) · 83.8 MB | 离线动作室，含 36 个定姿机位、后发分层、人体和口型对照 |
-| [Claude_Hair_Motion_v36.png](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Hair_Motion_v36.png) · 11.9 MB | 长发三视图与五个动作，3600 × 5065 像素，PNG |
-
-两个离线网页均可直接打开。若要在两页之间跳转，请把它们放在同一文件夹并保留原文件名。[完整发布](https://github.com/478201622/claude-atelier/releases/tag/v36) 附有 [SHA-256 校验值](https://github.com/478201622/claude-atelier/releases/download/v36/SHA256SUMS.txt)。
-
-## 在 Blender 里查看
-
-打开工程时，27 号摄影机对准协调跑第 18 帧的侧脸。动作编辑器中可切换五段 60 fps 动作。选 23 号机位从侧后方看分层发流，选 24 号看全身，25 至 27 号机位跟随头部。切换练功服人体视图层，可检查膝盖和足形。礼服穿靴时保留鞋跟高度，练功服使用平底足形。
-
-网页中的书信和诗集互动由实时程序驱动。网页、Blender 和通用查看器的材质表现会有差异。此前版本可在 [V33 衣装细作](https://github.com/478201622/claude-atelier/releases/tag/v33) 和 [V27 书信分镜与道具模型](https://github.com/478201622/claude-atelier/releases/tag/v27) 下载。
-
 ## 在本地运行网页源码
 
-在仓库根目录执行 `python -m http.server 8000 --bind 127.0.0.1`，然后打开 <http://127.0.0.1:8000/>。浏览器需支持 WebGL 2、ES 模块和 DecompressionStream。程序、着色器和模型数据均来自本站。交互无需登录。
+在仓库根目录执行 `python -m http.server 8000 --bind 127.0.0.1`，然后打开 <http://127.0.0.1:8000/gallery/>。浏览器需支持 WebGL 2、ES 模块和 DecompressionStream。程序、着色器和模型数据均来自本站。交互无需登录。
 
 ## 署名
 
 三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [Motion studio](https://478201622.github.io/claude-atelier/motion.html) · [Editable Blender project and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v36). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [V42 gallery](https://478201622.github.io/claude-atelier/gallery/?v=42) · [Editable Blender project and GLB downloads](https://github.com/478201622/claude-atelier/releases/tag/v42). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).

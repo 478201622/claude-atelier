@@ -3,7 +3,7 @@
 import {shader,transform} from '../studio/pilot.js'
 import {expose} from '../studio/illumination.js'
 import {stationery} from '../studio/claude/folio.js'
-import {vertex,fragment} from './material.js?v=41'
+import {vertex,fragment} from './material.js?v=42'
 import {puppet,morphAmount,toLocal,unit} from '../studio/claude/pose.js'
 
 // Reuse the town's depth-tested star pass. No extra GL resources or
@@ -24,13 +24,20 @@ function lightInHand({p},model,[x,y,z,visible]){
   }
 }
 
-export async function readClaude(url,signal,onProgress){
+export async function readStream42(url,signal,onProgress,label){
+  // One retry per part avoids discarding completed transfers on a transient response.
+  const loadPart=async(src,retry=true)=>{
+    try{
+      const res=await fetch(src,{signal,cache:retry?'default':'reload'})
+      if(res.ok&&res.body)return res
+      throw Error(label+'数据加载失败 '+res.status)
+    }catch(e){
+      if(!retry||signal?.aborted)throw e
+      return loadPart(src,false)
+    }
+  }
   const inputs=Array.isArray(url)?url:[url]
-  const responses=await Promise.all(inputs.map(async src=>{
-    const res=await fetch(src,{signal})
-    if(!res.ok||!res.body)throw Error('Claude 模型加载失败 '+res.status)
-    return res
-  }))
+  const responses=await Promise.all(inputs.map(src=>loadPart(src)))
   const readers=responses.map(r=>r.body.getReader())
   let i=0
   const parts=new ReadableStream({
@@ -57,10 +64,15 @@ export async function readClaude(url,signal,onProgress){
   const stream=parts.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'))
   const data=await new Response(stream).arrayBuffer()
   onProgress?.({loaded,done:true})
+  return data
+}
+
+export async function readClaude(url,signal,onProgress){
+  const data=await readStream42(url,signal,onProgress,'模型')
   const tag=new DataView(data),start=8+tag.getUint32(4,true)
   if(tag.getUint32(0,true)!==0x3141434d||start>data.byteLength)throw Error('Claude 资源头异常')
   const info=JSON.parse(new TextDecoder().decode(new Uint8Array(data,8,start-8)))
-  if(!info.finishing?.startsWith("34 |")||info.version!==17||info.bones.length!==160||info.flowBones!==208)throw Error('Claude 骨架版本不符')
+  if(!info.finishing?.startsWith("34 |")||info.version!==17||info.bones.length!==160||info.flowBones!==240)throw Error('Claude 骨架版本不符')
   // Reassemble the lossless byte planes before binding any GPU buffers.
   // Arithmetic is modulo 256, including the original IEEE-754 bits.
   if(info.planes===1){
@@ -125,12 +137,12 @@ function build(g,info,images,data,start){
   const update=puppet(info.bones,info.hands)
   const slot=name=>info.bones.find(b=>b.name===name).id
   const chest=slot('Chest'),throwArm=slot('UpperArm.R')
-  let positions,normals,block
+  let positions,normals,block,attr42
   try{
     g.bindVertexArray(vao)
     positions=upload(floats(info.position),g.ARRAY_BUFFER,true);field(0,3)
     normals=upload(floats(info.normal),g.ARRAY_BUFFER,true);field(1,3)
-    upload(bytes(info.attributes))
+    attr42=upload(bytes(info.attributes),g.ARRAY_BUFFER,true)
     field(5,4,g.UNSIGNED_BYTE,false,20,0)
     field(6,4,g.UNSIGNED_SHORT,true,20,4)
     field(2,3,g.UNSIGNED_BYTE,true,20,12)
@@ -142,7 +154,7 @@ function build(g,info,images,data,start){
     upload(bytes(info.contactUV));field(9,2,g.UNSIGNED_SHORT,true,4,0)
     upload(bytes(info.index),g.ELEMENT_ARRAY_BUFFER)
     g.bindVertexArray(null)
-    block=upload(208*64,g.UNIFORM_BUFFER,true)
+    block=upload(240*64,g.UNIFORM_BUFFER,true)
     g.uniformBlockBinding(p,g.getUniformBlockIndex(p,'JointPalette'),0)
     g.activeTexture(g.TEXTURE0)
     const old=g.getParameter(g.TEXTURE_BINDING_2D)
@@ -197,12 +209,37 @@ function build(g,info,images,data,start){
   }))
   const [begin35,range35]=info.lining35
   const change35=floats(range35)
+  let fall42=true
+  const previous42=info.hair42.map(([at,count,p0,n0,a0])=>[at,count,floats(p0),floats(n0),bytes(a0)])
+  function hair42(on){
+    if(on===fall42)return
+    fall42=on
+    const att=bytes(info.attributes)
+    for(const [lo,n,x,b,a]of previous42){
+      const at=lo*3,end=(lo+n)*3
+      pos.set(on?base.subarray(at,end):x,at)
+      norm.set(on?smooth.subarray(at,end):b,at)
+      g.bindBuffer(g.ARRAY_BUFFER,positions)
+      g.bufferSubData(g.ARRAY_BUFFER,lo*12,pos,at,3*n)
+      g.bindBuffer(g.ARRAY_BUFFER,normals)
+      g.bufferSubData(g.ARRAY_BUFFER,lo*12,norm,at,3*n)
+      g.bindBuffer(g.ARRAY_BUFFER,attr42)
+      g.bufferSubData(g.ARRAY_BUFFER,lo*20,on?att.subarray(lo*20,(lo+n)*20):a)
+    }
+    last35=false
+  }
   let last35=false
   function lining(on){
     if(on===last35)return
     last35=on
     const len=change35.length/6,lo=begin35*3,L=len*3
-    pos.set(base.subarray(lo,lo+L),lo);norm.set(smooth.subarray(lo,lo+L),lo)
+    if(fall42){
+        pos.set(base.subarray(lo,lo+L),lo);norm.set(smooth.subarray(lo,lo+L),lo)
+    }else{
+        const [off,,p0,n0]=previous42.find(([o,n])=>o<=begin35&&o+n>=begin35+len)
+        const j=lo-3*off
+        pos.set(p0.subarray(j,j+L),lo);norm.set(n0.subarray(j,j+L),lo)
+    }
     if(on)for(let i=0;i<L;i++){
        const j=2*i-(i%3)
        pos[lo+i]+=change35[j]
@@ -211,9 +248,52 @@ function build(g,info,images,data,start){
     g.bindBuffer(g.ARRAY_BUFFER,positions);g.bufferSubData(g.ARRAY_BUFFER,lo*4,pos,lo,L)
     g.bindBuffer(g.ARRAY_BUFFER,normals);g.bufferSubData(g.ARRAY_BUFFER,lo*4,norm,lo,L)
   }
+  // Apply the same 60 Hz bind-space keys as the editable garment.
+  // Update before the floor cast and the directional shadow pass.
+  const gown42=info.drape42,keys42=floats(gown42.curves)
+  const offsets42=[0]
+  for(const length of gown42.clips)offsets42.push(offsets42[offsets42.length-1]+length)
+  const panels42=gown42.parts.map(([id,lo,n,[a,b]])=>({
+    id,lo,n,data:new Int16Array(data,start+a,b/2),old:[-1,-1,-1]
+  }))
+  let solo42=0
+  const blank42=[0,0]
+  function at42(clip,frame,i){
+    const f=Math.min(gown42.clips[clip]-1,Math.max(frame,0)),f0=Math.floor(f),d=f-f0
+    const k=(offsets42[clip]+f0)*24+i
+    return d?keys42[k]+d*(keys42[k+24]-keys42[k]):keys42[k]
+  }
+  function cloth42(clip,f,q,still,mode){
+    solo42=mode
+    const blend=q?.pose
+    const value=i=>still?0:blend?
+      (1-blend.u)*at42(blend.from,blend.fa,i)+blend.u*at42(blend.to,blend.fb,i)
+      :at42(q?q.i:clip,q?q.body:f,i)
+    let first=Infinity,last=0
+    for(const p of panels42){
+      const {id,lo,n,data:D,old}=p,i=id*3,x=value(i),y=value(i+1),z=value(i+2)
+      if(x===old[0]&&y===old[1]&&z===old[2])continue
+      old[0]=x;old[1]=y;old[2]=z
+      first=Math.min(first,lo);last=Math.max(last,lo+n)
+      const l=n*6,r=l*2
+      for(let m=0,j=lo*3;m<l;m+=6,j+=3){
+        for(let k=0;k<3;k++){
+          const s=m+k
+          pos[j+k]=base[j+k]+(x*D[s]+y*D[l+s]+z*D[r+s])/320000
+          norm[j+k]=smooth[j+k]+(x*D[s+3]+y*D[l+s+3]+z*D[r+s+3])/24000
+        }
+      }
+    }
+    if(last>first){
+      g.bindBuffer(g.ARRAY_BUFFER,positions);g.bufferSubData(g.ARRAY_BUFFER,first*12,pos,first*3,3*(last-first))
+      g.bindBuffer(g.ARRAY_BUFFER,normals);g.bufferSubData(g.ARRAY_BUFFER,first*12,norm,first*3,3*(last-first))
+    }
+  }
   let current37=true,stud=false
   function edition37(latest,pierced){current37=!!latest;stud=!!pierced}
   function select37(mat){
+    if(mat.fine42&&!fall42)return blank42
+    if(mat.drape42!==undefined && (solo42===2||solo42===1&&mat.drape42!==0||solo42===3&&mat.drape42===2))return blank42
     if(stud&&layers>=4&&mat.stud37)return mat.stud37[layers][+current37]
     return (current37?mat.sets:mat.old37)[layers]
   }
@@ -321,7 +401,7 @@ function build(g,info,images,data,start){
 
   // The letter/book player drives the first 160 joints. Each of the four
   // new layers must inherit its own old branch when no running take is active.
-  const cinemaPose=new Float32Array(208*16)
+  const cinemaPose=new Float32Array(240*16)
   const originalBranches=[111,113,115,117,119,121,135,137,139,141,143,145]
   function paint(s,model,o,take,bones,indices,driver){
     if(o.catchAt)o.catchAt=toLocal(model,o.catchAt)
@@ -337,6 +417,10 @@ function build(g,info,images,data,start){
       for(let i=0;i<48;i++){
         const k=originalBranches[i%12]*16
         cinemaPose.set(palette.subarray(k,k+16),(160+i)*16)
+      }
+      for(let k=0;k<32;k++){
+        const old=(162+3*(k>>1))*16
+        cinemaPose.copyWithin((208+k)*16,old,old+16)
       }
       palette=cinemaPose
       fitFlex(palette,1)
@@ -365,7 +449,7 @@ function build(g,info,images,data,start){
     lightSurface(keyDir,o.isolate||0,true)
     g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,impression)
     g.activeTexture(g.TEXTURE5);g.bindTexture(g.TEXTURE_2D_ARRAY,jacquard)
-    g.uniform1i(u.couture,1);g.uniform1i(u.revision34,layers&1);g.uniform1i(u.guide35,o.guide35?1:0)
+    g.uniform1i(u.couture,1);g.uniform1i(u.revision34,layers&1);g.uniform1i(u.guide35,o.guide35?1:0);g.uniform1i(u.fall42,fall42?1:0)
     g.uniform3fv(u.rake,keyDir)
     g.uniform3fv(u.portraitKey,toLocal(head,keyDir,true))
     g.uniform3fv(u.palette38,s.lighting?.tone||[0,0,0]);g.uniform3fv(u.moonDir,s.lighting?.rim||[.63,.54,-.87])
@@ -404,7 +488,7 @@ function build(g,info,images,data,start){
   layout(location=0) in vec3 pos;
   layout(location=5) in vec4 joints;
   layout(location=6) in vec4 weights;
-  layout(std140) uniform JointPalette{mat4 sk[208];};
+  layout(std140) uniform JointPalette{mat4 sk[240];};
   uniform vec2 throw38; out float energy;
   void main(){
       mat4 m=sk[int(joints.x)]*weights.x;
@@ -424,7 +508,7 @@ function build(g,info,images,data,start){
     g.blendEquation(g.MAX);g.blendFunc(g.ONE,g.ONE)
     g.bindVertexArray(vao)
     for(const mat of info.packets){
-      if(mat.kind<10 || (mat.kind>13 && mat.kind<20) || mat.kind===50 || mat.kind>=70 && ![70,71,72,74,82,86].includes(mat.kind)) continue
+      if(mat.drape42===undefined&&!mat.fold42&& (mat.kind<10 || (mat.kind>13 && mat.kind<20) || mat.kind===50 || mat.kind>=70 && ![70,71,72,74,82,86].includes(mat.kind))) continue
       const [start,num]=select37(mat);if(!num)continue
       g.drawElements(g.TRIANGLES,num,g.UNSIGNED_INT,start)
     }
@@ -437,7 +521,7 @@ function build(g,info,images,data,start){
   layout(location=0) in vec3 pos;
   layout(location=5) in vec4 joints;
   layout(location=6) in vec4 weights;
-  layout(std140) uniform JointPalette{mat4 sk[208];};
+  layout(std140) uniform JointPalette{mat4 sk[240];};
   uniform mat3 screen;
   void main(){
       mat4 m=sk[int(joints.x)]*weights.x;
@@ -498,5 +582,5 @@ function build(g,info,images,data,start){
     g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,canopy)
     g.activeTexture(g.TEXTURE0)
   }
-  return {paint,cast,dispose,profile36,edition37}
+  return {paint,cast,dispose,profile36,edition37,cloth42,hair42}
 }
