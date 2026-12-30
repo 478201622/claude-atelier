@@ -8,7 +8,7 @@
 
 可以直接复制下行，发布修改版时在后面加上改编者和具体改动。
 
-> 《Claude Atelier》V43 在线画廊 · V42 工程 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 动作参考 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion 和 Quaternius · CC0 1.0 https://quaternius.com/ ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+> 《Claude Atelier》V43 ｜ 角色原案 ZipZipPipe https://www.bilibili.com/opus/1233069202138464289 ｜ 3D 改编、绑定与动作 夏茵之梦 https://github.com/478201622/claude-atelier ｜ 动作参考 Ajian Motion 6.3.1 · MIT https://github.com/Ajian-Motion/ajian-motion 和 Quaternius · CC0 1.0 https://quaternius.com/ ｜ 仅限非商业。三维改编贡献采用 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ## 角色原案
 
@@ -16,7 +16,7 @@
 
 ## 模型与作品
 
-夏茵之梦将本仓库和 v42 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
+夏茵之梦将本仓库和 v43 发布文件中可许可的三维改编贡献，按 [知识共享署名－非商业性使用－相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 公开，简称 CC BY-NC-SA 4.0。包括可编辑 Blender 工程和 GLB 中的模型、材质、贴图、骨架、蒙皮、形态键、动画、纸品道具，以及网页中相应的模型数据、原创短文和本版渲染图。文件格式转换不改变授权范围。
 
 - 可以为非商业目的复制、分享和改编。
 - 分享时请适当署名，保留已有署名和权利说明，附上来源与许可链接，并指明是否作过修改。
@@ -28,7 +28,9 @@
 
 V36 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
 
-## V43 在线画廊与短片
+## V43 模型、画廊与短片
+
+[V43 下载](https://github.com/478201622/claude-atelier/releases/tag/v43)包含可编辑 Blender 工程、GLB 和单文件离线画廊。三者使用同一版角色和 24 段动作，动作来源与下方 V42 所列一致。离线画廊内嵌配乐、音效、绘景和 Tangerine 字体。请随文件保留对应署名与许可。
 
 [互动演出](https://478201622.github.io/claude-atelier/gallery/?v=43)与[《页边来信》配乐短片](https://478201622.github.io/claude-atelier/film/)在 V42 的基础上调整了角色的脸颊、发梢、手势、分层布景、镜头及动作特效。角色原案、三维改编、动作、远景与字体署名见本页。短片的片名画面使用 Tangerine Bold。配乐《页间曲》及脚步、衣料、纸张、笔尖与钟声等声音由 OpenAI Sound 生成，按画面剪辑、调音和混音。本版可许可的原创创作与剪辑贡献沿用 CC BY-NC-SA 4.0。转发短片请附上[此署名与许可页](https://github.com/478201622/claude-atelier/blob/main/LICENSE.md)，保留相关第三方许可。
 
@@ -75,7 +77,7 @@ The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 
 
 The five locomotion and waving clips adapt [Ajian Motion 6.3.1 examples](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples), © 2026 Ajian Motion contributors. The source motions retain their [MIT license](assets/Ajian-Motion-LICENSE.txt).
 
-The V43 gallery and excerpt build on the V42 motion set and use the same attribution and third-party notices. The score and sound effects for *Marginalia* were generated with OpenAI Sound and edited to picture. The project’s licensable edits and mix contributions follow CC BY-NC-SA 4.0. Please include this attribution page when sharing the film.
+The V43 Blender project, GLB, offline viewer, online gallery and excerpt build on the V42 motion set and use the same attribution and third-party notices. The score and sound effects for *Marginalia* were generated with OpenAI Sound and edited to picture. The project’s licensable edits and mix contributions follow CC BY-NC-SA 4.0. Please include this attribution page when sharing the film.
 
 The V42 gallery, Blender project, GLB and offline viewer include 13 adaptations of those Ajian Motion examples, 7 adaptations from Quaternius’ Universal Animation Libraries 1 and 2 (Standard, CC0 1.0) and 4 original motions. Third-party assets retain their respective licenses.
 
