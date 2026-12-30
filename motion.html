@@ -1,40 +1,54 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Atelier · 衣装细作与动作室</title>
-<meta name="description" content="同机位对照 V32 与 V33 衣装，旋转镜头，逐帧播放散步、协调跑、冲刺、回头招手与小跑挥手。">
+<title>Claude Atelier · 长发与动作室</title>
+<meta name="description" content="旋转查看 V36 的长发三视图、完整人体与侧脸。对照跑步时的四层后发，逐帧检查五段动作。">
 <meta name="author" content="夏茵之梦">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./motion.css?v=33">
+<link rel="stylesheet" href="./motion.css?v=36">
 </head><body>
 <header>
  <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
- <div class="heading"><strong>动作室</strong><span> / </span><span>衣装细作　33</span></div>
+ <div class="heading"><strong>动作室</strong><span> / </span><span>长发与动作　36</span></div>
  <div class="about-row"><a href="./index.html">← 书页与来信</a><button id="info">关于作品 <span>↗</span></button></div>
 </header>
 <main>
 <section id="stage">
   <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
-  <div class="label"><span id="ver">V.33</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
-  <div id="editions" role="group" aria-label="在同一个机位对照衣装，按 C 切换"><button id="then32" title="查看修改前的衣装 (C)">V32　原版</button><button id="now33" title="查看本次精修 (C)">V33　精修</button></div>
+  <div class="label"><span id="ver">V.36</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div id="editions" role="group" aria-label="在同一个机位对照侧脸，按 C 切换"><button id="then32" title="查看原来的唇部轮廓 (C)">V35　原版</button><button id="now33" title="查看调整后的轮廓 (C)">V36　微调</button></div>
   <div class="tools"><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
   <div id="lamp33"><button id="reset33" type="button" title="主光复位">主光</button><input id="sweep" aria-label="主光水平角度" type="range" min="-105" max="105" step="1" value="0"><output id="angle33" for="sweep">0°</output></div>
-  <div id="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
+  <div id="study35"><button id="tint35" type="button" title="显示头发分层颜色 (L)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6l8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>分层标色</button>
+<div id="colors35" hidden><span>内层</span><span>中层</span><span>表层</span><span>细丝</span></div></div>
+<div id="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
   <div id="loading"><i>Claude</i><div id="loadTxt">正在准备画室…</div><div id="meter"><span></span></div></div>
 </section>
 <aside>
- <div class="rubric" id="edition-title"><small>01</small><h2>造型</h2><button id="toggle">查看细节</button></div>
- <div id="parts" role="group" aria-label="定姿观察"></div>
+ <div id="fitting" aria-label="可见部件">
+ <div class="pair"><button id="dress34" title="着装与底模切换 (B)">完整着装</button>
+ <button id="body34" title="显示练功服人体底模 (B)">人体底模</button></div>
+ <button id="bare34" title="切换头发和头饰 (H)">隐去头发</button></div>
+ <div id="fitnote" hidden></div>
+ <div class="rubric" id="edition-title"><small>01</small><h2 id="poseCaption">定姿观察</h2><button id="toggle">查看细节</button></div>
+ <div id="inspect36" role="group" aria-label="长发、人体与侧脸">
+ <button data-id="33">长发正面</button><button data-id="34">长发侧面</button><button data-id="35">长发背面</button>
+ <button data-id="6">全身</button><button data-id="21">侧脸与口型</button><button data-id="28">肩绣</button></div>
+ <div id="angles36" role="group" aria-label="脸部取景"></div>
+ <div id="mouthbar36"><span>口型</span><span id="notice36"></span></div>
+ <div id="sounds36" role="group" aria-label="口型与表情"></div>
+ <button type="button" id="more36" aria-controls="details36" aria-expanded="false">头发、服装与身体细节</button>
+ <div id="details36" hidden><div id="parts" role="group" aria-label="定姿观察"></div></div>
  <div class="rubric"><small>02</small><h2>动作</h2><span>5 TAKES</span></div>
  <div id="clips"></div>
  <div class="rubric" id="motion-title"><small>03</small><h2>镜头</h2></div>
- <div id="angles"><button>推荐</button><button>正面</button><button>侧面</button><button>背面</button><button>手腕</button><button>靴底</button><button>左手</button><button>右手</button><button>后发</button></div>
+ <div id="angles"><button>推荐</button><button>正面</button><button>侧面</button><button>背面</button><button>手腕</button><button>靴底</button><button>左手</button><button>右手</button><button>后发近景</button></div>
  <div id="inspector"><div class="rubric"><small>04</small><h2>支撑</h2><button id="pins">显示落点</button></div>
  <div class="feet"><div><b>左</b><i id="lmark"></i><span id="left"></span></div><div><b>右</b><i id="rmark"></i><span id="right"></span></div></div></div>
 </aside>
 <div class="playback">
- <div id="poseMenu"><span>定姿观察</span><span class="secondary">拖动旋转，滚轮拉近　<kbd>C</kbd> 对照　<kbd>R</kbd> 复位</span><button id="return">▶　播放动作</button></div>
+ <div id="poseMenu"><span>定姿观察</span><span class="secondary">拖动旋转，滚轮拉近　<kbd>H</kbd> 隐去头发　<kbd>R</kbd> 复位</span><button id="return">▶　播放动作</button></div>
  <div id="transport"><button class="step" id="prev" aria-label="上一帧" title="上一帧（←）">❮</button><button id="play" aria-label="暂停" title="空格键"></button><button class="step" id="next" aria-label="下一帧" title="下一帧（→）">❯</button></div>
  <span id="current" class="time"></span>
  <div class="scrubber"><input type="range" min="0" max="240" step="1" value="0" id="slider" aria-label="动作进度"><div id="ticks"></div></div>
@@ -43,12 +57,17 @@
  <button id="cycle">单段循环</button>
 </div>
 </main>
-<footer><span id="count">60 FPS</span><span>空格 播放 / 暂停　　← → 逐帧　　1 — 5 选动作</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
+<footer><span id="count">60 FPS</span><span><span id="cueText">L 分层标色　　H 隐去头发</span>　　C 对照　　空格 暂停　　← → 逐帧</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
 <dialog id="credits"><button id="close" aria-label="关闭">×</button>
-<h2>衣装细作</h2>
-<p>拖动主光滑杆，观察「肩绣」和「裙绣」在不同方向的光线下如何变化，点「主光」复位。拉近「袖口」看双层花边，「花扣」看腰间金属压纹。按 C 可在同一机位切换前后两版。按空格播放动作。</p>
-<p>用 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> 的五段动作，驱动 Claude 原有的 160 根骨骼。按人物体态与长靴调整了步幅、步态循环和脚掌支撑。手腕、指节和衣发随身体动作单独调整。</p>
-<p>镜头在前进时跟随人物。点「显示落点」可检查靴底与地面的接触。绿色代表左脚，橙色代表右脚，小圈是后跟，大圈是前掌。「左手」「右手」跟随单侧手腕，便于逐帧看握姿。「后发」跟随背部，拖动可看侧面。切换为「顺序播放」可连续看完五段。</p>
+<h2>长发与动作</h2>
+ <p>播放协调跑、冲刺或小跑挥手，按 C 在同步与分层运动之间切换。按 L 标出内层、中层、表层和细丝。点「后发近景」跟随跑步，暂停后可以逐帧看发尾回落。</p>
+ <p>选长发正面、侧面或背面可查看等比例三视图。切到「人体底模」可查看练功服下的身体、膝弯和足趾。点任一动作即可试播。</p>
+<p>选「侧脸与口型」，按 C 对照 V35 和 V36。V36 填顺了鼻底到上唇的凹陷，收拢下唇，保留嘴角和下巴。正侧视图从没有流苏的一侧看，点「另一侧」可查看发饰一侧的轮廓。</p>
+ <p>选一个口型，可在六个近景间切换。点「连读」可无声循环预览五个元音，再点一次回到闭唇。播放动作时恢复动作本身的表情。</p>
+
+<p>按 B 切换完整着装与练功服底模，按 H 隐去或显示头发及头饰。拖动镜头旋转，右键平移，滚轮缩放。动作暂停后可用左右方向键逐帧检查。</p>
+<p>用 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> 的五段动作，驱动 Claude 原有的 160 根骨骼。V35 加入 48 根后发骨骼，分四组记录跑动时的起伏和回落。按人物体态与长靴调整了步幅、步态循环和脚掌支撑。手腕、指节和衣发随身体动作单独调整。</p>
+<p>镜头在前进时跟随人物。点「显示落点」可检查靴底与地面的接触。绿色代表左脚，橙色代表右脚，小圈是后跟，大圈是前掌。「左手」「右手」跟随单侧手腕，便于逐帧看握姿。「后发近景」跟随背部，拖动可看侧面。切换为「顺序播放」可连续看完五段。</p>
 <p>角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289" target="_blank" rel="noopener">ZipZipPipe</a>　·　三维改编与绑定 <a href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">夏茵之梦</a><br>三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，仅限非商业使用。</p>
 <details><summary>Ajian Motion 动作数据许可</summary><pre>MIT License
 
@@ -161,4 +180,4 @@ void main(){
  float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
  frag=vec4(col+n*.008,1.);
 }</script>
-<script type="module" src="./motion.js?v=33"></script></body></html>
+<script type="module" src="./motion.js?v=36"></script></body></html>

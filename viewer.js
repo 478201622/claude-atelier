@@ -1,4 +1,4 @@
-import {creditedPNG} from './studio/still.js?v=33'
+import {creditedPNG} from './studio/still.js?v=36'
 import {sets,titles,lamps,presets,illumination,projector} from './studio/cinema.js'
 import {composition,direct,gesture,acts,storyPage,performanceTime} from './studio/sequence.js'
 import {cueAt,lastTrain,nightPassage,correction,loadType} from './studio/poem.js'
@@ -18,14 +18,14 @@ for(const bar of [ink,wash,comb])syncPaint(bar)
 async function inspect(){
  const typeReady=loadType()
  const [{pilotDraw,identity,matrix},{visitorPose},{groundPose},{readClaude},{editions,readingTime}]=await Promise.all(
-  ['pilot.js','stance.js','gait.js','claude/actor.js?v=33','claude/library.js'].map(m=>import('./studio/'+m)))
+  ['pilot.js','stance.js','gait.js','claude/actor.js?v=36','claude/library.js'].map(m=>import('./studio/'+m)))
  const stage=$('stage'),canvas=$('portrait')
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,depth:true})
  if(!gl)throw Error('当前浏览器未启用 WebGL 2。')
  const nodes=restFrames,parent=[]
  nodes.forEach((n,i)=>{for(const c of n.children||[])parent[c]=i})
  const draw=pilotDraw({nodes,parent})
- const visitor=await readClaude(new URL('./assets/claude-v33.bin',import.meta.url),null,({loaded,done})=>{
+ const visitor=await readClaude([new URL('./assets/claude-v36-1.bin',import.meta.url),new URL('./assets/claude-v36-2.bin',import.meta.url)],null,({loaded,done})=>{
    $('loading').textContent=done?'正在准备材质…':'已载入  '+(loaded/1e6).toFixed(1)+' MB'
  })
  await typeReady
@@ -436,7 +436,7 @@ async function inspect(){
      }else set('bodyText',copy.text)
      set('sign',copy.sign?'—— '+copy.sign:copy.note||'')
    }else{
-     set('tag','EXPRESSION');set('heading','神情');set('index','V.33')
+     set('tag','EXPRESSION');set('heading','神情');set('index','V.36')
      set('bodyText','选「诗集」看她捏住书角，或选「信封」拆开一封信。拖动时间轴可停在任意一帧。');set('sign','')
    }
    $('copy').scrollTop=0
@@ -588,7 +588,7 @@ async function inspect(){
      const frame=film?Math.round(fps*film.pos):sceneFrame()
      const prop=film&&lastFilmAct===2?'reply':use
      const id=transparent?'':sets[setId]
-     const file='Claude_v33_'+(id?id+'_':'')+prop+'_'+(film?'film':view)+'_'+frame+'f.png'
+     const file='Claude_v36_'+(id?id+'_':'')+prop+'_'+(film?'film':view)+'_'+frame+'f.png'
      const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
      if(!blob)throw Error('Empty PNG')
      const a=document.createElement('a')

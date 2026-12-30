@@ -30,7 +30,7 @@ vec3 swing(vec3 p,vec3 axis,float a){
   float c=cos(a);
   return c*p+sin(a)*cross(axis,p)+(1.-c)*dot(axis,p)*axis;
 }
-layout(std140) uniform JointPalette { mat4 deform[160]; };
+layout(std140) uniform JointPalette { mat4 deform[208]; };
 centroid out vec3 n,p,ws,formN,combT;
 centroid out vec3 ink;
 centroid out float ao;
@@ -203,6 +203,7 @@ centroid in float depth33;
 uniform highp sampler2D impression;
 uniform highp sampler2DArray needle33;
 uniform bool couture;
+uniform bool revision34,guide35;
 uniform bool v29;
 uniform bool edition30;
 uniform bool shoulder31;
@@ -1318,7 +1319,69 @@ void main(){
     c+=vec3(1.13,1.036,.824)*outerArc29*pow(sat(dot(N,left29)+.054),3.6)*clear29*(.087+2.3*threadLit29*width29);
     if(rig==0)c*=vec3(1.009,.932,.909);
   }
+  if(kind==86){
+    // Opaque fitting jersey, matte on the joints. The pigment belongs to
+    // the surface in rest coordinates and travels with the articulation.
+    vec3 fibre=ink;
+    float knit=dot(p,vec3(1.,.118,.804))*283.;
+    float fine=sin(6.283*knit)*(1.-smoothstep(.072,.493,fwidth(knit)));
+    float skirtWrap=sat((dot(N,L)+.29)/1.29);
+    vec3 shadeK=key*(.045+.68*skirtWrap)+sky*(.397+.22*sat(dot(N,F)))+vec3(.117,.082,.067);
+    c=fibre*shadeK*(1.+.017*fine)*(1.-.39*shade);
+    c+=fibre*rim*(.054+.213*sat(dot(N,R)))*pow(1.-sat(dot(N,W)),2.5);
+    c+=vec3(.048,.032,.029)*pow(sat(dot(N,normalize(W+L))),17.)*(1.-shade);
+  }
+  if(revision34&&kind==11){
+    // Use rest UV for fine colour and world tangent for a wide, moving softbox.
+    // Retain split tips and edge transparency through real, tapered geometry.
+    bool blade=loom.x< -10.;
+    float brow34=smoothstep(1.468,1.577,p.y)*smoothstep(.014,.077,p.z);
+    float long34=(1.-smoothstep(1.414,1.595,p.y))*smoothstep(.068,.134,p.z);
+    float strip34=smoothstep(-.068,.049,p.z);
+    float amp34=.038+.008*brow34+.009*long34;
+    float u34=uv.x+.0047*sin(uv.y*9.3+uv.x*24.)+.0021*cos(uv.y*11.2+uv.x*50.);
+    float t34=thread29(33.57*u34+uv.y*.283);
+    float t2=thread29(78.1*u34+.212*sin(7.7*uv.y));
+    float t3=thread29(111.31*u34-uv.y*.096);
+    float threads=1.04*t34+.74*t2+.62*t3;
+    c*=vec3(.967,.949,.926)+amp34*vec3(.85,1.25,1.37)*threads;
+    float v34=p.y+.041*abs(p.x)+.0065*sin(p.x*42.+.31)+.015*(p.z-.065);
+    float a34=exp(-square((v34-1.649)/.031));
+    float b34=exp(-square((v34-1.594)/.014));
+    float bias34=.52+.48*smoothstep(-.115,.002,-p.x);
+    float gate34=bias34*sat((dot(N,L)+.42)*.92)*smoothstep(.39,.811,ao);
+    vec3 ax34=normalize(combT+vec3(.00001));
+    float tglow=exp(-square((dot(ax34,normalize(L+W))-.168)*5.55));
+    float gleam=.068+.68*tglow+.31*a34+.129*b34;
+    float h34=sat(.425+.73*threads);
+    c+=vec3(1.03,.684,.465)*(.048+.028*strip34)*gleam*gate34*h34*h34;
+    float glint34=sat(.54+threads*.198);
+    float stroke34=(.52+.48*glint34)*a34*(.31+.69*brow34)*gate34;
+    c+=vec3(1.13,.754,.491)*stroke34*(.089+.036*strip34);
+    c+=vec3(.396,.155,.111)*exp(-square((v34-1.683)/.048))*gate34*brow34*.14;
+    float band34=smoothstep(1.518,1.614,p.y)*smoothstep(.043,.09,p.z);
+    float lean34=.012*sin(p.x*24.+.58)+.007*sin(p.x*55.+.912);
+    float mid34=p.y+lean34+.027*abs(p.x)+.004*cos(p.z*121.);
+    float halo34=exp(-square((mid34-1.658)/.024));
+    float veil34=exp(-square((mid34-1.673)/.014))*.44;
+    float satin34=(.53+.47*sat(dot(N,L)))*(.374+.626*gate34)*band34;
+    float silk34=sat(.47+.43*threads+.26*thread29(14.3*u34));
+    c+=vec3(1.17,.868,.661)*(halo34+veil34)*(.058+.224*silk34)*satin34;
+    c*=1.-.04*band34*(1.-halo34);
+    if(blade){
+      float q=sat((ink.g-.074)*6.7);
+      c*=mix(vec3(.833,.804,.763),vec3(1.073,1.053,1.031),q);
+      c+=vec3(1.12,.61,.321)*gate34*gleam*.125*q;
+    }
+  }
+
   vec3 color=film(c);
+  if(guide35&&kind>=11&&kind<=13&&loom.y>30.5&&loom.y<34.5){
+    float lum=dot(color,vec3(.299,.587,.114));
+    vec3 tint=loom.y<31.5?vec3(.31,.61,.65):loom.y<32.5?vec3(.75,.409,.46):
+      loom.y<33.5?vec3(.95,.561,.31):vec3(1.,.889,.578);
+    color=mix(color,tint*clamp(.38+1.17*lum,.43,1.40),.89*(1.-smoothstep(1.372,1.50,p.y)));
+  }
   // Moon Flight grades character pixels separately from the sea and sky.
   frag=vec4(linearOut?pow(color,vec3(2.2)):color,1.);
   pilotMark=vec4(0.,1.,0.,1.);
