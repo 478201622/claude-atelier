@@ -28,6 +28,12 @@
 
 V36 的散步、协调跑、冲刺、回头招手和小跑挥手改编自 [Ajian Motion 6.3.1 的示例动作](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples)。原始动作数据 © 2026 Ajian Motion contributors，按 MIT 许可提供。本作按人物骨架调整了步幅、脚掌支撑、手指和衣发跟随。请随相关数据保留 [MIT 许可全文](assets/Ajian-Motion-LICENSE.txt)。
 
+## 流动画廊 V41
+
+《页边来信》使用 V37 人物造型与 V38 动作。24 段动作中，13 段来自上述 Ajian Motion 示例，7 段改编自 Quaternius 的 [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) 和 [Universal Animation Library 2](https://quaternius.com/packs/universalanimationlibrary2.html) 标准版（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)），其余 4 段为本项目原创。改编时重做了手腕、指节、落脚和衣发跟随。
+
+画室、暮色书页与星图展厅使用为本项目生成的绘景，文字设定参考 [opsCar《Claude 大小姐的日记本》](https://github.com/opsCar/claude-daxiaojie-assets)。月下灯庭沿用下方的月读漫游远景。画廊内可许可的原创部分沿用上述 CC BY-NC-SA 4.0。动作、字体及第三方布景的独立许可见本页与画廊的「关于作品」。
+
 ## 网页布景
 
 夕照站台、雨夜书房和月下灯庭渲染图中的原创部分沿用上述 CC BY-NC-SA 4.0 许可。月下灯庭两张布景（`assets/moon.webp` 和 `assets/moon-floor.webp`）的远景取自 [月读漫游](https://yachiyo.hk/roam/)，经取景、调色后与新建的木平台、灯笼和花枝合成。该来源内容单独保留 © 2026 redchenk 及 [MIT 许可全文](assets/moon-LICENSE.txt)。分享含该远景的布景或截图时请一并保留这份声明。
@@ -64,6 +70,8 @@ The license is limited to these contributions. Rights in the original character 
 The original work in the new set renders is covered by the same CC BY-NC-SA 4.0 terms. The distant scenery in `assets/moon.webp` and `assets/moon-floor.webp` is reframed and color graded from [Yachiyo Roam](https://yachiyo.hk/roam/) and composited with new scenery. This source material remains under its separate [MIT notice](assets/moon-LICENSE.txt), © 2026 redchenk. Keep this notice with copies that include the vista.
 
 The five locomotion and waving clips adapt [Ajian Motion 6.3.1 examples](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples), © 2026 Ajian Motion contributors. The source motions retain their [MIT license](assets/Ajian-Motion-LICENSE.txt).
+
+The V41 gallery includes 13 adaptations of those Ajian Motion examples, 7 adaptations from Quaternius’ Universal Animation Libraries 1 and 2 (Standard, CC0 1.0) and 4 original motions. Third-party assets retain their respective licenses.
 
 The instrumental score and paper sounds for *The Fourteenth Line* were generated with OpenAI Sound and edited and mixed to the action. The project's licensable contributions to the sound edit and mix are covered by the same CC BY-NC-SA 4.0 terms.
 

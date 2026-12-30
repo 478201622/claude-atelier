@@ -6,6 +6,14 @@
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
 
+## V41 · 流动画廊
+
+**[进入《页边来信》](https://478201622.github.io/claude-atelier/gallery/)　·　[浏览 24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
+
+从一朵掌心的花开始，跟着一页手稿，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。可以直接观看，也可以拖动旋转、滚轮缩放。按 F 隐藏操作栏，空格暂停，左右方向键换景，上下方向键切换动作。按 E 开关特效，按 T 切换字幕。启用减少动态效果时，点播放开始。
+
+画廊使用 V37 造型和 V38 动作，首次访问需载入约 98 MB。下方的模型下载、五段动作室和配乐短片仍为 V36。
+
 ## V36 · 长发与动作
 
 **[看分层跑动](https://478201622.github.io/claude-atelier/motion.html?take=run&hair=1)　·　[完整人体](https://478201622.github.io/claude-atelier/motion.html?view=body)　·　[侧脸与口型](https://478201622.github.io/claude-atelier/motion.html?view=profile)**

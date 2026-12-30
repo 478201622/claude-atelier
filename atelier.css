@@ -556,3 +556,9 @@ nav a.motion-nav,.motion-inline{color:#943f20;font-weight:600}
 .sheet36 img{display:block;width:100%;height:auto}
 .explore36 .motion-inline{margin:0;font-weight:400}
 @media(max-width:700px){.explore36{gap:9px 18px}.explore36 a{font-size:14px}}
+
+/* Keep the continuous gallery available independently of motion studies. */
+nav a.gallery41{font-weight:600;color:var(--copper);white-space:nowrap}
+nav a.gallery41:hover{text-decoration:underline}
+@media(max-width:940px){nav a[href="#stills"],.brand small{display:none}}
+@media(max-width:490px){header nav a.download{display:none}}

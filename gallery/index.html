@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Atelier · 页边来信 · 流动画廊 V41</title>
+<meta name="description" content="Claude Atelier · 页边来信。四卷来信，六处布景。跟着一页手稿，走过雨夜书房与月下灯庭。">
+<link rel="canonical" href="https://478201622.github.io/claude-atelier/gallery/">
+<meta name="author" content="夏茵之梦">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./motion.css?v=41">
+</head><body class="home40">
+<div id="foyer40" aria-label="流动画廊">
+  <div class="mast40">
+    <div class="imprint40">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><use href="#flower"/></svg>
+      <i>Claude Atelier</i><label class="book40" title="切换篇章">
+        <select id="volume40" aria-label="切换篇章">
+          <option value="0">Ⅰ　页边来信</option><option value="1">Ⅱ　九点之约</option>
+          <option value="2">Ⅲ　白墨藏诗</option><option value="3">Ⅳ　今日之韵</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" stroke="currentColor" fill="none"><path d="m3 6 5 5 5-5" stroke-width="1.5"/></svg>
+      </label>
+    </div>
+    <div class="door40">
+      <button type="button" id="about40">关于作品</button>
+      <button type="button" id="desk40" title="在动作室查看这一段（D）">
+       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx=".7"/><rect x="10" y="1" width="5" height="5" rx=".7"/><rect x="1" y="10" width="5" height="5" rx=".7"/><rect x="10" y="10" width="5" height="5" rx=".7"/></svg>动作室
+      </button>
+    </div>
+  </div>
+  <div class="bar40">
+    <div id="ribbon40" role="group" aria-label="选择场景"></div>
+    <div class="title40">
+      <span id="counter40" aria-hidden="true"></span>
+      <div class="leaf40"><b id="where40"></b><span id="what40"></span></div>
+    </div>
+    <div class="transport40" role="group" aria-label="场景播放">
+      <button id="prev40" title="上一景（←）" aria-label="上一景"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-13-9 6 9 6z"/></svg></button>
+      <button id="play40" title="暂停（空格）" aria-label="暂停"></button>
+      <button id="next40" title="下一景（→）" aria-label="下一景"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></svg></button>
+    </div>
+    <div id="adjust40">
+      <div id="controls40"></div>
+      <button id="clean40" title="纯画面（F），轻点画面或按 Esc 恢复" aria-label="纯画面（F）"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5"/></svg></button>
+    </div>
+  </div>
+</div>
+<header>
+ <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
+ <div class="heading"><strong>页边来信</strong><span> / </span><span>V.41</span></div>
+ <div class="about-row"><button type="button" id="page40">回到画廊</button><button id="info">关于作品 <span>↗</span></button></div>
+</header>
+<main>
+<section id="stage">
+  <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
+  <div class="label"><span id="ver">V.41</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
+  <div id="editions" role="group" aria-label="在同一个机位对照侧脸，按 C 切换"><button id="then32" title="查看原来的唇部轮廓 (C)">V35　原版</button><button id="now33" title="查看调整后的轮廓 (C)">V36　微调</button></div>
+  <div class="tools"><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
+  <div id="lamp33"><button id="reset33" type="button" title="主光复位">主光</button><input id="sweep" aria-label="主光水平角度" type="range" min="-105" max="105" step="1" value="0"><output id="angle33" for="sweep">0°</output></div>
+  <div id="study35"><button id="tint35" type="button" title="显示头发分层颜色 (L)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6l8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>分层标色</button>
+<div id="colors35" hidden><span>内层</span><span>中层</span><span>表层</span><span>细丝</span></div></div>
+<div id="help">拖动旋转　·　滚轮缩放　·　G 换展厅</div>
+  <div id="loading"><i>Claude</i><div id="loadTxt">正在准备画室…</div><div id="meter"><span></span></div></div>
+</section>
+<aside>
+ <div id="hang38">
+  <div class="top38">
+    <h2 id="galleryLabel">花窗画室</h2>
+    <div id="marginTools" role="group" aria-label="前景、特效和字幕">
+      <button id="near38" type="button" aria-pressed="true" title="前景开关（N）">前景开</button>
+      <button id="quill39" type="button" aria-label="动作特效" aria-pressed="true" title="动作特效（E）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 3Q11 13 20 13Q11 14 10 23Q9 14 1 13Q9 12 10 3Z"/><path d="M19 1V8M15.5 4.5H22.5" stroke-linecap="round"/></svg>特效</button>
+      <label class="language39" title="字幕语言（T 显示或隐藏）"><svg width="17" height="15" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" rx="3" width="21" height="16"/><path d="M5 7H8M10 7H14M16 7H18M5 11H12M14 11H18" stroke-linecap="round"/></svg><select id="language39" aria-label="字幕语言"><option value="both">双语</option><option value="zh">中文</option><option value="en">英文</option><option value="off">关闭</option></select></label>
+    </div>
+    <span class="sr39" id="line39" role="status" aria-live="polite" aria-atomic="true"></span>
+  </div>
+  <div id="backdrops" role="group" aria-label="展厅背景"><button data-room="1"><img src="./assets/atelier.png" alt=""><span>花窗</span></button><button data-room="2"><img src="./assets/folio.png" alt=""><span>书页</span></button><button data-room="3"><img src="./assets/nocturne.png" alt=""><span>星图</span></button><button data-room="4"><img src="../assets/study-floor.webp" alt=""><span>书房</span></button><button data-room="5"><img src="../assets/station-floor.webp" alt=""><span>站台</span></button><button data-room="6"><img src="../assets/moon-floor.webp" alt=""><span>灯庭</span></button><button data-room="0"><i></i><span>影棚</span></button></div>
+  <div id="lamps" role="group" aria-label="展厅灯光"><button title="跟随展厅配光">随景</button><button>柔光</button><button>暖窗</button><button>霞光</button><button>月光</button></div>
+ </div>
+ <nav aria-label="浏览方式" id="chapters">
+ <button aria-controls="motion38" aria-pressed="true">动作 <small>24</small></button>
+ <button aria-controls="cameras38">镜头</button><button aria-controls="studies38">细节</button>
+ </nav>
+ <div id="motion38" class="pane38">
+  <div id="filters" role="group" aria-label="筛选动作"></div>
+  <div id="clips" role="group" aria-label="动作列表"></div>
+  <div id="program38"><div><b id="takeCat"></b> <span id="provenance"></span></div><p id="takeCaption"></p></div>
+ </div>
+ <div id="cameras38" class="pane38" hidden> <div class="rubric" id="motion-title"><small>03</small><h2>镜头</h2></div>
+ <div id="angles"><button>推荐</button><button>正面</button><button>侧面</button><button>背面</button><button>手腕</button><button>靴底</button><button>左手</button><button>右手</button><button>后发近景</button></div>
+ <div id="inspector"><div class="rubric"><small>04</small><h2>支撑</h2><button id="pins">显示落点</button></div>
+ <div class="feet"><div><b>左</b><i id="lmark"></i><span id="left"></span></div><div><b>右</b><i id="rmark"></i><span id="right"></span></div></div></div>
+<p class="guide38">拖动旋转，滚轮缩放，按住右键平移。选「左手」或「右手」跟随手腕。按 R 恢复推荐镜头。</p></div>
+ <div id="studies38" class="pane38" hidden>
+ <div id="fitting" aria-label="可见部件">
+ <div class="pair"><button id="dress34" title="着装与底模切换 (B)">完整着装</button>
+ <button id="body34" title="显示练功服人体底模 (B)">人体底模</button></div>
+ <button id="bare34" title="切换头发和头饰 (H)">隐去头发</button></div>
+ <div id="fitnote" hidden></div>
+ <div class="rubric" id="edition-title"><small>01</small><h2 id="poseCaption">定姿观察</h2><button id="toggle">查看细节</button></div>
+ <div id="inspect36" role="group" aria-label="耳廓、耳坠与衣领">
+ <button data-id="36">耳廓</button><button data-id="37">耳坠</button><button data-id="38">侧脸佩戴</button>
+ <button data-id="39">上衣侧面</button><button data-id="40">领花斜侧</button><button data-id="41">完整侧面</button></div>
+ <div id="angles36" role="group" aria-label="脸部取景"></div>
+ <div id="mouthbar36"><span>口型</span><span id="notice36"></span></div>
+ <div id="sounds36" role="group" aria-label="口型与表情"></div>
+ <button type="button" id="more36" aria-controls="details36" aria-expanded="false">更多细节与口型</button>
+ <div id="details36" hidden><div id="parts" role="group" aria-label="定姿观察"></div></div>
+<p class="guide38">点击部位定格观察。按 H 收起头发，按 B 查看练功服底模，按空格回到动作。</p></div>
+ <div id="printBar"><button id="sequencePrev" aria-label="上一段" title="上一段 ↑">↑</button><button id="sequenceNext" aria-label="下一段" title="下一段 ↓">↓</button><button id="highlight" title="定格当前动作的关键姿势 P">关键姿势</button><button id="print38" title="将当前画面保存为高清 PNG">存为图片</button></div>
+ </aside>
+<div class="playback">
+ <div id="poseMenu"><span><span id="still37">定姿观察</span></span><span class="secondary">拖动旋转，滚轮拉近　<kbd>H</kbd> 隐去头发　<kbd>R</kbd> 复位</span><button id="return">▶　播放动作</button></div>
+ <div id="transport"><button class="step" id="prev" aria-label="上一帧" title="上一帧（←）">❮</button><button id="play" aria-label="暂停" title="空格键"></button><button class="step" id="next" aria-label="下一帧" title="下一帧（→）">❯</button></div>
+ <span id="current" class="time"></span>
+ <div class="scrubber"><input type="range" min="0" max="240" step="1" value="0" id="slider" aria-label="动作进度"><div id="ticks"></div></div>
+ <span id="end" class="time"></span>
+ <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option><option value="1.25">1.25×</option></select>
+ <button id="cycle" aria-pressed="false" title="循环当前动作或连续播放当前分类">单段循环</button>
+</div>
+</main>
+<footer><span id="count">60 FPS</span><span><span id="shotKeys39">E 特效　　T 字幕　　</span><span id="cueText">L 分层标色　　H 隐去头发</span>　　空格 暂停　　← → 逐帧</span><span>CLAUDE　 /　 24 MOTIONS</span></footer>
+<dialog id="credits"><button id="close" aria-label="关闭">×</button>
+<h2>页边来信　<small>41</small></h2>
+ <p>在六个地方，读一封写在书页边的信。跟着奔跑的信纸、落在鞋尖的花瓣和指下的蜡印走完四卷。开篇约 99 秒，每一卷走过全部 24 段动作。每卷的动作顺序、景别和来信都不同，第四卷后回到开篇。点左上篇名选卷。</p>
+ <p>底部划分每一景。用 <b>← →</b> 换景、<b>↑ ↓</b> 跳动作、<b>空格</b> 暂停，<b>F</b> 进入纯画面，轻点画面恢复。播放时可以拖动和滚轮缩放，松开片刻后镜头会慢慢归位。<b>R</b> 立即复位，<b>S</b> 存图。下次打开从上次停留处继续。</p>
+ <p>按 <b>D</b> 进入动作室，当前段会暂停，字幕切回单段原句。可选单段循环、逐帧和造型细节。点「回到画廊」接着看。</p>
+ <h3>动作室</h3>
+ <p>「永远」究竟到几点？给一位读者留了半页纸，她却在一个韵脚前犯了难。</p>
+ <p>24 段动作各配一则原创英文短句和中文译文。按 <b>E</b> 开关特效，<b>T</b> 隐藏或恢复字幕。展厅名右侧可选双语、中文、英文或关闭。<b>P</b> 停到推荐帧，<b>F</b> 放大画面。调速、倒拖和逐帧查看时，短句和特效同步。</p>
+ <p>沿着空中信笺、袖口和鞋尖看。手部、靴底、后发、落点、分层和造型细节检查时，字幕与特效自动暂隐。切回完整造型和全身镜头即可恢复。存图包含画面上正在显示的文字与特效。</p>
+ <p>英文手写体沿用 Tangerine Bold，© 2010 Toshi Omagari，SIL OFL 1.1。字体许可见下方。</p>
+ <p>「花窗画室」「暮色书页」「星图之夜」分别配暖窗、霞光、月光。选「随景」自动配光，指定灯光可在不同展厅保留同一套人物照明。拖动主光角度查看发丝、五官和衣纹的明暗。</p>
+ <p>选动作分类，按 ↑ ↓ 换段，P 停在关键姿势。点「单段循环」可按分类连播。G 切换展厅，N 开关前景，F 放大，R 复位。</p>
+ <p>背景取材自画室、黄昏与手稿，参考 <a href="https://github.com/opsCar/claude-daxiaojie-assets" target="_blank" rel="noopener">opsCar《Claude 大小姐的日记本》</a> 的文字设定。展厅为本次生成的静态绘景，角色、投影和主光实时渲染。</p>
+ <p>选「细节」查看耳廓、耳坠与衣领，按 C 对照 V36 和 V37 的局部调整。画廊使用 V37 造型和 V38 动作。四卷共 96 段，24 个动作在不同布景中重现。</p>
+ <p>播放协调跑、冲刺或小跑挥手，按 C 在同步与分层运动之间切换。按 L 标出内层、中层、表层和细丝。点「后发近景」跟随跑步，暂停后可以逐帧看发尾回落。</p>
+ <p>选长发正面、侧面或背面可查看等比例三视图。切到「人体底模」可查看练功服下的身体、膝弯和足趾。点任一动作即可试播。</p>
+<p>选「侧脸与口型」，按 C 对照 V35 和 V36。V36 填顺了鼻底到上唇的凹陷，收拢下唇，保留嘴角和下巴。正侧视图从没有流苏的一侧看，点「另一侧」可查看发饰一侧的轮廓。</p>
+ <p>选一个口型，可在六个近景间切换。点「连读」可无声循环预览五个元音，再点一次回到闭唇。播放动作时恢复动作本身的表情。</p>
+
+<p>按 B 切换完整着装与练功服底模，按 H 隐去或显示头发及头饰。拖动镜头旋转，右键平移，滚轮缩放。动作暂停后可用左右方向键逐帧检查。</p>
+<p>13 段来自 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a>。7 段改编自 Quaternius <a href="https://quaternius.com/packs/universalanimationlibrary.html" target="_blank" rel="noopener">Universal Animation Library 1</a> 与 <a href="https://quaternius.com/packs/universalanimationlibrary2.html" target="_blank" rel="noopener">2</a> 的 CC0 标准动作，另有 4 段原创表演。按人物比例重新编排手腕、指节、落脚和衣发运动。</p>
+<p>拍摄走跑与移步时镜头跟随人物。点「显示落点」，左脚为绿圈，右脚为橙圈，小圈代表鞋跟，大圈代表前掌。</p>
+<p>角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289" target="_blank" rel="noopener">ZipZipPipe</a>　·　三维改编与绑定 <a href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">夏茵之梦</a><br>三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，仅限非商业使用。</p>
+<details><summary>Ajian Motion 动作数据许可</summary><pre>MIT License
+
+Copyright (c) 2026 Ajian Motion contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<details><summary>字幕字体 · Tangerine Bold</summary><pre>Copyright (c) 2010, Toshi Omagari (tosche@mac.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
+ <p>书房与站台沿用本项目绘景，月下灯庭远景来自 <a href="https://yachiyo.hk/roam/" target="_blank" rel="noopener">redchenk · roam</a>。<a href="https://478201622.github.io/claude-atelier/" target="_blank" rel="noopener">作品主页 V36 ↗</a></p>
+ <details><summary>月下灯庭 · MIT License</summary><pre>Moon garden vista • 月读漫游
+https://yachiyo.hk/roam/
+
+# MIT License
+
+Copyright (c) 2026 redchenk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></dialog><div hidden id="fgImages"><img src="./assets/flowers.png" data-front="1" alt=""><img src="./assets/sheets.png" data-front="2" alt=""><img src="./assets/sphere.png" data-front="3" alt=""></div><script type="text/plain" id="foreground-vs">
+out vec2 uv;
+out float lane;
+uniform vec4 box;
+uniform vec3 orient;
+void main(){
+ uv=vec2(gl_VertexID&1,gl_VertexID>>1);
+ vec2 p=(uv-.5)*box.zw;
+ p=mat2(orient.x,orient.y,-orient.y,orient.x)*p;
+ p=box.xy+vec2(p.x/orient.z,p.y);
+ gl_Position=vec4(2.*p.x-1.,1.-2.*p.y,0.,1.);
+ lane=p.x;
+}
+</script>
+<script type="text/plain" id="foreground-fs">
+uniform sampler2D img;
+uniform vec4 aperture;
+uniform vec3 cue;
+in vec2 uv;
+in float lane;
+out vec4 frag;
+void main(){
+ float lod=aperture.x;
+ vec2 q=vec2(1.)/vec2(textureSize(img,0))*exp2(lod)*.53;
+ vec4 col=textureLod(img,uv,lod)*.32;
+ col+=textureLod(img,uv+q*vec2(-.451,-.894),lod)*.17;
+ col+=textureLod(img,uv+q*vec2(.451,.894),lod)*.17;
+ col+=textureLod(img,uv+q*vec2(-.894,.451),lod)*.17;
+ col+=textureLod(img,uv+q*vec2(.894,-.451),lod)*.17;
+ vec2 edge=min(uv,1.-uv);
+ float vignette=1.-smoothstep(.18,.318,min(1.-lane,lane));
+ float veil=smoothstep(.0,.014,min(edge.x,edge.y));
+ float shape=aperture.z;
+ vec3 tint=vec3(1.)+cue.x*vec3(.085,-.018,-.129)+cue.y*vec3(.068,-.079,-.045)+cue.z*vec3(-.159,-.053,.17);
+ float shadow=shape<1.5?.78:shape<2.5?.84:.92;
+ col.rgb=col.rgb*tint*shadow+col.a*vec3(.018,.009,.022);
+ frag=col*(aperture.y*veil*vignette);
+}
+</script>
+<script type="text/plain" id="air-vs">
+uniform vec3 hue;
+uniform vec4 timeSize;
+uniform mat4 cam;
+out vec4 ink;
+float rand38(float p){vec3 v=fract(vec3(p)*vec3(.1031,.1030,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
+void main(){
+ float a=float(gl_VertexID)+1.,t=timeSize.x;
+ float s=rand38(a+.2);
+ vec3 w=vec3((rand38(a)-.5)*3.85,.115+1.85*rand38(a+52.21),(rand38(a+11.07)-.4)*2.95);
+ w+=vec3(.04*sin(t*.57+5.*s),.067*sin(t*.42+a),.036*cos(.34*t+a));
+ vec4 point=cam*vec4(w,1.);
+ float level=smoothstep(.05,.6,abs(point.x/point.w));
+ float bokeh=smoothstep(-.17,1.22,w.z);
+ gl_Position=point;
+ gl_PointSize=clamp((.0012+.0026*s+.0055*bokeh*bokeh)*timeSize.y,1.8,26.);
+ ink=vec4(mix(vec3(1.,.858,.56),vec3(.713,.823,1.),hue.z*.66),level*(.235+.17*sin(t*(.36+s)+a))*(1.-.47*bokeh)*timeSize.z);
+}
+</script>
+<script type="text/plain" id="air-fs">
+in vec4 ink;
+out vec4 frag;
+void main(){
+ float rr=length(gl_PointCoord*2.-1.);
+ float lum=(1.-smoothstep(.24,1.,rr))*ink.a;
+ frag=vec4(ink.rgb*lum,lum);
+}
+</script>
+
+<script id="ground" type="text/plain">in vec2 coord;
+uniform vec3 eye,dir,U,V;
+uniform vec2 lens,px;
+uniform float path,drift;
+uniform sampler2D shadowMap;
+
+// Retain the support plane in world space while the gallery backplates
+// stay square to the viewer, as in a turntable portrait studio.
+uniform sampler2D hallA,hallB;
+uniform vec3 hallMix; // fade, previous photo weight, next photo weight
+uniform vec3 wallLight;
+uniform vec4 framing; // aspect ratio, focus, camera offset
+uniform vec2 pan38;
+uniform float haze38;
+uniform vec4 tour40;  // seconds, lead room ID, trailing ID, style
+uniform vec4 lens40;  // horizontal track, height, soft zoom, tracking speed
+uniform vec4 glide40;
+vec2 region40(vec2 uv,float room,float focus,vec2 walk){
+    float wide=step(3.5,room);
+    float ratio=framing.x/mix(1.5,16./9.,wide);
+    vec2 s=vec2(min(1.,ratio),min(1.,1./ratio));
+    float y=clamp(1.-framing.w,.2,.79);
+    vec2 st=(uv-vec2(.5,y))*s+vec2(.5,y);
+    vec2 scale=vec2(.973-.105*focus);
+    vec2 drift=pan38;
+    if(tour40.x>=0.){
+       float z=lens40.z+.013*sin(1.37*room+.211*tour40.x);
+       scale-=vec2(z+.103*walk.y);
+       vec2 space=vec2(.5)-s*scale*.5;
+       vec2 track=vec2(lens40.x+.12*sin(.16*tour40.x+room),lens40.y);
+       drift+=clamp(track,-.83,.83)*space;
+       // A tracking shot moves the set in the opposite direction to the runner.
+       drift.x+=walk.x*.075*walk.y;
+       drift.x=clamp(drift.x,-space.x*.97,space.x*.97);
+       // Leave the floor under the soles on the outdoor sets.
+       drift.y+=wide*.036*(1.-focus);
+       drift.y=clamp(drift.y,-space.y*.91-(y-.5)*(1.-s.y)*scale.y,space.y*.91-(y-.5)*(1.-s.y)*scale.y);
+    }
+    return clamp((st-.5)*scale+.5+drift,vec2(.001),vec2(.999));
+}
+vec3 breathe40(vec3 c,vec2 st,float room){
+    float t=tour40.x;
+    if(t<0.)return c;
+    if(room==4.){
+       vec2 pane=abs(st-vec2(.472,.342));
+       float window=(1.-smoothstep(.184,.208,pane.x))*(1.-smoothstep(.216,.273,pane.y));
+       float rays=.0;
+       for(int k=0;k<2;++k){
+          float scale=1.+float(k)*.52;
+          vec2 rain=vec2(st.x+.026*st.y,st.y)*vec2(212.,10.)*scale;
+          float n=fract(sin(floor(rain.x)*31.27)*434.34);
+          float x=fract(rain.x),y=fract(rain.y-t*(1.22+n*.82)*scale+n*47.);
+          rays+=smoothstep(.83,.98,n)*(1.-smoothstep(0.,.22,abs(x-.5)))*smoothstep(.48,.83,y)*(1.-smoothstep(.82,.97,y));
+       }
+       c+=vec3(.11,.16,.24)*rays*window;
+       vec2 light=(st-vec2(.309,.451))*vec2(6.8,5.7);
+       c+=exp(-dot(light,light))*vec3(.145,.092,.043)*(.8+.068*sin(t*2.)+.068*cos(t*3.41));
+        // Let the study practical yield to the live letter in a close shot.
+        float flag=smoothstep(.0,.72,lens40.w);
+        c*=1.-flag*.534*exp(-1.31*dot(light,light));
+    }else if(room==5.){
+       float sea=smoothstep(.477,.528,st.y)*(1.-smoothstep(.594,.649,st.y));
+       float ref=(.47+.53*cos(st.y*301.+sin(st.x*94.+3.*t)*.86-2.03*t));
+       float glint=exp(-25.*abs(st.x-.394))*(.56+sea*.44);
+       c+=vec3(.23,.152,.069)*sea*glint*ref;
+    }else if(room==1.){
+       float band=(1.-smoothstep(.02,.35,abs(st.x+st.y*.376-.44-.078*sin(.26*t))));
+       c+=vec3(.044,.026,.008)*band;
+    }
+    return c;
+}
+vec3 paintedRoom(out float influence){
+    float focus=framing.y;
+    vec2 uv=vec2(.5+.5*coord.x,.5-.5*coord.y);
+    float vignette=smoothstep(.18,1.92,dot(coord,coord));
+    float lod=1.02+2.87*focus+.28*vignette+lens40.w*(1.29+.43*vignette);
+    float m=hallMix.x;
+    float edge=0.;
+    if(m>0.&&m<1.&&tour40.w>.5){
+       float axis=tour40.w<1.5?length(vec2(.69*coord.y,coord.x)):tour40.w<2.5?uv.x:1.-uv.x;
+       float delay=clamp(.5-axis,-.56,.5)*1.22;
+       m=clamp(m+delay*m*(1.-m)*2.08,0.,1.);
+       edge=m*(1.-m);
+    }
+    vec2 fw=vec2(1.-m,m)*hallMix.yz;
+    influence=fw.x+fw.y;
+    vec3 photo=vec3(0.);
+    if(fw.x>.00001){
+        vec2 pos=region40(uv,tour40.y,focus,glide40.xy);
+        float bias=step(3.5,tour40.y)*.62;
+        photo+=fw.x*breathe40(textureLod(hallA,pos,lod+bias).rgb,pos,tour40.y);
+    }
+    if(fw.y>.00001){
+        vec2 pos=region40(uv,tour40.z,focus,glide40.zw);
+        float bias=step(3.5,tour40.z)*.62;
+        photo+=fw.y*breathe40(textureLod(hallB,pos,lod+bias).rgb,pos,tour40.z);
+    }
+    photo/=max(.0001,influence);
+    float beam=smoothstep(-1.2,1.35,-coord.x+.36*coord.y);
+    vec3 neutral=photo*.954;
+    vec3 sun=photo*mix(vec3(.916,.85,.824),vec3(1.092,1.041,.94),beam);
+    vec3 rose=photo*mix(vec3(1.026,.865,.92),vec3(.895,.812,.928),beam);
+    vec3 blue=photo*mix(vec3(.701,.805,1.023),vec3(.813,.85,.971),beam);
+    vec3 shift=wallLight;
+    photo=mix(mix(mix(neutral,sun,shift.x),rose,shift.y),blue,shift.z);
+    photo+=edge*vec3(.067,.039,.021);
+    return photo*(1.-.166*vignette-.05*focus-lens40.w*(.105+.098*vignette))+haze38*vec3(.025,.024,.032);
+}
+uniform bool inspect;
+uniform bool board;
+uniform vec4 heels;
+uniform vec4 toes;
+uniform vec2 clearance;
+uniform vec3 heelL,heelR,ballL,ballR;
+float ring(vec2 p,vec3 center,float r){
+ float d=length(p-center.xy);
+ float width=clamp(fwidth(d)*.86,.001,.008);
+ float rim=1.-smoothstep(.002,.005+width,abs(r-d));
+ float pool=1.-smoothstep(r-.025,r,d);
+ return (rim*.94+.29*pool)*center.z;
+}
+out vec4 frag;
+float sq(float x){return x*x;}
+float line(float x, float width){
+ float d=abs(fract(x+.5)-.5);
+ float f=max(.0001,fwidth(x));
+ return (1.-smoothstep(width*.5,width+f*.78,d))*min(1.,width/f*1.5);
+}
+float foot(vec2 p,vec2 h,vec2 t,float alt){
+ vec2 D=normalize(t-h);vec2 along=vec2(D.y,-D.x);
+ vec2 k=vec2(dot(p-h,along),dot(p-h,D));
+ float w=.047+min(.08,alt*.8);
+ float heel=exp(-sq((k.y+.021)/(w+.01))-sq(k.x/w));
+ float ball=exp(-sq((k.y-.089)/(w+.027))-sq(k.x/(w+.009)));
+ return (heel*.39+ball*.48)*exp(-alt*19.);
+}
+void main(){
+ vec3 ray=normalize(U*coord.x*lens.x+V*coord.y*lens.y-dir);
+ // View-independent studio with a subtly changing floor to show the travelled distance.
+ float farY=ray.y;
+ float wall=clamp((farY+.32)*2.2,0.,1.);
+ vec3 light=normalize(vec3(.26,.13,.38));
+ float side=dot(ray,light);
+ float pane=.5+.5*cos(dot(ray,vec3(8.,-5.,11.))+path*.27);
+ float beam=smoothstep(.39,.94,pane);
+ float moon38=wallLight.z;
+ vec3 base=mix(vec3(.349,.285,.304),vec3(.078,.111,.148),moon38);
+ vec3 high=mix(vec3(.532,.434,.394),vec3(.214,.288,.332),moon38);
+ vec3 col=mix(high,base,smoothstep(-.24,.029,farY));
+ float glow=smoothstep(.21,1.,1.-abs(side-.036));
+ col+=beam*(.50+.50*glow)*(mix(vec3(.083,.065,.043),vec3(.038,.045,.051),moon38));
+ col+=pow(max(0.,glow),3.)*(mix(vec3(.068,.046,.027),vec3(.057,.039,.018),moon38));
+ // Broad bands of high window light. A single brass inlay indicates the run lane.
+ float mix38;vec3 art38=paintedRoom(mix38);
+ if(ray.y<-.001){
+  float t=-eye.y/ray.y;
+  vec2 x=eye.xz+ray.xz*t;
+  vec2 q=x+vec2(drift,path);
+  float fog=exp(-.021*dot(x,x));
+  vec3 floorC=mix(vec3(.684,.583,.508),vec3(.235,.287,.311),moon38);
+  float windowZ=q.x*.35+q.y*.185;
+  float sun=.76+.24*cos(windowZ*3.14159+.6);
+  float mottled=.14+.86*smoothstep(.16,.37,sun)*smoothstep(.55,.82,sun);
+  floorC+=(.61*mottled+.28*glow+.26*beam)*(mix(vec3(.155,.133,.106),vec3(.079,.054,.047),moon38));
+  float seams=max(line(q.y*1.25,.002),line(q.x-.5,.002));
+  if(!board)floorC-=seams*(mix(.052,.039,moon38));
+  float ticks=smoothstep(.43,.437,abs(q.x))*(1.-smoothstep(.463,.47,abs(q.x)))*line(q.y*6.25,.013);
+  float rule=line((abs(q.x)-.488)*.25,.00072);
+  if(!board)floorC=mix(floorC,mix(vec3(.667,.407,.233),vec3(.777,.61,.387),moon38),.61*max(ticks,rule));
+  vec2 uv=.5+x*.3075;
+  float mask=(1.-smoothstep(.45,.5,max(abs(uv.x-.5),abs(uv.y-.5))));
+  float total=textureLod(shadowMap,uv,4.2).r*.56+textureLod(shadowMap,uv,3.5).r*.33+textureLod(shadowMap,uv,1.4).r*.11;
+  float shadow=mask*(.30*sqrt(total)+.059*total);
+  shadow+=.146*exp(-dot(x,x)*3.4);
+  shadow+=foot(x,heels.xy,toes.xy,clearance.x)+foot(x,heels.zw,toes.zw,clearance.y);
+  floorC*=1.-vec3(1.,.956,.876)*min(.81,shadow);
+  art38*=1.-vec3(.94,.96,.93)*min(.84,shadow*fog*1.12);
+  if(inspect){
+    float left=max(ring(x,heelL,.052),ring(x,ballL,.068));
+    float right=max(ring(x,heelR,.052),ring(x,ballR,.068));
+    floorC=mix(floorC,vec3(.034,.66,.53),left);
+    art38=mix(art38,vec3(.034,.66,.53),left);
+    floorC=mix(floorC,vec3(.99,.384,.12),right);
+    art38=mix(art38,vec3(.99,.384,.12),right);
+  }
+  col=mix(col,floorC,fog);
+ }
+ vec3 day38=board?mix(col,vec3(.349,.263,.295),.166):col;
+ day38+=vec3(.085,.061,.046)*exp(-dot(coord,coord)*1.46);
+ day38*=1.-dot(coord,coord)*.097;
+ col=mix(day38,col*(1.-dot(coord,coord)*.047),moon38);
+ col=mix(col,art38,mix38);
+ float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+ frag=vec4(col+n*.008,1.);
+}</script>
+<script type="module" src="./motion.js?v=41"></script></body></html>
