@@ -14,6 +14,8 @@ layout(location=7) in vec2 sewing;
 layout(location=8) in vec2 fabricCoord;
 layout(location=9) in vec2 register33;
 layout(location=10) in float pleat;
+layout(location=11) in float branch45;
+flat out float secondary45;
 centroid out float depth33;
 centroid out vec2 loom;
 centroid out vec2 supportUV;
@@ -32,11 +34,68 @@ vec3 swing(vec3 p,vec3 axis,float a){
 }
 layout(std140) uniform JointPalette { mat4 deform[240]; };
 centroid out vec3 n,p,ws,formN,combT;
+// V51. One garment fit for the lit surface, occlusion map and floor shadow.
+// Measurements use millimetres in the character's bind pose.
+uniform bool fit51;
+float falloff51(float a,float b,float x){
+  float t=clamp((x-a)/(b-a),0.,1.);
+  return t*t*(3.-2.*t);
+}
+void shoulder51(float label, inout vec3 local, inout mat4 blend){
+  if(!fit51 || local.y<=1.16 || local.y>1.46 || abs(local.x)<=.046) return;
+  int id=int(label+.5);
+  bool cloth=(id>=29&&id<=33)||(id>=165&&id<=167);
+  bool blouse=(id==92||id==93);
+  if(!cloth && !blouse && id!=205) return;
+  vec3 p0=1000.*local;
+  float side=sign(p0.x);
+  float x=abs(p0.x),y=p0.y,z=p0.z;
+  vec3 r=p0-vec3(side*109.74,1376.83,-2.75);
+  if(cloth){
+    // The piping and embroidered flower roll with the cape. Restore the
+    // volume lost when the upper arm rotates relative to the chest.
+    float ease=falloff51(72.,125.,x)*falloff51(218.,171.,x)*falloff51(1300.,1370.,y)*falloff51(82.,29.,abs(z));
+    if(ease<=0.)return;
+    float posedR=length(mat3(blend)*r);
+    float lift=1.50+.40*(length(r)-posedR);
+    local+=.001*r*ease*min(.56,lift/max(18.,posedR));
+    return;
+  }
+  int upper=side>0.?38:75;
+  mat4 chest51=deform[35],arm51=deform[upper];
+  float high=falloff51(.85,.04,dot(chest51[1].xyz,arm51[1].xyz));
+  float reach=falloff51(.28,.78,-dot(chest51[2].xyz,arm51[1].xyz));
+  float cap=falloff51(74.,122.,x)*falloff51(1295.,1375.,y)*falloff51(72.,32.,abs(z));
+  vec3 move=-r*cap*(blouse ? .021 : .075);
+  if(!blouse){
+    // Covered deltoid follows the pressure at the armhole. The original
+    // anatomy is untouched in the body-only view.
+    float pressure=falloff51(73.,97.,x)*falloff51(1186.,1244.,y)*falloff51(62.,34.,abs(z))*(.32+.68*high);
+    float mx=116.+.188*(1380.-y), mz=-1.+.068*max(0.,1340.-y);
+    move+=pressure*vec3(.22*side*(mx-x)*falloff51(87.,108.,x),
+                         .35*(1354.-y)*falloff51(1310.,1380.,y),.31*(mz-z));
+  }
+  // Gather the front fold on a reach. Keep the underside full and couple
+  // the covered inner arm to the same fold so it cannot emerge through it.
+  float fold=reach*falloff51(159.,102.,x)*falloff51(1200.,1270.,y)*falloff51(1380.,1324.,y);
+  vec2 centre=vec2(114.,1.)+vec2(.202,.036)*(1380.-y);
+  if(!blouse)fold*=falloff51(67.,100.,x);
+  move.x+=.55*side*(centre.x-x)*fold*falloff51(-20.,32.,z)*(blouse?1.:falloff51(88.,103.,x));
+  move.z-=.60*fold*max(0.,z-centre.y);
+  local+=.001*move;
+  // Share the shoulder roll while keeping the outer clavicle influence.
+  float cover=blouse ? falloff51(52.,89.,x)*falloff51(1246.,1332.,y)
+                     : falloff51(67.,102.,x)*falloff51(1260.,1346.,y)*falloff51(82.,44.,abs(z));
+  float w=falloff51(1417.,1274.,y)*falloff51(60.,147.,x);
+  float a=(.58+.39*high)*cover;
+  blend=(1.-a)*blend+(a*(1.-w))*chest51+(a*w)*arm51;
+}
+
 centroid out vec3 ink;
 centroid out float ao;
 centroid out vec2 uv;
 void main(){
-  weaveInfo=vec2(sewing.x,sewing.y/65535.);loom=fabricCoord;supportUV=register33;depth33=pleat;
+  weaveInfo=vec2(sewing.x,sewing.y/65535.);loom=fabricCoord;secondary45=branch45;supportUV=register33;depth33=pleat;
   mat4 skin=deform[int(joints.x)]*weights.x;
   if(weights.y>0.)skin+=deform[int(joints.y)]*weights.y;
   if(weights.z>0.)skin+=deform[int(joints.z)]*weights.z;
@@ -53,6 +112,7 @@ void main(){
     posed.z+=-.00063*micro.y*lower+(.0005*micro.x+.0028*micro.z)*smile;
     posed.x+=.0024*sign(pos.x)*micro.z*smile;
   }
+  shoulder51(sewing.x,posed,skin);
   vec3 world=(skin*vec4(posed,1.)).xyz;
 
   vec3 N=mat3(skin)*normal;
@@ -203,7 +263,10 @@ centroid in float depth33;
 uniform highp sampler2D impression;
 uniform highp sampler2DArray needle33;
 uniform bool couture;
-uniform bool revision34,guide35,fall42;
+uniform bool revision34,fall42;
+uniform mediump int guide35;
+uniform bool flow49;
+flat in float secondary45;
 uniform bool v29;
 uniform bool edition30;
 uniform bool shoulder31;
@@ -1431,11 +1494,44 @@ void main(){
     float half39=clamp(.46+.54*dot(N,ray39*inversesqrt(d39+.0001)),0.,1.);
     c+=hue39*light39*nib39.w*(.094+.85*half39)*(.493+.42*c);
   }
+  // Rear lengths. The broad secondary reflection tracks the bent fibres.
+  // Place slow variation in bind space so the tones travel with each lock.
+  if(flow49 && rear42 && guide35==0){
+    float down49=1.-smoothstep(1.299,1.534,p.y);
+    float hem49=1.-smoothstep(.738,.881,p.y);
+    float waist49=1.-smoothstep(.873,1.312,p.y);
+    float frac49=p.x/(.126+.054*waist49-.025*hem49);
+    float edge49=smoothstep(.38,1.35,abs(frac49));
+    float ridge49=frac49+.065*sin(10.85*p.y+frac49*2.42)+.049*sin(6.42*p.y);
+    float flowTone49=.49*sin(10.8*ridge49+.73)+.33*sin(21.38*ridge49+1.22)+.18*sin(29.5*ridge49-.67);
+    vec3 T49=normalize(combT+vec3(.00001));
+    float s49=dot(T49,normalize(L+W));
+    float glow49=exp(-square((s49-.096-.08*flowTone49)*5.15));
+    float gleam49=exp(-square((s49+.221-.038*flowTone49)*8.3));
+    float root49=exp(-square((p.y-1.287+.053*frac49*frac49)/.155));
+    float sheen49=(.09*glow49+.052*gleam49)*(.37+.63*key38)*(.54+.46*ao)*(.76+.24*flowTone49);
+    float value49=1.-.198*edge49-.16*root49+.163*flowTone49-.164*hem49;
+    // A wide, broken return over the lower convexity. Its centre slides with
+    // the skinned tangent and stays soft even under the gallery's warm lamp.
+    float roll49=exp(-square((p.y-.957-.078*s49-.052*frac49*frac49-.026*flowTone49)/.097));
+    float arc49=exp(-square((p.y-1.179+.042*frac49+.097*s49-.014*flowTone49)/.088));
+    float shade49=smoothstep(.72,1.59,abs(frac49));
+    float fibres49=thread29(uv.x*6.7+.194*sin(uv.y*9.12))*.47+.53*thread29(uv.x*16.16+.132*sin(uv.y*6.45));
+    value49*=.986-.096*shade49+.13*fibres49+.07*roll49-.086*arc49;
+    sheen49+=(.042*roll49+.013*arc49)*(.54+.46*key38)*(.83+.47*flowTone49+.38*fibres49);
+    vec3 fibre49=c*value49+vec3(1.,.48,.247)*sheen49*(1.-.62*edge49);
+    c=mix(c,fibre49,down49);
+  }
+
   vec3 color=film(c);
-  if(guide35&&kind>=11&&kind<=13&&loom.y>30.5&&loom.y<34.5){
+  if(guide35>0&&kind>=11&&kind<=13&&loom.y>30.5&&loom.y<34.5){
     float lum=dot(color,vec3(.299,.587,.114));
     vec3 tint=loom.y<31.5?vec3(.31,.61,.65):loom.y<32.5?vec3(.75,.409,.46):
       loom.y<33.5?vec3(.95,.561,.31):vec3(1.,.889,.578);
+    if(guide35>1&&fall42&&secondary45>.5){
+      tint=loom.y<31.5?vec3(.35,.85,.79):loom.y<32.5?vec3(.89,.63,.79):
+           loom.y<33.5?vec3(1.,.75,.43):vec3(1.,.97,.87);
+    }
     color=mix(color,tint*clamp(.38+1.17*lum,.43,1.40),.89*(1.-smoothstep(1.372,1.50,p.y)));
   }
   // Moon Flight grades character pixels separately from the sea and sky.

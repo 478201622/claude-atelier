@@ -3,7 +3,7 @@
 import {shader,transform} from '../studio/pilot.js'
 import {expose} from '../studio/illumination.js'
 import {stationery} from '../studio/claude/folio.js'
-import {vertex,fragment} from './material.js?v=43'
+import {vertex,fragment} from './material.js?v=51'
 import {puppet,morphAmount,toLocal,unit} from '../studio/claude/pose.js'
 
 // Reuse the town's depth-tested star pass. No extra GL resources or
@@ -102,11 +102,11 @@ export async function readClaude(url,signal,onProgress){
       images.push(await createImageBitmap(pic,{colorSpaceConversion:'none',premultiplyAlpha:'none'}))
     }
     signal?.throwIfAborted()
-    return {close,bind(g){try{return build(g,info,images,data,start)}finally{close()}}}
+    return {close,bind(g,hairMesh51){try{return build(g,info,images,data,start,hairMesh51)}finally{close()}}}
   }catch(error){close();throw error}
 }
 
-function build(g,info,images,data,start){
+function build(g,info,images,data,start,hairMesh51){
   const {p,u}=shader(g,vertex,fragment)
   const buffers=[],textures=[],vao=g.createVertexArray()
   let jacquard,impression,pages,canopy,sunFbo,projector,shadow
@@ -120,7 +120,7 @@ function build(g,info,images,data,start){
     if(projector)g.deleteProgram(projector.p)
     for(const b of buffers)g.deleteBuffer(b)
     for(const tex of textures)g.deleteTexture(tex)
-    g.deleteVertexArray(vao);g.deleteProgram(p)
+    g.deleteVertexArray(weaveVAO);g.deleteVertexArray(wingsVAO);g.deleteVertexArray(vao);g.deleteProgram(p)
   }
   const bytes=([a,n])=>new Uint8Array(data,start+a,n)
   const floats=([a,n])=>new Float32Array(data,start+a,n/4)
@@ -137,6 +137,183 @@ function build(g,info,images,data,start){
   const update=puppet(info.bones,info.hands)
   const slot=name=>info.bones.find(b=>b.name===name).id
   const chest=slot('Chest'),throwArm=slot('UpperArm.R')
+
+  const branches45=new Uint8Array(info.position[1]/12)
+  {
+    const {slots,mirror,patch}={"slots":[14,16,18,20,22,24,26,28,30,32,37,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,74,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148],"mirror":[161,162,208,209,164,165,210,211,167,168,212,213,170,171,214,215,173,174,216,217,176,177,218,219,179,180,220,221,182,183,222,223,185,186,224,225,188,189,226,227,191,192,228,229,194,195,230,231,197,198,232,233,200,201,234,235,203,204,236,237,206,207,238,239],"patch":[[1051116,330],[1051446,786],[1053018,594],[1053977,250],[1054227,260],[1069292,350],[1069642,350],[1069992,350],[1070342,350],[1070692,350],[1071042,350],[1071392,350],[1071742,350],[1072092,350],[1072442,350],[1072792,350],[1073142,350],[1073492,350],[1073842,350],[1074192,350],[1074542,350],[1074892,350],[1075242,350],[1075592,350],[1075942,350],[1076292,350],[1076642,350],[1076992,350],[1077342,350],[1077692,350],[1078042,350],[1078392,350],[1078742,350],[1079092,350],[1079442,350],[1079792,350],[1080142,350],[1080492,350],[1080842,350],[1081192,350],[1081542,350],[1081892,350],[1082242,350],[1082592,350],[1082942,350],[1083292,350],[1083642,350],[1083992,350],[1084342,350],[1084692,350],[1085042,350],[1085392,350],[1085742,350],[1086092,248],[1086340,248],[1086588,248],[1086836,248],[1087084,248],[1087332,248],[1087580,248],[1087828,248],[1088076,248],[1088324,248],[1088572,248],[1088820,248],[1089068,248],[1089316,248],[1089564,248],[1089812,248],[1090060,248],[1090308,248],[1090556,248],[1090804,248],[1091052,248],[1091300,248],[1091548,248],[1091796,248],[1092044,248],[1092292,248],[1092540,248],[1092788,248],[1093036,248],[1093284,248],[1093532,248],[1093780,248],[1094028,248],[1094276,248],[1094524,248],[1094772,248],[1095020,248],[1095268,248],[1095516,248],[1095764,248],[1096012,248],[1096260,248],[1096508,248],[1096756,248],[1097790,786],[1098576,510],[1099686,260],[1100436,306],[1100742,786],[1102314,594],[1102908,235],[1103358,260],[1118423,1215],[1119638,612],[1120250,612],[1120862,1215],[1122077,612],[1122689,612],[1123301,1215],[1124516,612],[1125128,612],[1125740,1215],[1126955,612],[1127567,476],[1128043,1215],[1129258,612],[1129870,612],[1130482,1215],[1131697,612],[1132309,612],[1132921,476],[1133397,476],[1133873,476],[1134349,476],[1134825,476],[1135301,476],[1135777,476],[1136253,476],[1137515,786],[1138301,510],[1139861,260],[1140336,260],[1140816,306],[1141122,786],[1142694,594],[1177549,747],[1179790,747],[1181284,4131],[1186162,747],[1187656,747],[1189150,4131],[1194028,747],[1194775,747],[1196269,747],[1197016,1785],[1198801,747],[1199548,1785],[1201333,747],[1202080,4131],[1206958,786],[1207744,786],[1208530,510],[1209040,600],[1209640,250],[1209890,260],[1210385,250],[1210635,288],[1210923,786],[1211709,786],[1212495,594],[1213089,250],[1233219,1276],[1234495,1276],[1235771,1276],[1237047,5075],[1242122,1276],[1243398,1276],[1244674,1276],[1245950,5075],[1251025,1276],[1252301,1276],[1253577,1276],[1263756,786],[1264542,786],[1265328,510],[1265838,600],[1267188,260],[1267878,330],[1268208,786],[1270374,260],[1286575,786],[1287361,510],[1288671,200],[1288871,260],[1289346,306],[1289652,786],[1291224,594],[1291963,260],[1292403,260],[1307468,1215],[1308683,476],[1309159,612],[1309771,1215],[1310986,476],[1311462,612],[1312074,1215],[1313289,612],[1313901,612],[1314513,1215],[1315728,612],[1316340,612],[1316952,1215],[1318167,612],[1318779,612],[1319391,1215],[1320606,476],[1321082,612],[1321694,476],[1322170,476],[1322646,476],[1323122,476],[1323598,476],[1324074,476],[1324550,476],[1325026,476],[1326288,786],[1327074,510],[1328184,225],[1328584,260],[1329024,306],[1329330,786],[1330116,786],[1330902,594],[1331736,260],[1331996,260],[1351357,747],[1352851,747],[1355092,4131],[1359970,747],[1361464,747],[1362211,747],[1362958,4131],[1367089,747],[1368583,747],[1370077,747],[1373356,1785],[1375141,747],[1375888,4131],[1381552,786],[1382338,510],[1382848,600],[1383448,260],[1383903,240],[1384358,288],[1384646,786],[1385432,786],[1386218,594],[1387037,260],[1407357,1276],[1408633,1276],[1409909,1276],[1416260,1276],[1417536,1276],[1418812,1276],[1420088,5075],[1425163,1276],[1426439,1276],[1427715,1276],[1438680,786],[1439466,510],[1439976,600],[1440576,250],[1440826,260],[1441576,260],[1441836,342],[1442178,588],[1442766,474],[1443240,498],[1443738,324],[1444062,408],[1444470,540],[1445010,474],[1445484,260],[1446004,260],[1446264,260],[1446524,260],[1447044,245],[1447289,5565],[1452854,4717],[1457571,3869],[1466581,3445],[1470026,3021],[1473047,1273],[1474320,871],[1475191,871],[1476062,536],[1476598,536],[1477134,588],[1477722,450],[1478172,270],[1478442,498],[1478940,276],[1479216,408],[1479624,276],[1479900,324],[1480224,540],[1480764,522],[1481436,260],[1481956,260],[1482476,260],[1482736,225],[1483221,215],[1483656,260],[1483916,260],[1484176,260],[1484436,260],[1484696,260],[1485298,588],[1485886,474],[1486360,498],[1486858,324],[1487182,408],[1487590,540],[1488130,474],[1488604,260],[1489124,260],[1489644,230],[1489874,260],[1490134,210],[1490344,5565],[1500626,3869],[1509636,3445],[1513081,3021],[1516102,1273],[1517375,871],[1518246,871],[1519117,536],[1519653,536],[1520189,588],[1520777,450],[1521497,498],[1522271,408],[1522955,324],[1523279,540],[1523819,522],[1524341,150],[1524491,260],[1524751,260],[1525011,260],[1525271,260],[1525791,260],[1526296,245],[1526741,260],[1527001,260],[1527261,260],[1527521,215],[2112010,510],[2112520,510],[2113030,510],[2114050,306],[2114356,510],[2114866,510],[2115376,510],[2115886,510],[2116702,510],[2117212,640],[2117852,640],[2118492,510],[2119002,306],[2119308,510],[2119818,306],[2120124,510],[2120634,510],[2121144,306],[2121450,306],[2121756,510],[2122266,510],[2122776,306],[2123082,510],[2123592,510],[2124102,510],[2125252,640],[2125892,510],[2126402,306],[2126708,306],[2127014,306],[2127320,510],[2127830,306],[2128136,510],[2128646,306],[2128952,306],[2129258,510],[2129768,510],[2130278,510],[2130788,510],[2131604,640],[2132244,640],[2132884,510],[2133394,510],[2133904,306],[2134210,510],[2134720,510],[2135230,306],[2135536,306],[2135842,510],[2136352,306],[2136658,510],[2137168,306],[2137474,510],[2137984,510],[2138494,510],[2139004,640],[2139644,640],[2140896,510],[2141406,510],[2142222,510],[2142732,510],[2143854,510],[2144364,510],[2144874,510],[2146636,640],[2147276,510],[2148092,306],[2148398,510],[2148908,306],[2149214,510],[2149724,510],[2150234,510],[2150744,306],[2151050,510],[2152070,306],[2152376,510],[2153192,640],[2153832,640],[2154472,306],[2154778,510],[2155288,510],[2155798,306],[2156104,306],[2156410,306],[2156716,510],[2157226,510],[2157736,510],[2158246,306],[2158552,306],[2158858,510],[2159368,306],[2159674,510],[2160184,640],[2160824,640],[2161464,510],[2161974,306],[2162280,510],[2162790,306],[2163096,306],[2163402,510],[2163912,510],[2164422,510],[2164932,306],[2165238,510],[2165748,510],[2166258,510],[2166768,510],[2167278,306],[2167584,640],[2168224,640],[2168864,574],[2169438,246],[2169684,246],[2169930,246],[2170176,574],[2170750,246],[2170996,246],[2171242,246],[2171488,574],[2172062,246],[2172308,246],[2172554,246],[2172800,574],[2173374,246],[2173620,246],[2173866,246],[2174112,574],[2174686,246],[2174932,246],[2175178,246],[2175424,574],[2175998,246],[2176244,246],[2176490,246],[2176736,574],[2177310,246],[2177556,246],[2177802,246],[2178048,574],[2178622,246],[2178868,246],[2179114,246],[2179360,574],[2179934,246],[2180180,246],[2180426,246],[2180672,574],[2181246,246],[2181492,246],[2181738,246],[2181984,574],[2182558,246],[2182804,246],[2183050,246],[2183296,574],[2183870,246],[2184116,246],[2184362,246],[2184608,574],[2185182,246],[2185428,246],[2185674,246],[2185920,574],[2186494,246],[2186740,246],[2186986,246],[2187232,574],[2187806,246],[2188052,246],[2188298,246],[2188544,574],[2189118,246],[2189364,246],[2189610,246],[2189856,574],[2190430,246],[2190676,246],[2190922,246],[2191168,574],[2191742,246],[2191988,246],[2192234,246],[2192480,574],[2193054,246],[2193300,246],[2193546,246],[2193792,574],[2194366,246],[2194612,246],[2194858,246],[2195104,574],[2195678,246],[2195924,246],[2196170,246],[2196416,574],[2196990,246],[2197236,246],[2197482,246],[2197728,574],[2198302,246],[2198548,246],[2198794,246],[2199040,574],[2199614,246],[2199860,246],[2200106,246],[2200352,574],[2200926,246],[2201172,246],[2201418,246],[2201664,574],[2202238,246],[2202484,246],[2202730,246],[2202976,574],[2203550,246],[2203796,246],[2204042,246],[2204288,574],[2204862,246],[2205108,246],[2205354,246],[2205600,574],[2206174,246],[2206420,246],[2206666,246],[2206912,574],[2207486,246],[2207732,246],[2207978,246],[2208224,574],[2208798,246],[2209044,246],[2209290,246],[2474376,730],[2475106,730],[2475836,730],[2476566,730],[2477296,730],[2478026,730],[2478756,730],[2479486,730],[2480216,730],[2480946,730],[2481676,730],[2482406,730],[2483136,730],[2483866,730],[2484596,730],[2485326,730],[2486056,730],[2486786,730],[2487516,730],[2494816,730],[2495546,730],[2496276,730],[2497736,730],[2498466,730],[2499196,730],[2499926,730],[2500656,730],[2501386,730],[2502116,730],[2502846,730],[2503576,730],[2504306,730],[2505036,730],[2505766,730],[2506496,730],[2507226,730],[2507956,730],[2508686,730],[2509416,730],[2510146,730],[2510876,730],[2511606,730],[2512336,730],[2519636,730],[2520366,730],[2521096,730],[2521826,730],[2522556,730],[2523286,730]]}
+    const J=Uint8Array.from({length:256},(_,j)=>j)
+    for(let i=0;i<slots.length;i++)J[mirror[i]]=slots[i]
+    const a=bytes(info.attributes)
+    for(const [first,count]of patch){
+      branches45.fill(1,first,first+count)
+      for(let k=20*first,end=k+20*count;k<end;k+=20){
+        a[k]=J[a[k]];a[k+1]=J[a[k+1]];a[k+2]=J[a[k+2]];a[k+3]=J[a[k+3]]
+      }
+    }
+  }
+  // Side locks retain the original hair shader, lighting, palette and shadows.
+  const wingsVAO=g.createVertexArray()
+  const wingMat=info.packets.filter(m=>m.kind===11).sort((a,b)=>b.sets[1][1]-a.sets[1][1])[0]
+  const sideBlock46=upload(240*64,g.UNIFORM_BUFFER,true)
+  let showWings=false
+  if(!wingMat)throw Error("缺少后发材质")
+  {
+    const bin=hairMesh51[0],n=46582
+    if(bin.length!==n*48+278772*2)throw Error("发束数据不完整")
+    g.bindVertexArray(wingsVAO)
+    upload(bin.subarray(0,n*12));field(0,3)
+    upload(bin.subarray(n*12,n*24));field(1,3)
+    upload(bin.subarray(n*24,n*48))
+    field(5,4,g.UNSIGNED_BYTE,false,24,0)
+    field(6,4,g.UNSIGNED_SHORT,true,24,4)
+    field(2,3,g.UNSIGNED_BYTE,true,24,12)
+    field(3,1,g.UNSIGNED_BYTE,true,24,15)
+    field(4,2,g.HALF_FLOAT,false,24,16)
+    field(11,1,g.UNSIGNED_BYTE,false,24,20)
+    field(8,2,g.UNSIGNED_BYTE,false,24,21)
+    upload(bin.subarray(n*48),g.ELEMENT_ARRAY_BUFFER)
+    g.bindVertexArray(null)
+  }
+  function wings46(pose){
+    showWings=!!pose
+    if(!showWings)return
+    g.bindBuffer(g.UNIFORM_BUFFER,sideBlock46)
+    g.bufferSubData(g.UNIFORM_BUFFER,0,pose)
+    g.bindBuffer(g.UNIFORM_BUFFER,null)
+  }
+  function paintWings46(){
+    if(!showWings||!fall42||layers>=4)return
+    g.bindBufferBase(g.UNIFORM_BUFFER,0,sideBlock46)
+    g.bindVertexArray(wingsVAO)
+    g.drawElements(g.TRIANGLES,278772,g.UNSIGNED_SHORT,0)
+    g.bindVertexArray(vao)
+    g.bindBufferBase(g.UNIFORM_BUFFER,0,block)
+  }
+
+  // Side locks retain the original hair shader, lighting, palette and shadows.
+  const weaveVAO=g.createVertexArray()
+  const weaveBlock47=upload(240*64,g.UNIFORM_BUFFER,true)
+  let showWeave=false
+  // V48 uses the same closed locks as the reference. The four palettes are
+  // submitted in the shadow pass, depth pass and the final colour pass.
+  const blocks48=[weaveBlock47]
+  for(let j=1;j<4;j++)blocks48.push(upload(240*64,g.UNIFORM_BUFFER,true))
+  let loose48=false,whole47,scatter48,counts48
+  let pos47,norm47,sections48
+  function bind48(data){
+    pos47=g.getVertexAttrib(0,g.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)
+    norm47=g.getVertexAttrib(1,g.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)
+    const bytes48=hairMesh51[1]
+    sections48=upload(bytes48)
+    const spans=[[0,9636,0],[9636,9780,0],[19416,6660,0],[26076,9780,0],[35856,9996,0],[45852,10068,0],[55920,10140,0],[66060,9924,0],[75984,6612,0],[82596,10140,0],[92736,9924,0],[102660,9492,0],[112152,9708,1],[121860,9708,2],[131568,6372,2],[137940,6420,3],[144360,9780,1],[154140,9708,2],[163848,6420,2],[170268,6228,3],[176496,8088,0],[184584,8148,0],[192732,8328,0],[201060,8328,0],[209388,8388,0],[217776,6516,0],[224292,8448,0],[232740,8388,0],[241128,8328,0],[249456,8388,0],[257844,8388,0],[266232,6564,0],[272796,8208,0],[281004,8088,0],[289092,8028,0],[297120,9636,1],[306756,6228,1],[312984,8772,2],[321756,5796,3],[327552,9708,1],[337260,6372,1],[343632,8844,2],[352476,5652,3],[358128,8088,0],[366216,8148,0],[374364,8508,0],[382872,6612,0],[389484,8268,0],[397752,8388,0],[406140,8268,0],[414408,8388,0],[422796,8448,0],[431244,6756,0],[438000,8268,0],[446268,8328,0],[454596,8148,0],[462744,8088,0],[470832,9924,1],[480756,9492,2],[490248,6276,2],[496524,6228,3],[502752,9708,1],[512460,9420,2],[521880,6180,2],[528060,6228,3],[534288,8088,0],[542376,6372,0],[548748,8208,0],[556956,8268,0],[565224,8448,0],[573672,8388,0],[582060,8508,0],[590568,6804,0],[597372,8508,0],[605880,8328,0],[614208,8448,0],[622656,8208,0],[630864,8028,0],[638892,6324,0],[645216,9564,1],[654780,6324,1],[661104,9780,2],[670884,6468,2],[677352,6516,3],[683868,9636,1],[693504,6324,1],[699828,9924,2],[709752,6660,2],[716412,6612,3],[723024,8148,0],[731172,8208,0],[739380,8508,0],[747888,8448,0],[756336,6708,0],[763044,8448,0],[771492,8448,0],[779940,8628,0],[788568,8628,0],[797196,8568,0],[805764,6756,0],[812520,8568,0],[821088,8268,0],[829356,8448,0],[837804,8328,0],[846132,8088,0],[854220,6372,0],[860592,9564,1],[870156,6372,1],[876528,8484,2],[885012,5604,3],[890616,9564,1],[900180,6180,1],[906360,8556,2],[914916,5460,3],[920376,8028,0],[928404,8268,0],[936672,6372,0],[943044,8208,0],[951252,8268,0],[959520,8268,0],[967788,8568,0],[976356,8388,0],[984744,6564,0],[991308,8388,0],[999696,8148,0],[1007844,8148,0],[1015992,8028,0],[1024020,9924,1],[1033944,9564,2],[1043508,6180,3],[1049688,9780,1],[1059468,9420,2],[1068888,6228,3],[1075116,9708,0],[1084824,6324,0],[1091148,9996,0],[1101144,6612,0],[1107756,9996,0],[1117752,6612,0],[1124364,10212,0],[1134576,6660,0],[1141236,10356,0],[1151592,6564,0],[1158156,10212,0],[1168368,6804,0],[1175172,10356,0],[1185528,6852,0],[1192380,10284,0],[1202664,6708,0],[1209372,9996,0],[1219368,6900,0],[1226268,10140,0],[1236408,6660,0],[1243068,10068,0],[1253136,6612,0],[1259748,9996,0],[1269744,6564,0],[1276308,9780,0],[1286088,6372,0],[1292460,10212,1],[1302672,6612,1],[1309284,9708,2],[1318992,6276,3],[1325268,10140,1],[1335408,6612,1],[1342020,9852,2],[1351872,6468,3],[1358340,9492,0],[1367832,6372,0],[1374204,9852,0],[1384056,6468,0],[1390524,10140,0],[1400664,6708,0],[1407372,10140,0],[1417512,6612,0],[1424124,10140,0],[1434264,6756,0],[1441020,10212,0],[1451232,6612,0],[1457844,10068,0],[1467912,6756,0],[1474668,10284,0],[1484952,6612,0],[1491564,10212,0],[1501776,6564,0],[1508340,9996,0],[1518336,6708,0],[1525044,9708,0],[1534752,6372,0],[1541124,9492,0],[1550616,6372,0],[1556988,9708,1],[1566696,9420,2],[1576116,6036,3],[1582152,9708,1],[1591860,9420,2],[1601280,6228,3]]
+    const src=new Uint32Array(data.buffer,data.byteOffset,data.byteLength/4)
+    const idx=new Uint32Array(src.length)
+    whole47=g.getParameter(g.ELEMENT_ARRAY_BUFFER_BINDING)
+    counts48=[]
+    let cursor=0
+    for(let role=0;role<4;role++){
+       const beg=cursor
+       for(const [a,n,r] of spans)if(r===role){
+           idx.set(src.subarray(a,a+n),cursor)
+           cursor+=n
+       }
+       counts48.push([cursor-beg,4*beg])
+    }
+    if(cursor!==src.length)throw Error("发束组索引错误")
+    scatter48=upload(idx,g.ELEMENT_ARRAY_BUFFER)
+    g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,whole47)
+  }
+  function weave47(pose,temple=false){
+    links50(temple?pose:null)
+    showWeave=!!pose
+    if(!showWeave)return
+    loose48=pose.length===4*240*16
+    if(!loose48&&pose.length!==240*16)throw Error('长发姿态长度异常')
+    for(let i=0;i<(loose48?4:1);i++){
+      g.bindBuffer(g.UNIFORM_BUFFER,blocks48[i])
+      const view=loose48?pose.subarray(i*3840,(i+1)*3840):pose
+      g.bufferSubData(g.UNIFORM_BUFFER,0,view)
+    }
+    g.bindBuffer(g.UNIFORM_BUFFER,null)
+  }
+  function paintWeave47(){
+    if(!showWeave||!fall42||layers>=4)return
+    g.bindVertexArray(weaveVAO)
+    if(loose48){
+       g.bindBuffer(g.ARRAY_BUFFER,sections48)
+       field(0,3);field(1,3,g.FLOAT,false,0,3219744)
+       g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,scatter48)
+       for(let i=0;i<4;i++){
+         g.bindBufferBase(g.UNIFORM_BUFFER,0,blocks48[i])
+         g.drawElements(g.TRIANGLES,counts48[i][0],g.UNSIGNED_INT,counts48[i][1])
+       }
+       g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,whole47)
+       g.bindBuffer(g.ARRAY_BUFFER,pos47);field(0,3)
+       g.bindBuffer(g.ARRAY_BUFFER,norm47);field(1,3)
+    }else{
+       g.bindBufferBase(g.UNIFORM_BUFFER,0,weaveBlock47)
+       g.drawElements(g.TRIANGLES,1607508,g.UNSIGNED_INT,0)
+    }
+    g.bindVertexArray(vao)
+    g.bindBufferBase(g.UNIFORM_BUFFER,0,block)
+  }
+
+  if(!wingMat)throw Error("缺少后发材质")
+  {
+    const bin=hairMesh51[2],n=268312
+    if(bin.length!==n*48+1607508*4)throw Error("发束数据不完整")
+    g.bindVertexArray(weaveVAO)
+    upload(bin.subarray(0,n*12));field(0,3)
+    upload(bin.subarray(n*12,n*24));field(1,3)
+    upload(bin.subarray(n*24,n*48))
+    field(5,4,g.UNSIGNED_BYTE,false,24,0)
+    field(6,4,g.UNSIGNED_SHORT,true,24,4)
+    field(2,3,g.UNSIGNED_BYTE,true,24,12)
+    field(3,1,g.UNSIGNED_BYTE,true,24,15)
+    field(4,2,g.HALF_FLOAT,false,24,16)
+    field(11,1,g.UNSIGNED_BYTE,false,24,20)
+    field(8,2,g.UNSIGNED_BYTE,false,24,21)
+    field(7,1,g.UNSIGNED_BYTE,false,24,23)
+    upload(bin.subarray(n*48),g.ELEMENT_ARRAY_BUFFER)
+    bind48(bin.subarray(n*48))
+    g.bindVertexArray(null)
+  }
+  // The long groom has its own index buffer. Keep the crown, fringe,
+  // sidelocks and accessories in every colour, depth and shadow pass.
+  let fullIndex47
+  const trims47=new Map()
+  const oldIndex47=bytes(info.index)
+  const keep47=new Uint8Array(info.position[1]/12)
+  for(const [a,n] of info.hair42)keep47.fill(1,a,a+n)
+  function selectHair47(n,offset){
+    if(trims47.has(offset))return trims47.get(offset)
+    const src=new Uint32Array(oldIndex47.buffer,oldIndex47.byteOffset+offset,n)
+    const kept=new Uint32Array(n)
+    let m=0
+    for(let l=0;l<n;l+=3){
+      if(keep47[src[l]])continue
+      kept[m++]=src[l];kept[m++]=src[l+1];kept[m++]=src[l+2]
+    }
+    const out=m===n?null:{n:m,b:m?upload(kept.subarray(0,m),g.ELEMENT_ARRAY_BUFFER):null}
+    trims47.set(offset,out)
+    return out
+  }
+  function draw47(mat,n,offset){
+    if(showWeave&&fall42&&layers<4&&mat.kind>=11&&mat.kind<=13){
+      const part=selectHair47(n,offset)
+      if(part){
+        if(part.n){
+          g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,part.b)
+          g.drawElements(g.TRIANGLES,part.n,g.UNSIGNED_INT,0)
+          g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,fullIndex47)
+        }
+        if(mat===wingMat)paintWeave47()
+        return
+      }
+    }
+    g.drawElements(g.TRIANGLES,n,g.UNSIGNED_INT,offset)
+    if(mat===wingMat){paintWings46();paintWeave47()}
+  }
   let positions,normals,block,attr42
   try{
     g.bindVertexArray(vao)
@@ -152,7 +329,8 @@ function build(g,info,images,data,start){
     upload(bytes(info.loom));field(8,2,g.HALF_FLOAT,false,4,0)
     upload(bytes(info.relief));field(10,1,g.BYTE,true,1,0)
     upload(bytes(info.contactUV));field(9,2,g.UNSIGNED_SHORT,true,4,0)
-    upload(bytes(info.index),g.ELEMENT_ARRAY_BUFFER)
+    upload(branches45);field(11,1,g.UNSIGNED_BYTE,false,1,0)
+    fullIndex47=upload(oldIndex47,g.ELEMENT_ARRAY_BUFFER)
     g.bindVertexArray(null)
     block=upload(240*64,g.UNIFORM_BUFFER,true)
     g.uniformBlockBinding(p,g.getUniformBlockIndex(p,'JointPalette'),0)
@@ -197,6 +375,48 @@ function build(g,info,images,data,start){
 
   const base=floats(info.position),smooth=floats(info.normal)
   const pos=base.slice(),norm=smooth.slice()
+  // V50: reweight the original two ear locks, including the hairline
+  // strokes and their glints. The silhouette is real in all three passes.
+  // Only these blocks change on a version switch. Undo from immutable
+  // bytes so seeking and repeated AB comparisons never compound deltas.
+  const spans50=[[903205,72,0],[903481,156,3168],[903775,108,10032],[905491,156,14784],[905803,96,21648],[906769,45,25872],[906934,95,27852],[940468,156,32032],[940828,84,38896],[943000,72,42592],[943276,156,45760],[943624,144,52624],[944408,80,58960],[944548,75,62480],[945868,155,65780],[946098,85,72600],[1966270,1431,76340],[1978778,1431,139304]],slot50=[2,4,6,8,10,12,111,113,115,117,119,121,137,139,143,145],rail50=[480,481,482,483,484,485,486,487,495,496,497,498,499,500,501,502]
+  const bind50=hairMesh51[3]
+  const att50=bytes(info.attributes)
+  const temples50=spans50.map(([lo,n,at])=>{
+    const first=lo*3,last=first+3*n,k=lo*20
+    const rest=[base.slice(first,last),smooth.slice(first,last),att50.slice(k,k+20*n)]
+    const drawn=[new Float32Array(bind50,at,3*n),new Float32Array(bind50,at+12*n,3*n),new Uint8Array(bind50,at+24*n,20*n)]
+    return {lo,first,k,rest,drawn}
+  })
+  const skin50=new Float32Array(240*16)
+  let active50=false,pose50=null
+  function links50(rear){
+    pose50=rear
+    const on=!!rear
+    if(on===active50)return
+    for(const {lo,first,k,rest,drawn} of temples50){
+      const [v,n,a]=on?drawn:rest
+      base.set(v,first);pos.set(v,first)
+      smooth.set(n,first);norm.set(n,first);att50.set(a,k)
+      g.bindBuffer(g.ARRAY_BUFFER,positions);g.bufferSubData(g.ARRAY_BUFFER,lo*12,v)
+      g.bindBuffer(g.ARRAY_BUFFER,normals);g.bufferSubData(g.ARRAY_BUFFER,lo*12,n)
+      g.bindBuffer(g.ARRAY_BUFFER,attr42);g.bufferSubData(g.ARRAY_BUFFER,k,a)
+    }
+    active50=on
+  }
+  function uniform50(src){
+    if(!pose50)return src
+    // These sixteen slots are unreferenced by the base VAO. The dynamic
+    // back is a separate VAO with four distinct palettes. Mirror only its
+    // leading shoulder matrices here and never write to the body pose.
+    skin50.set(src)
+    for(let i=0;i<slot50.length;i++){
+      const a=rail50[i]*16,b=slot50[i]*16
+      for(let j=0;j<16;j++)skin50[b+j]=pose50[a+j]
+    }
+    return skin50
+  }
+
   function shapesOf(entries){
     return entries.map(([name,side,[a,n],delta])=>({name:name.split('.')[0],side,
        ids:new Uint32Array(data,start+a,n/4),delta:floats(delta),weight:0}))
@@ -430,8 +650,8 @@ function build(g,info,images,data,start){
     const eye=toLocal(model,s.eye)
     const distance=Math.hypot(eye[0],eye[1]-1.2,eye[2])
     const close=!s.mirror&&(o.portrait||distance<2.6)
-    g.useProgram(p);expression(values)
-    g.bindBufferBase(g.UNIFORM_BUFFER,0,block);g.bufferSubData(g.UNIFORM_BUFFER,0,palette)
+    g.useProgram(p);g.uniform1i(u.fit51,+wear51);expression(values)
+    g.bindBufferBase(g.UNIFORM_BUFFER,0,block);g.bufferSubData(g.UNIFORM_BUFFER,0,uniform50(palette))
     const view=transform(s.VP,model)
     g.uniformMatrix4fv(u.clipFromActor,false,view)
     g.uniform3fv(u.eye,eye)
@@ -442,6 +662,7 @@ function build(g,info,images,data,start){
     g.uniform1i(u.v29,1);g.uniform1i(u.edition30,1);g.uniform1i(u.shoulder31,1)
     g.uniform1i(u.isolate30,o.isolate||0)
     g.uniform1f(u.hairPaint,o.hairPaint??.75)
+    g.uniform1i(u.flow49,o.flow49?1:0)
     // Key direction contains a broad camera fill and a lower warm lamp.
     const study=o.studyLight
     expose(g,u,s.lighting)
@@ -450,7 +671,7 @@ function build(g,info,images,data,start){
     lightSurface(keyDir,o.isolate||0,true)
     g.activeTexture(g.TEXTURE6);g.bindTexture(g.TEXTURE_2D,impression)
     g.activeTexture(g.TEXTURE5);g.bindTexture(g.TEXTURE_2D_ARRAY,jacquard)
-    g.uniform1i(u.couture,1);g.uniform1i(u.revision34,layers&1);g.uniform1i(u.guide35,o.guide35?1:0);g.uniform1i(u.fall42,fall42?1:0)
+    g.uniform1i(u.couture,1);g.uniform1i(u.revision34,layers&1);g.uniform1i(u.guide35,+o.guide35||0);g.uniform1i(u.fall42,fall42?1:0)
     g.uniform3fv(u.rake,keyDir)
     g.uniform3fv(u.portraitKey,toLocal(head,keyDir,true))
     g.uniform3fv(u.palette38,s.lighting?.tone||[0,0,0]);g.uniform3fv(u.moonDir,s.lighting?.rim||[.63,.54,-.87])
@@ -477,7 +698,7 @@ function build(g,info,images,data,start){
       g.uniform1f(u.rough,mat.rough);g.uniform1f(u.metal,mat.metal)
       g.uniform1i(u.kind,mat.kind);g.uniform1i(u.skirt,mat.skirt)
       g.uniform1i(u.collarCloth,mat.ruff)
-      g.drawElements(g.TRIANGLES,count,g.UNSIGNED_INT,offset)
+      draw47(mat,count,offset)
     }
     g.bindVertexArray(null)
     g.bindBufferBase(g.UNIFORM_BUFFER,0,null)
@@ -490,28 +711,90 @@ function build(g,info,images,data,start){
   layout(location=5) in vec4 joints;
   layout(location=6) in vec4 weights;
   layout(std140) uniform JointPalette{mat4 sk[240];};
+  layout(location=7) in vec2 sewing;
+// V51. One garment fit for the lit surface, occlusion map and floor shadow.
+// Measurements use millimetres in the character's bind pose.
+uniform bool fit51;
+float falloff51(float a,float b,float x){
+  float t=clamp((x-a)/(b-a),0.,1.);
+  return t*t*(3.-2.*t);
+}
+void shoulder51(float label, inout vec3 local, inout mat4 blend){
+  if(!fit51 || local.y<=1.16 || local.y>1.46 || abs(local.x)<=.046) return;
+  int id=int(label+.5);
+  bool cloth=(id>=29&&id<=33)||(id>=165&&id<=167);
+  bool blouse=(id==92||id==93);
+  if(!cloth && !blouse && id!=205) return;
+  vec3 p0=1000.*local;
+  float side=sign(p0.x);
+  float x=abs(p0.x),y=p0.y,z=p0.z;
+  vec3 r=p0-vec3(side*109.74,1376.83,-2.75);
+  if(cloth){
+    // The piping and embroidered flower roll with the cape. Restore the
+    // volume lost when the upper arm rotates relative to the chest.
+    float ease=falloff51(72.,125.,x)*falloff51(218.,171.,x)*falloff51(1300.,1370.,y)*falloff51(82.,29.,abs(z));
+    if(ease<=0.)return;
+    float posedR=length(mat3(blend)*r);
+    float lift=1.50+.40*(length(r)-posedR);
+    local+=.001*r*ease*min(.56,lift/max(18.,posedR));
+    return;
+  }
+  int upper=side>0.?38:75;
+  mat4 chest51=sk[35],arm51=sk[upper];
+  float high=falloff51(.85,.04,dot(chest51[1].xyz,arm51[1].xyz));
+  float reach=falloff51(.28,.78,-dot(chest51[2].xyz,arm51[1].xyz));
+  float cap=falloff51(74.,122.,x)*falloff51(1295.,1375.,y)*falloff51(72.,32.,abs(z));
+  vec3 move=-r*cap*(blouse ? .021 : .075);
+  if(!blouse){
+    // Covered deltoid follows the pressure at the armhole. The original
+    // anatomy is untouched in the body-only view.
+    float pressure=falloff51(73.,97.,x)*falloff51(1186.,1244.,y)*falloff51(62.,34.,abs(z))*(.32+.68*high);
+    float mx=116.+.188*(1380.-y), mz=-1.+.068*max(0.,1340.-y);
+    move+=pressure*vec3(.22*side*(mx-x)*falloff51(87.,108.,x),
+                         .35*(1354.-y)*falloff51(1310.,1380.,y),.31*(mz-z));
+  }
+  // Gather the front fold on a reach. Keep the underside full and couple
+  // the covered inner arm to the same fold so it cannot emerge through it.
+  float fold=reach*falloff51(159.,102.,x)*falloff51(1200.,1270.,y)*falloff51(1380.,1324.,y);
+  vec2 centre=vec2(114.,1.)+vec2(.202,.036)*(1380.-y);
+  if(!blouse)fold*=falloff51(67.,100.,x);
+  move.x+=.55*side*(centre.x-x)*fold*falloff51(-20.,32.,z)*(blouse?1.:falloff51(88.,103.,x));
+  move.z-=.60*fold*max(0.,z-centre.y);
+  local+=.001*move;
+  // Share the shoulder roll while keeping the outer clavicle influence.
+  float cover=blouse ? falloff51(52.,89.,x)*falloff51(1246.,1332.,y)
+                     : falloff51(67.,102.,x)*falloff51(1260.,1346.,y)*falloff51(82.,44.,abs(z));
+  float w=falloff51(1417.,1274.,y)*falloff51(60.,147.,x);
+  float a=(.58+.39*high)*cover;
+  blend=(1.-a)*blend+(a*(1.-w))*chest51+(a*w)*arm51;
+}
+
   uniform vec2 throw38; out float energy;
   void main(){
       mat4 m=sk[int(joints.x)]*weights.x;
       if(weights.y>0.)m+=sk[int(joints.y)]*weights.y;
       if(weights.z>0.)m+=sk[int(joints.z)]*weights.z;
       if(weights.w>0.)m+=sk[int(joints.w)]*weights.w;
-      vec3 v=(m*vec4(pos,1.)).xyz;
+      vec3 posed=pos;
+      shoulder51(sewing.x,posed,m);
+      vec3 v=(m*vec4(posed,1.)).xyz;
       gl_Position=vec4((v.xz-throw38*v.y)*.615,0.,1.);
       energy=exp(-v.y*1.76);
   }`,`in float energy;out vec4 frag;void main(){frag=vec4(energy,0.,0.,1.);}`)
   g.uniformBlockBinding(shadow.p,g.getUniformBlockIndex(shadow.p,'JointPalette'),0)
-  function cast(palette,selector=1,narrow=false,dir=[.51,.46]){
+  let wear51=false
+  function cast(palette,selector=1,narrow=false,dir=[.51,.46],tailored=false){
+    wear51=!!tailored && !(selector&2)
     lining(narrow)
     fitFlex(palette,selector)
-    g.useProgram(shadow.p);g.uniform2fv(shadow.u.throw38,dir);g.bindBufferBase(g.UNIFORM_BUFFER,0,block);g.bufferSubData(g.UNIFORM_BUFFER,0,palette)
+    g.useProgram(shadow.p);g.uniform1i(shadow.u.fit51,+wear51);g.uniform2fv(shadow.u.throw38,dir);g.bindBufferBase(g.UNIFORM_BUFFER,0,block);g.bufferSubData(g.UNIFORM_BUFFER,0,uniform50(palette))
     g.disable(g.DEPTH_TEST);g.disable(g.CULL_FACE);g.enable(g.BLEND)
     g.blendEquation(g.MAX);g.blendFunc(g.ONE,g.ONE)
     g.bindVertexArray(vao)
     for(const mat of info.packets){
       if(mat.drape42===undefined&&!mat.fold42&& (mat.kind<10 || (mat.kind>13 && mat.kind<20) || mat.kind===50 || mat.kind>=70 && ![70,71,72,74,82,86].includes(mat.kind))) continue
       const [start,num]=select37(mat);if(!num)continue
-      g.drawElements(g.TRIANGLES,num,g.UNSIGNED_INT,start)
+      draw47(mat,num,start)
     }
     g.bindVertexArray(null)
     g.disable(g.BLEND);g.blendEquation(g.FUNC_ADD);g.blendFunc(g.ONE,g.ZERO)
@@ -523,13 +806,73 @@ function build(g,info,images,data,start){
   layout(location=5) in vec4 joints;
   layout(location=6) in vec4 weights;
   layout(std140) uniform JointPalette{mat4 sk[240];};
+  layout(location=7) in vec2 sewing;
+// V51. One garment fit for the lit surface, occlusion map and floor shadow.
+// Measurements use millimetres in the character's bind pose.
+uniform bool fit51;
+float falloff51(float a,float b,float x){
+  float t=clamp((x-a)/(b-a),0.,1.);
+  return t*t*(3.-2.*t);
+}
+void shoulder51(float label, inout vec3 local, inout mat4 blend){
+  if(!fit51 || local.y<=1.16 || local.y>1.46 || abs(local.x)<=.046) return;
+  int id=int(label+.5);
+  bool cloth=(id>=29&&id<=33)||(id>=165&&id<=167);
+  bool blouse=(id==92||id==93);
+  if(!cloth && !blouse && id!=205) return;
+  vec3 p0=1000.*local;
+  float side=sign(p0.x);
+  float x=abs(p0.x),y=p0.y,z=p0.z;
+  vec3 r=p0-vec3(side*109.74,1376.83,-2.75);
+  if(cloth){
+    // The piping and embroidered flower roll with the cape. Restore the
+    // volume lost when the upper arm rotates relative to the chest.
+    float ease=falloff51(72.,125.,x)*falloff51(218.,171.,x)*falloff51(1300.,1370.,y)*falloff51(82.,29.,abs(z));
+    if(ease<=0.)return;
+    float posedR=length(mat3(blend)*r);
+    float lift=1.50+.40*(length(r)-posedR);
+    local+=.001*r*ease*min(.56,lift/max(18.,posedR));
+    return;
+  }
+  int upper=side>0.?38:75;
+  mat4 chest51=sk[35],arm51=sk[upper];
+  float high=falloff51(.85,.04,dot(chest51[1].xyz,arm51[1].xyz));
+  float reach=falloff51(.28,.78,-dot(chest51[2].xyz,arm51[1].xyz));
+  float cap=falloff51(74.,122.,x)*falloff51(1295.,1375.,y)*falloff51(72.,32.,abs(z));
+  vec3 move=-r*cap*(blouse ? .021 : .075);
+  if(!blouse){
+    // Covered deltoid follows the pressure at the armhole. The original
+    // anatomy is untouched in the body-only view.
+    float pressure=falloff51(73.,97.,x)*falloff51(1186.,1244.,y)*falloff51(62.,34.,abs(z))*(.32+.68*high);
+    float mx=116.+.188*(1380.-y), mz=-1.+.068*max(0.,1340.-y);
+    move+=pressure*vec3(.22*side*(mx-x)*falloff51(87.,108.,x),
+                         .35*(1354.-y)*falloff51(1310.,1380.,y),.31*(mz-z));
+  }
+  // Gather the front fold on a reach. Keep the underside full and couple
+  // the covered inner arm to the same fold so it cannot emerge through it.
+  float fold=reach*falloff51(159.,102.,x)*falloff51(1200.,1270.,y)*falloff51(1380.,1324.,y);
+  vec2 centre=vec2(114.,1.)+vec2(.202,.036)*(1380.-y);
+  if(!blouse)fold*=falloff51(67.,100.,x);
+  move.x+=.55*side*(centre.x-x)*fold*falloff51(-20.,32.,z)*(blouse?1.:falloff51(88.,103.,x));
+  move.z-=.60*fold*max(0.,z-centre.y);
+  local+=.001*move;
+  // Share the shoulder roll while keeping the outer clavicle influence.
+  float cover=blouse ? falloff51(52.,89.,x)*falloff51(1246.,1332.,y)
+                     : falloff51(67.,102.,x)*falloff51(1260.,1346.,y)*falloff51(82.,44.,abs(z));
+  float w=falloff51(1417.,1274.,y)*falloff51(60.,147.,x);
+  float a=(.58+.39*high)*cover;
+  blend=(1.-a)*blend+(a*(1.-w))*chest51+(a*w)*arm51;
+}
+
   uniform mat3 screen;
   void main(){
       mat4 m=sk[int(joints.x)]*weights.x;
       if(weights.y>.0)m+=sk[int(joints.y)]*weights.y;
       if(weights.z>.0)m+=sk[int(joints.z)]*weights.z;
       if(weights.w>.0)m+=sk[int(joints.w)]*weights.w;
-      vec3 xyz=(m*vec4(pos,1.)).xyz-vec3(0.,.863,0.);
+      vec3 posed=pos;
+      shoulder51(sewing.x,posed,m);
+      vec3 xyz=(m*vec4(posed,1.)).xyz-vec3(0.,.863,0.);
       gl_Position=vec4(screen*xyz,1.);
   }`,`void main(){}`)
   g.uniformBlockBinding(projector.p,g.getUniformBlockIndex(projector.p,'JointPalette'),0)
@@ -558,7 +901,7 @@ function build(g,info,images,data,start){
     const src=g.getParameter(g.READ_FRAMEBUFFER_BINDING)
     const port=g.getParameter(g.VIEWPORT)
     try{
-      g.useProgram(projector.p)
+      g.useProgram(projector.p);g.uniform1i(projector.u.fit51,+wear51)
       g.uniformMatrix3fv(projector.u.screen,false,screen)
       g.bindFramebuffer(g.FRAMEBUFFER,sunFbo)
       g.viewport(0,0,depthSide,depthSide)
@@ -571,7 +914,7 @@ function build(g,info,images,data,start){
         if(cutaway&&!(mat.kind>=50&&mat.kind<=55||[29,70,71,76,77,79,80,81].includes(mat.kind)))continue
         if(refine&&mat.kind===78)continue
         const [start,num]=select37(mat);if(!num)continue
-        g.drawElements(g.TRIANGLES,num,g.UNSIGNED_INT,start)
+        draw47(mat,num,start)
       }
       g.bindVertexArray(null)
     }finally{
@@ -583,5 +926,5 @@ function build(g,info,images,data,start){
     g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,canopy)
     g.activeTexture(g.TEXTURE0)
   }
-  return {paint,cast,dispose,profile36,edition37,cloth42,hair42}
+  return {paint,cast,dispose,profile36,edition37,cloth42,hair42,wings46,weave47}
 }

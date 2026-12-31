@@ -1,24 +1,32 @@
 # Claude Atelier · 书页与来信
 
-[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=43)
+[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=51)
 
-**[作品首页](https://478201622.github.io/claude-atelier/)　·　[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V43 画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
+**[作品首页](https://478201622.github.io/claude-atelier/)　·　[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V51 画廊](https://478201622.github.io/claude-atelier/gallery/?v=51)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/reading.html?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/reading.html?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/reading.html?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/reading.html?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/reading.html?set=studio)
+
+## V51 · 在线画廊与动作室
+
+[披肩同机位对照](https://478201622.github.io/claude-atelier/gallery/?v=51&shoulder=1)　·　[动作室](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=51)
+
+画廊默认连续播放。点「对照」选择走跑、减速、急停或回身，观察耳后长发与发梢的分层回摆。点「披肩定格」，按 **V** 在 V50 与 V51 间切换，查看肩缝和袖山。点「继续画廊」恢复自动运镜。
+
+在线版沿用 V43 的基础模型和动作，另载入发束、运动数据和披肩修正。可下载的 Blender 工程、GLB、离线演示和下方短片保留 V43。
 
 ## V43 · 页边来信
 
 [![夕照站台上的 Claude，点击播放配乐短片](film/sunset-v43.jpg)](https://478201622.github.io/claude-atelier/film/)
 
-[播放 41 秒短片](https://478201622.github.io/claude-atelier/film/)　·　[直接打开 MP4](https://478201622.github.io/claude-atelier/film/marginalia-v43.mp4)　·　[完整互动演出](https://478201622.github.io/claude-atelier/gallery/?v=43)
+[播放 41 秒短片](https://478201622.github.io/claude-atelier/film/)　·　[直接打开 MP4](https://478201622.github.io/claude-atelier/film/marginalia-v43.mp4)　·　[完整互动演出](https://478201622.github.io/claude-atelier/gallery/?v=51)
 
 从书房的摇头到站台上渐快的脚步，最后落下一枚封印。影片为 1080p、30 帧，配有中英字幕，点播放即可听到音乐与拟音。演职信息收在「关于作品」和[署名与许可](LICENSE.md)。
 
-互动版点「开启声音」或按 **M**，旁边的下拉菜单可分别调整配乐与音效。按 **D** 进入动作室。选「后发跑动」再按空格暂停，可用 **C** 在同一帧切换 V42 与 V43 的后发。新版调整了手指屈伸与脸颊光影，内外发梢错开，近景与远景随步伐移动。
+互动版点「开启声音」或按 **M**，旁边的下拉菜单可分别调整配乐与音效。按 **D** 进入动作室。选「后发跑动」再按空格暂停，可用 **C** 在同一帧切换整片与分层后发。V43 调整了手指屈伸与脸颊光影，内外发梢错开，近景与远景随步伐移动。
 
 ### 造型与取景
 
-**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1)**
+**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=51)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=51)**
 
 腰扣下的橙缎向外反折，流苏落在棕色短带前。裙摆由象牙白罩裙、橙色里衬和深色绣花侧裙叠在一起。进入「前裙细节」，镜头停在「低眉思考」第 44 帧。点「完整叠裙」逐层查看，再点可恢复。
 
@@ -28,7 +36,7 @@
 
 ### 流动画廊《页边来信》
 
-从花窗前的一次邀请开始，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。三维模型与动作数据约 113 MB，可使用浏览器缓存。启用减少动态效果时，点击播放开始。
+从花窗前的一次邀请开始，走过六处布景。四卷连播约 6 分 33 秒，配有英文手迹和中文字幕。三维模型与动作数据约 137 MB，可使用浏览器缓存。启用减少动态效果时，点击播放开始。
 
 拖动旋转，滚轮缩放。按 **F** 隐藏操作栏，空格暂停，左右方向键换景，上下方向键切换动作。按 **E** 开关特效，按 **T** 切换字幕。按 **D** 进入动作室，点「回到画廊」接着看。
 
@@ -100,4 +108,4 @@
 
 三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/collection.html#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/reading.html?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/reading.html) · [V43 gallery](https://478201622.github.io/claude-atelier/gallery/?v=43) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/reading.html?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/reading.html) · [V51 gallery](https://478201622.github.io/claude-atelier/gallery/?v=51) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
