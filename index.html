@@ -1,184 +1,87 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Atelier · 书页与来信</title>
-<meta name="description" content="放映原创配乐短片《第十四行》，看 Claude 在月下送出她的回信。切换场景与灯光，旋转观察 Claude 娘，翻开诗集或拆信。进入 V43 流动画廊，听《页边来信》的配乐与脚步声，或观看 41 秒短片。">
-<meta name="author" content="夏茵之梦">
-<meta name="theme-color" content="#f7f2e8">
-<meta name="referrer" content="no-referrer">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Claude Atelier · 书页与来信">
-<meta property="og:image" content="https://478201622.github.io/claude-atelier/assets/cover.jpg?v=36">
-<meta property="og:description" content="诗里空了一行，来信请她亲自作答。三幕配乐短片与可互动的 3D 模型。">
-<meta property="og:url" content="https://478201622.github.io/claude-atelier/">
-<link rel="canonical" href="https://478201622.github.io/claude-atelier/">
-<link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
-<!-- Keep the canvas faces in a stable sheet, independent of layout breakpoints. -->
-<style>
-@font-face{
-  font-family:"Atelier Script";font-style:normal;font-weight:700;font-display:swap;
-  src:url("./assets/type/Tangerine-Bold.ttf") format("truetype")
-}
-@font-face{
-  font-family:"Atelier Text";font-style:italic;font-weight:400 800;font-display:swap;
-  src:url("./assets/type/EBGaramond-Italic.ttf") format("truetype")
-}
-</style>
-<link rel="stylesheet" href="./atelier.css?v=41">
-<script src="./credits.js?v=43.1" defer></script>
-<script type="module" src="./viewer.js?v=36"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Claude Atelier · 页边来信</title>
+  <meta name="description" content="观看《页边来信》短片，进入流动画廊、动作室和书信互动，下载 Claude 娘 V43 的 Blender 工程、GLB 模型与离线演示。">
+  <meta name="author" content="夏茵之梦">
+  <meta name="theme-color" content="#f8f4eb">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Claude Atelier · 页边来信">
+  <meta property="og:image" content="https://478201622.github.io/claude-atelier/film/sunset-v43.jpg">
+  <meta property="og:description" content="流动画廊、互动演出与 V43 模型下载。">
+  <meta property="og:url" content="https://478201622.github.io/claude-atelier/">
+  <link rel="canonical" href="https://478201622.github.io/claude-atelier/">
+  <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+  <script>
+    // Keep bookmarks from the original reader and the former long homepage.
+    function followBookmark() {
+      const params = new URLSearchParams(location.search)
+      if (['play','set','wide'].some(key => params.has(key)) || location.hash === '#stage') {
+        location.replace('./reading.html' + location.search + location.hash)
+      } else if (['#credit','#stills'].includes(location.hash)) {
+        location.replace('./collection.html' + location.hash)
+      }
+    }
+    addEventListener('hashchange', followBookmark)
+    followBookmark()
+  </script>
+  <link rel="preload" href="./assets/type/Tangerine-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./home.css?v=43">
 </head>
 <body id="home">
-<audio id="score" preload="auto" data-track="./assets/fourteenth-line.mp3"></audio>
-<div class="wrap">
-<header>
-<div class="brand"><svg viewBox="-18 -18 36 36" aria-hidden="true"><g id="ray"><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(30)"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(60)"/></g><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/><circle r="2" fill="currentColor"/></svg>书页与来信<small>CLAUDE &nbsp; ATELIER</small></div>
-<nav aria-label="站内导航"><a class="gallery41" href="./gallery/?v=43" title="V43 · 四卷来信，六处布景，连续播放">流动画廊</a><a class="motion-nav" href="./gallery/?studio=1" title="V43 · 腰饰、前裙、后发与 24 段动作">动作室</a><a href="#stills">图集</a><a href="#credit">署名与许可</a><a class="git" href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">GitHub ↗</a><a class="download" href="#models">下载模型 ↓</a></nav>
-</header>
-<main>
-<div class="hero">
-<section id="stage" class="art" aria-label="Claude 娘三维模型">
-<img id="stationFloor" alt="" src="./assets/station-floor.webp" fetchpriority="low" hidden>
-<img id="studyFloor" alt="" src="./assets/study-floor.webp" fetchpriority="low" hidden>
-<img id="moonFloor" alt="" src="./assets/moon-floor.webp" fetchpriority="low" hidden>
-<img id="deskInsert" alt="" src="./assets/insert.webp" hidden>
-<div class="ring"></div>
-<img id="poster" src="./assets/portrait.jpg?v=36" alt="Claude 娘 v36，夕照站台的金色逆光">
-<canvas id="portrait" tabindex="0" title="拖动旋转，滚轮缩放，双击复位当前机位" aria-label="拖动或使用方向键旋转三维模型，滚轮缩放"></canvas>
-<div class="topline">
-<div class="gate-label"><button id="wide" aria-pressed="false" title="切换宽银幕取景，Esc 返回"><svg viewBox="0 0 24 24"><path d="M3 10V5h6m6 0h6v5m0 4v5h-6m-6 0H3v-5"/></svg><span>宽幕</span></button><span class="meta" id="camera">ATELIER &nbsp; / &nbsp; 27</span><button id="wideSet" title="切换布景" hidden>夕照站台</button></div>
-<div class="glass"><button id="lumi" title="切换人物的灯光，保留当前布景"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><span id="lightName">逆光</span></button><button id="fstop" title="点击切换浅景深、柔焦和深景深"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m13 2.6-6.2 10.8m-2.3-7 6 10.5M3.3 16h12.1m-4.5 5.35L17.1 10.5m2.5 6.9L13.8 7M20.4 8H8.6"/></svg><span id="depthName">浅景深</span></button><button id="still" title="保存带布景的高清 PNG"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>剧照</button><button id="snap" title="保存当前视角的透明背景 PNG"><svg viewBox="0 0 24 24"><path d="M3 14v6h18v-6M12 3v12m-5-5 5 5 5-5"/></svg><span id="cutout">透明</span></button><button id="spin" title="自动转动" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 9c-3 .7-5 2-5 4 0 3 4.4 5 10 5s10-2 10-5c0-1.9-2.2-3.6-5-4M5 5l3.6 3.7L5.2 12"/></svg>环看</button><button id="reset" title="复位当前镜头"><svg viewBox="0 0 24 24"><path d="M3 8V3m0 5h5m-5 0A9.3 9.3 0 1 1 3.4 17"/></svg>回正</button></div>
-</div>
-<div class="tools">
-<div class="glass" id="wideActions" hidden><button id="widePlay">暂停</button><button data-gear="book">诗集</button><button data-gear="letter">信封</button><button data-gear="free">空手</button></div>
-<div class="glass" id="angles"><button id="mainShot" data-view="portrait">人像</button><button data-view="full">全身</button><button data-view="bust" class="on">半身</button><button data-view="face">面部</button><button data-view="jewel" title="跟随头部的发饰特写">发饰</button><button data-view="hands">双手</button><button data-view="detail" id="detail" hidden title="跟着动作看细节">近看</button><button data-view="paper" id="readView" hidden>内页</button></div>
-</div>
-<div class="screening" hidden id="screening">
-  <div class="spokenCue" role="status" aria-atomic="true"><span id="spokenEn" lang="en"></span> <span id="spokenZh"></span></div>
-  <div class="reel-head">
-    <p><span id="reelNumber">01 / 03</span><strong id="reelTitle">夕照站台</strong></p>
-    <div><button id="readPoem" aria-haspopup="dialog" hidden>读全诗</button><button id="words" aria-pressed="true" aria-keyshortcuts="C" title="C 显示或隐藏短片字幕，保存剧照时自动隐藏">字幕 开</button><button id="reelSave">保存剧照</button><button id="leave" aria-label="退出放映">退出 <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
-  </div>
-  <div class="reel-tail">
-    <button id="reelPlay">暂停</button>
-    <input type="range" id="reelTime" min="0" max="810" step="1" value="0" aria-label="短片放映进度">
-    <output for="reelTime" id="reelCounter">00:00 / 00:27</output>
-    <button id="music" aria-pressed="true" aria-keyshortcuts="M" title="M 切换配乐与纸声"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="mute" d="M3 2l19 20"/></svg><span>配乐 开</span></button>
-    <button id="reelNext">下一幕 <svg viewBox="0 0 24 24"><path d="M4 5L15 12 4 19ZM19 5v14"/></svg></button>
-  </div>
-</div>
-<dialog id="letterpress" aria-labelledby="poemName">
-  <div class="pages">
-    <article>
-      <div class="imprint"><span id="imprint"></span><span id="place"></span></div>
-      <h2 id="poemName"><span id="leafTitle" lang="en"></span><span id="leafZh"></span></h2>
-      <div id="recto"></div>
-    </article>
-    <article>
-      <div class="imprint"><span>IX &nbsp; — &nbsp; XIV</span>
-        <button id="fold" autofocus aria-label="合上诗稿">合上 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+  <header class="mast wrap">
+    <a class="wordmark" href="./" lang="en"><img src="./assets/sun.svg" alt="" width="34" height="34">Claude Atelier</a>
+    <nav aria-label="作品">
+      <a href="./gallery/?studio=1">动作室</a>
+      <a href="./reading.html">书信互动</a>
+      <a href="./collection.html">造型图集</a>
+    </nav>
+    <a class="repo" href="https://github.com/478201622/claude-atelier" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+  </header>
+  <main>
+    <section class="cover" aria-labelledby="title">
+      <img class="still" src="./film/sunset-v43.jpg" fetchpriority="high" width="1920" height="1080" alt="夕照中，Claude 抬手望向掠过站台的星光">
+      <div class="wrap">
+        <div class="headline">
+          <p class="script" lang="en">Marginalia</p>
+          <h1 id="title">页边来信</h1>
+          <div class="watch">
+            <a class="enter" href="./gallery/?v=43">进入画廊<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+            <a class="film" href="./film/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="m13 10.5 8 5.5-8 5.5z" fill="currentColor"/></svg>观看短片 <time datetime="PT41S">00:41</time></a>
+          </div>
+        </div>
       </div>
-      <div id="verso"></div>
-      <div class="postscript">
-        <span aria-hidden="true">XIV</span>
-        <p id="lastLine"></p>
-        <div class="byline"><button id="inkProof" aria-pressed="true">对照原稿</button><em lang="en">Claude</em></div>
+    </section>
+    <section id="models" class="wrap" aria-labelledby="models-title">
+      <div class="label">
+        <h2 id="models-title">模型下载 <span>V43</span></h2>
+        <a class="release" href="https://github.com/478201622/claude-atelier/releases/tag/v43">全部文件 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
       </div>
-    </article>
-  </div>
-</dialog>
-<div id="loading" role="status">正在准备三维预览…</div>
-</section>
-<section class="desk">
-<div class="signature"><h1 lang="en">Claude</h1>
- <button id="watch" aria-label="放映《第十四行》，27 秒，含原创配乐" title="放映《第十四行》· 原创配乐，按 M 静音，Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
-</div>
-<div class="sets" role="group" aria-label="更换布景和光线，保留人物动作">
- <button data-set="station" aria-pressed="true" class="on"><img src="./assets/station.webp" alt="">夕照站台</button>
- <button data-set="study" aria-pressed="false"><img src="./assets/study.webp" alt="">雨夜书房</button>
- <button data-set="moon" aria-pressed="false"><img src="./assets/moon.webp" alt="">月下灯庭</button>
- <button data-set="studio" aria-pressed="false"><span aria-hidden="true"></span>素色棚拍</button>
-</div>
-<p class="subtitle">拖动旋转 · 右键平移 · 滚轮缩放 · 选动作停帧</p>
-<div class="held" id="gear" aria-label="选择手持物">
-<button data-use="book"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-2v15q4-1 10 2 6-3 10-2V4q-5-1-10 2v15"/></svg>诗集</button>
-<button class="on" data-use="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 18l7-7m4 0 7 7"/></svg>信封</button>
-<button data-use="free" title="空手与神情预览"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg>空手<span class="more">· 神情</span></button>
-</div>
-<div class="take">
-<div class="progress">
- <div class="speedPanel"><button id="pause"><svg viewBox="0 0 24 24"><path d="M7 4L18 12L7 20Z" stroke-width="3"/></svg><span id="playText">继续</span></button><button id="speed" title="切换 1 倍、半速和四分之一速度">1×</button></div>
- <span id="phase"></span><output id="readout" for="timeline"></output>
-</div>
-<input type="range" id="timeline" aria-label="动作时间，拖动即暂停" min="0" max="270" value="21" step="1">
-<div id="cues" aria-label="动作停帧特写"></div>
-<div class="paints">
-<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="50" step="1"><output for="wash" id="washValue">50%</output></div>
-<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="50" step="1"><output for="ink" id="inkValue">50%</output></div>
-<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="75" step="1"><output for="comb" id="combValue">75%</output></div>
-</div>
-</div>
-<div class="paper">
-<div class="marks"><span class="tag" id="tag">EXPRESSION</span><small id="index">V.36</small></div>
-<div class="copyTitle"><h3 id="heading">神情</h3><button id="readNight" aria-haspopup="dialog" hidden>读全诗</button></div>
-<div id="moods" role="group" aria-label="神情预览" hidden>
- <button data-mood="still" class="on" aria-pressed="true">平静</button>
- <button data-mood="pensive" aria-pressed="false">思索</button>
- <button data-mood="speaking" aria-pressed="false">说话</button>
- <button data-mood="knowing" aria-pressed="false">会意</button>
-</div>
-<div id="copy" aria-live="polite"><p id="bodyText"></p><em id="sign"></em></div>
-</div>
-<div class="actions"><button class="primary" id="open">拿起诗集</button><button id="back" hidden>合书</button></div>
-<div class="sig"><span id="hint"><kbd>K</kbd> 翻开或继续阅读</span><span><kbd>,</kbd> <kbd>.</kbd> 逐帧</span></div>
-</section>
-</div>
-<noscript>启用 JavaScript 后可以旋转人物、翻书和拆信。下方可直接查看渲染图和下载源文件。</noscript>
-<section class="folio" id="stills" aria-labelledby="plate-title">
-<div class="section-title"><h2 id="plate-title"><i>01</i> 长发与动作</h2><span>WEBGL &nbsp; / &nbsp; V43</span></div>
-<p class="intro"><a class="motion-inline" href="./film/">播放《页边来信》短片 ↗</a>　41 秒 · 1080p · 中英字幕　　<a class="motion-inline" href="./gallery/?v=43">进入四卷互动演出 ↗</a></p>
-<div class="explore36" role="navigation" aria-label="V43 模型快速取景">
-<a class="motion-inline" href="./gallery/?view=waist">腰饰近景 <b>↗</b></a>
-<a href="./gallery/?view=skirt">前裙分层 <b>↗</b></a>
-<a href="./gallery/?view=running-hair">后发跑动 <b>↗</b></a>
-<a href="./gallery/?view=hair-back">长发三视图 <b>↗</b></a>
-<a href="./gallery/?view=body">完整人体 <b>↗</b></a>
-<a href="./gallery/?view=profile">侧脸与口型 <b>↗</b></a>
-</div>
-<a class="sheet36" href="./gallery/?view=waist" title="打开 V43 腰饰近景">
-<img src="./assets/waist-skirt-v42.jpg" width="1600" height="960" loading="lazy" decoding="async" alt="V42 腰饰初版与定稿对照，橙缎反折、棕色短带与金色流苏"></a>
-<p class="intro">下面收录了 <a class="motion-inline" href="./motion.html">V36 动作室</a> 的长发三视图和《书页与来信》剧照。</p>
-<a class="sheet36" href="./assets/hair-motion-v36.jpg" target="_blank" rel="noopener" title="打开头发与动作展示图">
-<img src="./assets/hair-motion-v36.jpg" width="3600" height="5065" loading="lazy" decoding="async" alt="Claude 的长发正侧背三视图、回头招手和跑动瞬间"></a>
-<div class="plates">
-<figure><a href="./assets/standing.png?v=36" target="_blank" rel="noopener" aria-label="打开自然垂手原图"><img loading="lazy" decoding="async" alt="浅色连衣裙与垂落的铜橙长发" src="./assets/standing.png?v=36"></a><figcaption>自然垂手<span>F 543 ↗</span></figcaption></figure>
-<figure><a href="./assets/verse.png?v=36" target="_blank" rel="noopener" aria-label="打开翻开诗集原图"><img loading="lazy" decoding="async" alt="双手捧起烫金诗集" src="./assets/verse.png?v=36"></a><figcaption>翻开诗集<span>F 115 ↗</span></figcaption></figure>
-<figure><a href="./assets/letter.png?v=36" target="_blank" rel="noopener" aria-label="打开抽出信纸原图"><img loading="lazy" decoding="async" alt="一手握着信封，一手抽出纸张" src="./assets/letter.png?v=36"></a><figcaption>展读来信<span>F 366 ↗</span></figcaption></figure>
-</div>
-</section>
-<section class="folio" id="models" aria-labelledby="files-title">
-<div class="section-title"><h2 id="files-title"><i>02</i> 下载 V43 模型</h2><a href="https://github.com/478201622/claude-atelier/releases/tag/v43">全部文件与校验值 ↗</a></div>
-<p class="intro">打开<a href="./gallery/?view=running-hair" class="motion-inline">后发跑动</a>，按空格暂停，再按 C 对照两版发梢。下载 HTML 后用浏览器打开即可离线播放。</p>
-<div class="downloads">
-<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.blend"><span class="ext">.blend</span><span class="filename"><strong>V43 · Blender 工程</strong><small>可编辑骨架、材质、裙片与 24 段动作</small></span><span class="size">248.5 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-<a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.glb"><span class="ext">.glb</span><span class="filename"><strong>V43 · 动作模型</strong><small>240 个关节、20 张贴图与 24 段动作</small></span><span class="size">268.6 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-<a class="file" style="grid-column:1/-1" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.html"><span class="ext">.html</span><span class="filename"><strong>V43 · 离线演示</strong><small>四卷画廊、动作室、配乐和音效</small></span><span class="size">179.7 MB</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
-</div>
-<p class="footnote">工程使用 Blender 5.2.4 保存。默认打开 32 号全身机位。<a href="https://github.com/478201622/claude-atelier/releases/tag/v42">V42 归档</a>保留上一版工程与对照短片。旧版短片和五段动作室保留在 <a href="https://github.com/478201622/claude-atelier/releases/tag/v36">V36 归档</a>。翻书、拆信和垂手的原始动作工程可在 <a href="https://github.com/478201622/claude-atelier/releases/tag/v27">V27 归档</a> 下载。</p>
-</section>
-<section class="folio" id="credit" aria-labelledby="credit-title">
-<div class="section-title"><h2 id="credit-title"><i>03</i> 署名与许可</h2><a href="https://github.com/478201622/claude-atelier/blob/main/LICENSE.md">完整说明 ↗</a></div>
-<p class="creditline">角色原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　<span>3D 改编、绑定与动作 <a href="https://github.com/478201622">夏茵之梦</a></span></p>
-<p class="intro">仅限非商业使用。三维改编贡献采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license">CC BY-NC-SA 4.0</a>。分享时请保留两方署名、附来源和许可链接，注明改动并以相同许可共享。</p>
-<p class="vista-source">动作来源　 <a href="https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples" target="_blank" rel="noopener">Ajian Motion 6.3.1</a> · <a href="./assets/Ajian-Motion-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>　·　<a href="https://quaternius.com/packs/universalanimationlibrary.html" target="_blank" rel="noopener">Quaternius</a> · CC0 1.0　·　另含四段原创动作。</p>
-<p class="vista-source">灯庭远景取自 <a href="https://yachiyo.hk/roam/" rel="noopener" target="_blank">月读漫游</a>，© 2026 redchenk · <a href="./assets/moon-LICENSE.txt" target="_blank" rel="noopener">MIT 许可</a>。　字体许可　<a href="./assets/type/Tangerine-OFL.txt" target="_blank" rel="noopener">Tangerine</a> · <a href="./assets/type/EBGaramond-OFL.txt" target="_blank" rel="noopener">EB Garamond</a>。　《第十四行》配乐与纸声由 OpenAI Sound 生成，经剪辑与混音。</p>
-<div class="credit-actions"><button id="copyCredit" hidden>复制署名</button><span role="status" id="result"></span></div>
-<textarea id="creditText" hidden readonly aria-label="可复制的完整署名"></textarea>
-</section>
-</main>
-<footer><span>独立同人作品，使用 Blender 与 AI 辅助制作，与 Anthropic 无隶属关系。</span><a href="#home">回到人物 ↑</a></footer>
-</div>
+      <div class="downloads">
+        <a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.blend">
+          <svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 10.5 18 3l14 7.5v15L18 33 4 25.5zM4 10.5 18 18l14-7.5M18 18v15M11 7l14 7.4v7.8"/></svg>
+          <span>Blender 工程<small>.blend <i>·</i> 248.5 MB</small></span>
+          <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+        <a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.glb">
+          <svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 15 12-6 15H9L3 15zM18 3l-7 11 7 16 7-16zM3 15l8-1h14l8 1M11 14 9 30m16-16 2 16"/></svg>
+          <span>GLB 模型<small>.glb <i>·</i> 268.6 MB</small></span>
+          <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+        <a class="file" href="https://github.com/478201622/claude-atelier/releases/download/v43/Claude_Atelier_v43.html">
+          <svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="5" width="32" height="23" rx="2"/><path d="m15 11 8 5.5-8 5.5zM11 32h14"/></svg>
+          <span>离线演示<small>.html <i>·</i> 179.7 MB</small></span>
+          <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　·　三维改编 <a href="https://github.com/478201622">夏茵之梦</a></span>
+    <a href="./collection.html#credit">署名与许可 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+  </footer>
 </body>
 </html>

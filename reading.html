@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书页与来信 · Claude Atelier</title>
+<meta name="description" content="在夕照站台、雨夜书房和月下灯庭翻开诗集、拆信，或放映 27 秒互动短片《第十四行》。">
+<meta name="author" content="夏茵之梦">
+<meta name="theme-color" content="#f8f4eb">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="书页与来信 · Claude Atelier">
+<meta property="og:image" content="https://478201622.github.io/claude-atelier/assets/cover.jpg?v=36">
+<link rel="canonical" href="https://478201622.github.io/claude-atelier/reading.html">
+<link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./atelier.css?v=41">
+<link rel="stylesheet" href="./pages.css?v=43">
+<!-- Keep the canvas faces in a stable sheet, independent of layout breakpoints. -->
+<style>
+@font-face{
+  font-family:"Atelier Script";font-style:normal;font-weight:700;font-display:swap;
+  src:url("./assets/type/Tangerine-Bold.ttf") format("truetype")
+}
+@font-face{
+  font-family:"Atelier Text";font-style:italic;font-weight:400 800;font-display:swap;
+  src:url("./assets/type/EBGaramond-Italic.ttf") format("truetype")
+}
+</style>
+<script type="module" src="./viewer.js?v=36"></script>
+</head>
+<body id="home" class="reading">
+<audio id="score" preload="auto" data-track="./assets/fourteenth-line.mp3"></audio>
+<div class="wrap">
+<header class="site-head">
+  <a class="site-name" href="./" aria-label="Claude Atelier 首页"><img src="./assets/sun.svg" width="32" height="32" alt=""><span lang="en">Claude Atelier</span></a>
+  <nav aria-label="站内导航">
+    <a href="./">首页</a>
+    <a href="./collection.html">造型图集</a>
+    <a href="./#models">模型下载</a>
+  </nav>
+</header>
+<main>
+<div class="hero">
+<section id="stage" class="art" aria-label="Claude 娘三维模型">
+<img id="stationFloor" alt="" src="./assets/station-floor.webp" fetchpriority="low" hidden>
+<img id="studyFloor" alt="" src="./assets/study-floor.webp" fetchpriority="low" hidden>
+<img id="moonFloor" alt="" src="./assets/moon-floor.webp" fetchpriority="low" hidden>
+<img id="deskInsert" alt="" src="./assets/insert.webp" hidden>
+<div class="ring"></div>
+<img id="poster" src="./assets/portrait.jpg?v=36" alt="Claude 娘 v36，夕照站台的金色逆光">
+<canvas id="portrait" tabindex="0" title="拖动旋转，滚轮缩放，双击复位当前机位" aria-label="拖动或使用方向键旋转三维模型，滚轮缩放"></canvas>
+<div class="topline">
+<div class="gate-label"><button id="wide" aria-pressed="false" title="切换宽银幕取景，Esc 返回"><svg viewBox="0 0 24 24"><path d="M3 10V5h6m6 0h6v5m0 4v5h-6m-6 0H3v-5"/></svg><span>宽幕</span></button><span class="meta" id="camera">ATELIER &nbsp; / &nbsp; 27</span><button id="wideSet" title="切换布景" hidden>夕照站台</button></div>
+<div class="glass"><button id="lumi" title="切换人物的灯光，保留当前布景"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><span id="lightName">逆光</span></button><button id="fstop" title="点击切换浅景深、柔焦和深景深"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m13 2.6-6.2 10.8m-2.3-7 6 10.5M3.3 16h12.1m-4.5 5.35L17.1 10.5m2.5 6.9L13.8 7M20.4 8H8.6"/></svg><span id="depthName">浅景深</span></button><button id="still" title="保存带布景的高清 PNG"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>剧照</button><button id="snap" title="保存当前视角的透明背景 PNG"><svg viewBox="0 0 24 24"><path d="M3 14v6h18v-6M12 3v12m-5-5 5 5 5-5"/></svg><span id="cutout">透明</span></button><button id="spin" title="自动转动" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 9c-3 .7-5 2-5 4 0 3 4.4 5 10 5s10-2 10-5c0-1.9-2.2-3.6-5-4M5 5l3.6 3.7L5.2 12"/></svg>环看</button><button id="reset" title="复位当前镜头"><svg viewBox="0 0 24 24"><path d="M3 8V3m0 5h5m-5 0A9.3 9.3 0 1 1 3.4 17"/></svg>回正</button></div>
+</div>
+<div class="tools">
+<div class="glass" id="wideActions" hidden><button id="widePlay">暂停</button><button data-gear="book">诗集</button><button data-gear="letter">信封</button><button data-gear="free">空手</button></div>
+<div class="glass" id="angles"><button id="mainShot" data-view="portrait">人像</button><button data-view="full">全身</button><button data-view="bust" class="on">半身</button><button data-view="face">面部</button><button data-view="jewel" title="跟随头部的发饰特写">发饰</button><button data-view="hands">双手</button><button data-view="detail" id="detail" hidden title="跟着动作看细节">近看</button><button data-view="paper" id="readView" hidden>内页</button></div>
+</div>
+<div class="screening" hidden id="screening">
+  <div class="spokenCue" role="status" aria-atomic="true"><span id="spokenEn" lang="en"></span> <span id="spokenZh"></span></div>
+  <div class="reel-head">
+    <p><span id="reelNumber">01 / 03</span><strong id="reelTitle">夕照站台</strong></p>
+    <div><button id="readPoem" aria-haspopup="dialog" hidden>读全诗</button><button id="words" aria-pressed="true" aria-keyshortcuts="C" title="C 显示或隐藏短片字幕，保存剧照时自动隐藏">字幕 开</button><button id="reelSave">保存剧照</button><button id="leave" aria-label="退出放映">退出 <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+  </div>
+  <div class="reel-tail">
+    <button id="reelPlay">暂停</button>
+    <input type="range" id="reelTime" min="0" max="810" step="1" value="0" aria-label="短片放映进度">
+    <output for="reelTime" id="reelCounter">00:00 / 00:27</output>
+    <button id="music" aria-pressed="true" aria-keyshortcuts="M" title="M 切换配乐与纸声"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/><path class="mute" d="M3 2l19 20"/></svg><span>配乐 开</span></button>
+    <button id="reelNext">下一幕 <svg viewBox="0 0 24 24"><path d="M4 5L15 12 4 19ZM19 5v14"/></svg></button>
+  </div>
+</div>
+<dialog id="letterpress" aria-labelledby="poemName">
+  <div class="pages">
+    <article>
+      <div class="imprint"><span id="imprint"></span><span id="place"></span></div>
+      <h2 id="poemName"><span id="leafTitle" lang="en"></span><span id="leafZh"></span></h2>
+      <div id="recto"></div>
+    </article>
+    <article>
+      <div class="imprint"><span>IX &nbsp; — &nbsp; XIV</span>
+        <button id="fold" autofocus aria-label="合上诗稿">合上 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+      </div>
+      <div id="verso"></div>
+      <div class="postscript">
+        <span aria-hidden="true">XIV</span>
+        <p id="lastLine"></p>
+        <div class="byline"><button id="inkProof" aria-pressed="true">对照原稿</button><em lang="en">Claude</em></div>
+      </div>
+    </article>
+  </div>
+</dialog>
+<div id="loading" role="status">正在准备三维预览…</div>
+</section>
+<section class="desk">
+<div class="signature"><h1 lang="en">Claude</h1>
+ <button id="watch" aria-label="放映《第十四行》，27 秒，含原创配乐" title="放映《第十四行》· 原创配乐，按 M 静音，Esc 退出并恢复当前机位"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>放映《第十四行》 <small>27 s</small></button>
+</div>
+<div class="sets" role="group" aria-label="更换布景和光线，保留人物动作">
+ <button data-set="station" aria-pressed="true" class="on"><img src="./assets/station.webp" alt="">夕照站台</button>
+ <button data-set="study" aria-pressed="false"><img src="./assets/study.webp" alt="">雨夜书房</button>
+ <button data-set="moon" aria-pressed="false"><img src="./assets/moon.webp" alt="">月下灯庭</button>
+ <button data-set="studio" aria-pressed="false"><span aria-hidden="true"></span>素色棚拍</button>
+</div>
+<p class="subtitle">拖动旋转 · 右键平移 · 滚轮缩放 · 选动作停帧</p>
+<div class="held" id="gear" aria-label="选择手持物">
+<button data-use="book"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10-2v15q4-1 10 2 6-3 10-2V4q-5-1-10 2v15"/></svg>诗集</button>
+<button class="on" data-use="letter"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7M3 18l7-7m4 0 7 7"/></svg>信封</button>
+<button data-use="free" title="空手与神情预览"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg>空手<span class="more">· 神情</span></button>
+</div>
+<div class="take">
+<div class="progress">
+ <div class="speedPanel"><button id="pause"><svg viewBox="0 0 24 24"><path d="M7 4L18 12L7 20Z" stroke-width="3"/></svg><span id="playText">继续</span></button><button id="speed" title="切换 1 倍、半速和四分之一速度">1×</button></div>
+ <span id="phase"></span><output id="readout" for="timeline"></output>
+</div>
+<input type="range" id="timeline" aria-label="动作时间，拖动即暂停" min="0" max="270" value="21" step="1">
+<div id="cues" aria-label="动作停帧特写"></div>
+<div class="paints">
+<div class="inkRow"><label for="wash">面部平涂</label><input type="range" id="wash" min="0" max="100" value="50" step="1"><output for="wash" id="washValue">50%</output></div>
+<div class="inkRow"><label for="ink">手部平涂</label><input type="range" id="ink" min="0" max="100" value="50" step="1"><output for="ink" id="inkValue">50%</output></div>
+<div class="inkRow" hidden title="布景灯光下，向右柔化发束明暗。0% 可查看原效果。"><label for="comb">发束柔化</label><input type="range" id="comb" min="0" max="100" value="75" step="1"><output for="comb" id="combValue">75%</output></div>
+</div>
+</div>
+<div class="paper">
+<div class="marks"><span class="tag" id="tag">EXPRESSION</span><small id="index">V.36</small></div>
+<div class="copyTitle"><h3 id="heading">神情</h3><button id="readNight" aria-haspopup="dialog" hidden>读全诗</button></div>
+<div id="moods" role="group" aria-label="神情预览" hidden>
+ <button data-mood="still" class="on" aria-pressed="true">平静</button>
+ <button data-mood="pensive" aria-pressed="false">思索</button>
+ <button data-mood="speaking" aria-pressed="false">说话</button>
+ <button data-mood="knowing" aria-pressed="false">会意</button>
+</div>
+<div id="copy" aria-live="polite"><p id="bodyText"></p><em id="sign"></em></div>
+</div>
+<div class="actions"><button class="primary" id="open">拿起诗集</button><button id="back" hidden>合书</button></div>
+<div class="sig"><span id="hint"><kbd>K</kbd> 翻开或继续阅读</span><span><kbd>,</kbd> <kbd>.</kbd> 逐帧</span></div>
+</section>
+</div>
+<noscript>书信互动需要 JavaScript。你也可以浏览图集或观看短片。</noscript>
+</main>
+<footer class="reader-foot">
+  <span>书页与来信　·　V36</span>
+  <div><a href="./collection.html">造型图集</a><a href="./#models">模型下载</a><a href="./collection.html#credit">署名与许可</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -2,9 +2,9 @@
 
 [![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=43)
 
-**[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V43 画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
+**[作品首页](https://478201622.github.io/claude-atelier/)　·　[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V43 画廊](https://478201622.github.io/claude-atelier/gallery/?v=43)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
 
-[放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/?set=studio)
+[放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/reading.html?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/reading.html?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/reading.html?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/reading.html?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/reading.html?set=studio)
 
 ## V43 · 页边来信
 
@@ -50,7 +50,7 @@
 
 ## V36 · 书页与来信及五段动作室
 
-[进入书信演示](https://478201622.github.io/claude-atelier/)　·　[下载 V36 原版工程和离线演示](https://github.com/478201622/claude-atelier/releases/tag/v36)　·　[V27 书信分镜与道具](https://github.com/478201622/claude-atelier/releases/tag/v27)
+[进入书信演示](https://478201622.github.io/claude-atelier/reading.html)　·　[下载 V36 原版工程和离线演示](https://github.com/478201622/claude-atelier/releases/tag/v36)　·　[V27 书信分镜与道具](https://github.com/478201622/claude-atelier/releases/tag/v27)
 
 **[看分层跑动](https://478201622.github.io/claude-atelier/motion.html?take=run&hair=1)　·　[完整人体](https://478201622.github.io/claude-atelier/motion.html?view=body)　·　[侧脸与口型](https://478201622.github.io/claude-atelier/motion.html?view=profile)**
 
@@ -98,6 +98,6 @@
 
 ## 署名
 
-三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
+三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/collection.html#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/) · [V43 gallery](https://478201622.github.io/claude-atelier/gallery/?v=43) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/reading.html?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/reading.html) · [V43 gallery](https://478201622.github.io/claude-atelier/gallery/?v=43) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
