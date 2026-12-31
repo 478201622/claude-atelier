@@ -1915,7 +1915,7 @@ function syncCompare(){
  $('now33').textContent=hair?'分层后发':'V36　微调'
  $('now33').title=hair?'切换到分层后发（C）':'查看调整后的轮廓 (C)'
  pressed($('now33'),on);pressed($('then32'),!on)
- $('ver').textContent=face&&!couture?'V.35':face?'V.36':plate<0?(hair&&!on?'V.42':'V.52'):'V.37'
+ $('ver').textContent=face&&!couture?'V.35':face?'V.36':plate<0?(hair&&!on?'V.42':'V.53'):'V.37'
  if(plate>=0)$('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
  $('poseCaption').textContent=face?'侧脸与口型':'定姿观察'
  $('cueText').textContent=face?'C 对照　　H 切换头发':hair?'L 标色　　H 头发　　C 发型　　V 对比':'L 后发标色　　H 切换头发'
@@ -2060,6 +2060,11 @@ function initialView(){
  else{
    camera(query.get('hair')==='1'?8:(study42?(jewel42?10:skirt42?9:8):0))
    if(matchMedia('(prefers-reduced-motion:reduce)').matches)seek(Math.min(18,meta[index].n-1))
+ }
+ // A repeatable palm-side still. Play and orbit stay available in this lens.
+ if(i===7&&query.get('view')==='palm'){
+   camera(6);yaw=-76;pitch=4;zoom=.184/.246
+   play(false);frame=98;dirty=true;requestAnimationFrame(reveal38)
  }
  if(jewel42&&i<0){play(false);frame=91;dirty=true;requestAnimationFrame(reveal38)}
  if(skirt42&&i<0){play(false);yaw=36;pitch=-3;frame=44;dirty=true;requestAnimationFrame(reveal38)}
@@ -2291,11 +2296,19 @@ const thumbChain52=[
  [70,68,[0.227084339,0.894839585,0.10267847],[-0.363065522,0.233213145,0.093437766],[33,68,169,130]],
  [72,70,[0.227508515,0.875407517,0.103785142],[-0.402434915,0.476076093,0.147053867],[35,71,171,132]]
 ]
-function approvalPose52(P,f){
+// V53 keeps the wrist, knuckles and segment lengths. Start the diagonal
+// at the first metacarpal, then ease into the more upright distal phalanx.
+// Choose one set of turns on the source pose; never stack the corrections.
+const thumbChain53=[
+ [68,42,[0.229836717,0.917902827,0.097953811],[-0.228875185,-0.005962916,-0.192262172],[32,66,166,128]],
+ [70,68,[0.227084339,0.894839585,0.10267847],[-0.227733142,0.329916318,0.395978374],[33,68,169,130]],
+ [72,70,[0.227508515,0.875407517,0.103785142],[-0.283041179,0.578593235,0.330715022],[35,71,171,132]]
+]
+function approvalPose52(P,f,chain){
  if(f<=32||f>=171)return
  const wrist=16*42
  const ease=t=>t<=0?0:t>=1?1:t*t*t*(10+t*(-15+6*t))
- for(const [id,parent,bind,turn,[in0,in1,out1,out0]] of thumbChain52){
+ for(const [id,parent,bind,turn,[in0,in1,out1,out0]] of chain){
    const child=16*id,par=16*parent
    const weight=ease((f-in0)/(in1-in0))*ease((out1-f)/(out1-out0))
    if(weight>0){
@@ -2352,7 +2365,9 @@ function render(size){
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const d44=home40?lab44.slice(clock40):lab44.studio(index,frame)
  const state=home40?homeState40():key(index,frame)
- if(index===7&&plate<0&&!manualCam?.rest&&lab44.version()===52)approvalPose52(state.palette,frame)
+ if(index===7&&plate<0&&!manualCam?.rest&&lab44.version()>=52){
+   approvalPose52(state.palette,frame,lab44.version()===52?thumbChain52:thumbChain53)
+ }
  lab44.present(state,d44)
  const isHair45=(home40||layered||!isFlow()) && !manualCam?.rest && plate<0
  const isHair46=isHair45
@@ -4198,9 +4213,9 @@ function review44(core,book,data){
   const all=q=>[...document.querySelectorAll(q)]
   const vers=all('[data-v44]'),lenses=all('[data-view44]'),paces=all('[data-pace44]'),cuts=all('[data-cut45]')
   const canLive=i=>core.isGait(i)&&plate<0&&!manualCam?.rest
-  const versions=[46,47,48,49,50,51,52]
+  const versions=[46,47,48,49,50,51,52,53]
   let mode48=Number(settings38.get('motion'))
-  if(!versions.includes(mode48))mode48=shoulder51?51:52
+  if(!versions.includes(mode48))mode48=shoulder51?51:53
   let enabled=mode48>=51,lens=shoulder51?7:0,last=null
   const approvalRanges=route40.past.filter(e=>e.i===7).map(e=>({lo:Math.ceil(e.start),hi:Math.floor(e.end)}))
   const sequence=[{lo:2008,hi:3305},{lo:13997,hi:14258},...book.ranges.slice(1),...approvalRanges]
@@ -4214,7 +4229,7 @@ function review44(core,book,data){
     mark($('follow44'),cam===8)
   }
   function compare(on){
-    mode48=versions.includes(on)?on:(on?52:50)
+    mode48=versions.includes(on)?on:(on?53:50)
     enabled=mode48>=51;refresh();dirty=true
   }
   function focus(k){
@@ -4239,7 +4254,7 @@ function review44(core,book,data){
     const original=core.facing(state.palette)
     if(d)core.apply(state,d)
     const lean=core.facing(state.palette)
-    // V51 retains the shoulder adjustment. V52 adds only the cued thumb.
+    // V51 retains the shoulder adjustment. V52 and V53 isolate the cued thumb.
     // The camera, cloth, soundtrack and foot plant stay on the same clock.
     const ok=plate<0&&!manualCam?.rest&&(home40||layered||!isFlow())
     const studio=!home40&&ok&&!hideHair
@@ -4278,11 +4293,11 @@ function review44(core,book,data){
       mark($('follow44'),cam===8)
       const label='V.'+mode48
       if($('ver').textContent!==label)$('ver').textContent=label
-      const val=fast?(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°':(index===7&&enabled?(mode48===52?'赞许手势':'原手势'):enabled?'披肩修复':mode48===50?'耳后长发':mode48===49?'自然垂落':mode48===48?'两侧回摆':mode48===47?'顺层避让':'左右分束')
+      const val=fast?(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°':(index===7&&enabled?(mode48===53?'拇指舒展':mode48===52?'赞许手势':'原手势'):enabled?'披肩修复':mode48===50?'耳后长发':mode48===49?'自然垂落':mode48===48?'两侧回摆':mode48===47?'顺层避让':'左右分束')
       if(val!==gauge.textContent)gauge.textContent=val
     }
     last={enabled,version:mode48,lens,clock:home40?clock40:null,clip:index,frame,playing,playback:speed,pace:live44.pace(),
-        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok&&mode48>=50,shoulder:enabled&&!fitting,approval:index===7&&mode48===52&&plate<0&&!manualCam?.rest}
+        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok&&mode48>=50,shoulder:enabled&&!fitting,approval:index===7&&mode48>=52&&plate<0&&!manualCam?.rest}
   }
   function jump(t,run=true){
     if(!ready)return
@@ -4309,8 +4324,8 @@ function review44(core,book,data){
   addEventListener('keydown',e=>{
     if(!ready||e.repeat||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input,textarea')||$('credits').open)return
     if(e.code==='KeyV'&&last?.hair){
-      if(index===7)compare(mode48===52?51:52)
-      else compare(enabled?50:lens===7?51:52)
+      if(index===7)compare(mode48===53?52:53)
+      else compare(enabled?50:lens===7?51:53)
     }
     if(e.code==='KeyJ')replay()
   })
@@ -5570,12 +5585,12 @@ function bindReview51(){
  }
  $('approve52').onclick=()=>{
    if(!ready||!home40)return
-   lab44.compare(52);lab44.focus(0);lab44.frameAt(approvalFrame52);aimApproval52()
+   lab44.compare(53);lab44.focus(0);lab44.frameAt(approvalFrame52);aimApproval52()
  }
  $('resume51').onclick=()=>{
    if(!ready||!home40)return
    if(guide35)tintHair(false)
-   lab44.compare(52)
+   lab44.compare(53)
    if(index!==7||lab44.angle(clock40)||!held40)lab44.focus(0)
    speed=1;lab44.refresh()
    show(false);play(true);homeUI40();cv.focus({preventScroll:true})

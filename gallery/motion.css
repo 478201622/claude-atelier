@@ -744,12 +744,12 @@ header .about-row .audio43>button:is(:hover,:focus-visible){background:#e7cdb55f
 }
 
 
-#foyer40 #review44{width:min(316px,calc(100% - var(--gutter) * 2))}
+#foyer40 #review44{width:min(342px,calc(100% - var(--gutter) * 2))}
 #foyer40 #review44 .focus44{grid-template-columns:repeat(7,minmax(0,1fr)) 1.4fr}
 #foyer40 #review44 .focus44 button{padding-inline:1px}
 #pace44 .compare44 button[data-v44]{flex:1;min-width:0;padding-inline:1px}
 @media(max-width:760px),(max-height:650px){
-#foyer40 #review44{max-width:280px}
+#foyer40 #review44{max-width:298px}
 #foyer40 #review44 .focus44 button{font-size:11px}
 }
 
