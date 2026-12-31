@@ -64,11 +64,12 @@ dialog button{float:right;font:30px/1 Georgia,serif;padding:6px}
  main{width:min(100%,177.77svh);min-width:0}
 }
 </style>
+<link rel="stylesheet" href="../assets/return.css?v=43">
 </head>
 <body>
 <div class="page">
 <header>
-<a class="lockup" href="../"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="-18 -18 36 36" aria-hidden="true"><g id="ray"><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(30)"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(60)"/></g><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/><circle r="2" fill="currentColor"/></svg><span lang="en">Claude Atelier</span></a>
+<a class="to-home lockup" href="../" aria-label="返回首页" title="返回首页"><b class="return-label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>首页</b><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="-18 -18 36 36" aria-hidden="true"><g id="ray"><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(30)"/><path d="M0 -3 Q -5 -10 0 -16 Q5 -10 0 -3" transform="rotate(60)"/></g><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/><circle r="2" fill="currentColor"/></svg><span lang="en">Claude Atelier</span></a>
 <nav aria-label="本站"><button id="about" aria-haspopup="dialog">关于作品</button><a href="../gallery/?v=43">进入画廊 <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main>
@@ -96,6 +97,22 @@ dialog button{float:right;font:30px/1 Georgia,serif;padding:6px}
 </dialog>
 <script>
 const video=document.querySelector('#film'),screenButton=document.querySelector('#screen'),dialog=document.querySelector('#info')
+// In a short landscape viewport the film fills the page. Keep the link off the picture while it plays.
+const compact=matchMedia('(max-height:540px) and (orientation:landscape)')
+const mast=document.querySelector('header')
+let idle
+function revealHeader(){
+  clearTimeout(idle)
+  mast.classList.remove('idle')
+  if(compact.matches && !video.paused && !video.ended){
+    idle=setTimeout(()=>mast.classList.add('idle'),2200)
+  }
+}
+for(const name of ['playing','pause','ended','error']) video.addEventListener(name,revealHeader)
+for(const name of ['pointermove','pointerdown']) document.addEventListener(name,()=>{
+  if(compact.matches && !video.paused) revealHeader()
+},{passive:true})
+compact.addEventListener('change',revealHeader)
 let resume=false
 function cover(replay){
   video.controls=false

@@ -29,7 +29,7 @@
     followBookmark()
   </script>
   <link rel="preload" href="./assets/type/Tangerine-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./home.css?v=43">
+  <link rel="stylesheet" href="./home.css?v=43.1">
 </head>
 <body id="home">
   <header class="mast wrap">
@@ -43,7 +43,9 @@
   </header>
   <main>
     <section class="cover" aria-labelledby="title">
-      <img class="still" src="./film/sunset-v43.jpg" fetchpriority="high" width="1920" height="1080" alt="夕照中，Claude 抬手望向掠过站台的星光">
+      <div class="covers">
+        <img class="still" src="./film/sunset-v43.jpg" fetchpriority="high" width="1920" height="1080" alt="夕照中，Claude 抬手望向掠过站台的星光">
+      </div>
       <div class="wrap">
         <div class="headline">
           <p class="script" lang="en">Marginalia</p>
@@ -53,6 +55,16 @@
             <a class="film" href="./film/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="m13 10.5 8 5.5-8 5.5z" fill="currentColor"/></svg>观看短片 <time datetime="PT41S">00:41</time></a>
           </div>
         </div>
+      </div>
+      <div class="reel" role="group" aria-label="封面轮播" hidden>
+        <button type="button" class="rotate" aria-label="暂停轮播">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5.5 3v10m5-10v10"/><path class="resume" d="M4 2.5v11L13 8Z"/></svg>
+        </button>
+        <button type="button" aria-label="夕照站台" aria-current="true"></button>
+        <button type="button" aria-label="书房金钟" data-src="./assets/library-v43.webp" data-alt="书房窗前，Claude 托起金色的花钟"></button>
+        <button type="button" aria-label="月下接星" data-src="./assets/sakura-v43.webp" data-alt="月下的樱花树旁，一点星光落向伸出的手"></button>
+        <button type="button" aria-label="花窗侧影" data-src="./assets/window-v43.webp" data-alt="花窗洒下暖光，Claude 侧头倾听"></button>
+        <button type="button" aria-label="星图来信" data-src="./assets/letter-v43.webp" data-alt="星图下，Claude 递出一封带着火漆印的信"></button>
       </div>
     </section>
     <section id="models" class="wrap" aria-labelledby="models-title">
@@ -83,5 +95,99 @@
     <span>原案 <a href="https://www.bilibili.com/opus/1233069202138464289">ZipZipPipe</a>　·　三维改编 <a href="https://github.com/478201622">夏茵之梦</a></span>
     <a href="./collection.html#credit">署名与许可 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
   </footer>
+  <script>
+    (() => {
+      const reel = document.querySelector('.reel')
+      const covers = document.querySelector('.covers')
+      const toggle = reel.querySelector('.rotate')
+      const picks = [...reel.querySelectorAll('button:not(.rotate)')]
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+      const cache = [covers.querySelector('img')]
+      let paused = reduce.matches || !!navigator.connection?.saveData
+      let active = 0, ticket = 0, advance, preload, transition
+
+      // Only the first poster is fetched on entry. Decode the next still before exchanging layers.
+      function prepare(i) {
+        if (cache[i]) return cache[i]
+        const image = new Image(1920, 1080)
+        image.alt = picks[i].dataset.alt
+        image.className = 'still'
+        image.dataset.slide = i
+        image.fetchPriority = 'low'
+        image.src = picks[i].dataset.src
+        cache[i] = image
+        return image
+      }
+      function schedule() {
+        clearTimeout(advance)
+        clearTimeout(preload)
+        if (paused || document.hidden) return
+        let i = (active + 1) % picks.length
+        while (i !== active && picks[i].hidden) i = (i + 1) % picks.length
+        if (i === active) {
+          reel.hidden = true
+          return
+        }
+        preload = setTimeout(() => prepare(i), 3000)
+        advance = setTimeout(() => show(i), 6500)
+      }
+      async function show(i) {
+        const id = ++ticket
+        const image = prepare(i)
+        try {
+          await image.decode()
+        } catch {
+          if (id !== ticket) return
+          picks[i].hidden = true
+          schedule()
+          return
+        }
+        if (id !== ticket || document.hidden) return
+        if (i !== active) {
+          transition?.cancel()
+          const previous = cache[active]
+          previous.setAttribute('aria-hidden', 'true')
+          image.removeAttribute('aria-hidden')
+          covers.replaceChildren(previous, image)
+          picks[active].removeAttribute('aria-current')
+          picks[i].setAttribute('aria-current', 'true')
+          active = i
+          if (reduce.matches || !image.animate) previous.remove()
+          else {
+            // Leave the old frame opaque underneath to avoid a dip to black.
+            const fade = image.animate([{opacity:0},{opacity:1}], {
+              duration: paused ? 380 : 1150, easing: 'ease-in-out'
+            })
+            transition = fade
+            fade.onfinish = () => {
+              if (transition === fade) {
+                previous.remove()
+                transition = null
+              }
+            }
+          }
+        }
+        schedule()
+      }
+      function setPaused(value) {
+        ++ticket
+        paused = value
+        reel.classList.toggle('paused', paused)
+        toggle.title = paused ? '继续轮播' : '暂停轮播'
+        toggle.setAttribute('aria-label', toggle.title)
+        schedule()
+      }
+
+      picks.forEach((button, i) => {
+        button.title = button.getAttribute('aria-label')
+        button.addEventListener('click', () => { setPaused(true); show(i) })
+      })
+      toggle.addEventListener('click', () => setPaused(!paused))
+      document.addEventListener('visibilitychange', () => { ++ticket; schedule() })
+      reduce.addEventListener('change', () => { if (reduce.matches) setPaused(true) })
+      reel.hidden = false
+      setPaused(paused)
+    })()
+  </script>
 </body>
 </html>

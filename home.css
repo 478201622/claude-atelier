@@ -47,11 +47,12 @@ main{display:grid;grid-template-rows:minmax(358px,1fr) auto;min-width:0}
 
 /* The poster is also the first frame of the film. Keep Claude's eyes and hand in frame. */
 .cover{display:grid;position:relative;isolation:isolate;overflow:hidden;background:#442931;color:#fff6e4}
-.still,.cover::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.still{object-fit:cover;object-position:43% 23%}
+.covers,.cover::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.covers{z-index:-2}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 23%}
 .cover::after{
   content:"";
-  background:linear-gradient(90deg,rgba(28,13,24,.79),rgba(47,18,29,.57) 25%,rgba(52,25,30,.07) 56%,transparent 70%);
+  background:linear-gradient(90deg,rgba(28,13,24,.79),rgba(46,21,26,.64) 33%,rgba(52,25,30,.06) 58%,transparent 70%);
 }
 .cover .wrap{display:flex;align-items:center;padding:36px 0}
 .headline{margin-left:4%;width:max-content}
@@ -153,6 +154,10 @@ footer>a{white-space:nowrap}
   nav a{padding-block:11px}
   main{grid-template-rows:minmax(336px,1fr) auto}
   .still{object-position:69% 24%}
+  .still[data-slide="1"]{object-position:81% 24%}
+  .still[data-slide="2"]{object-position:67% 24%}
+  .still[data-slide="3"]{object-position:74% 24%}
+  .still[data-slide="4"]{object-position:71% 24%}
   .cover::after{background:linear-gradient(180deg,transparent 27%,#2d131828 41%,#28111cca 77%,#200e19ee)}
   .cover .wrap{align-items:flex-end;justify-content:center;padding:22px 0 26px}
   .headline{margin:0}
@@ -206,4 +211,71 @@ footer>a{white-space:nowrap}
   .script,h1,time{color:CanvasText}
   .still{display:none}
   .enter,.film{border:1px solid LinkText}
+}
+
+/* Keep the frame controls clear of the title and the character. */
+.reel{
+  position:absolute;
+  right:max(5.5%,calc(50% - 790px));
+  bottom:clamp(12px,2.5svh,32px);
+  display:flex;
+  align-items:center;
+  color:#fff5df;
+  filter:drop-shadow(0 1px 3px #240d12a6);
+}
+.reel[hidden],.reel button[hidden]{display:none}
+.reel button{
+  color:inherit;
+  background:none;
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:38px;
+  cursor:pointer;
+  border:none;
+  padding:0;
+  touch-action:manipulation;
+}
+.reel button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:3px}
+.reel button:not(.rotate)::after{
+  content:"";
+  width:22px;
+  height:2px;
+  background:currentColor;
+  opacity:.46;
+}
+.reel button[aria-current]::after{opacity:1;background:#ffe0ab;height:3px}
+.reel .rotate{margin-right:5px}
+.rotate svg{width:16px;height:16px;stroke-width:2}
+.rotate .resume{display:none;fill:currentColor;stroke:none}
+.reel.paused .resume{display:block}
+.reel.paused .pause{display:none}
+@media(hover:hover) and (pointer:fine){
+  .reel button:hover::after{opacity:1}
+  .rotate:hover{color:#ffdda8}
+}
+@media(max-aspect-ratio:4/5) and (min-width:631px) and (max-width:1120px){
+  .cover .wrap{justify-content:center;align-items:flex-end;text-align:center;padding-bottom:5svh}
+  .headline{margin:0}
+  .script{justify-content:center;gap:14px}
+  .script::before,.script::after{content:"";height:1px;width:36px;background:currentColor;opacity:.74}
+  .cover::after{background:linear-gradient(180deg,transparent 38%,#28111c77 59%,#200e19ed)}
+  .still{object-position:72% 24%}
+  .still[data-slide="1"]{object-position:85% 24%}
+  .still[data-slide="2"]{object-position:68% 24%}
+  .still[data-slide="3"]{object-position:78% 24%}
+  .still[data-slide="4"]{object-position:72% 24%}
+}
+@media(max-width:630px), (max-aspect-ratio:4/5) and (max-width:1120px){
+  .covers::after{content:"";position:absolute;inset:0;background:linear-gradient(#170e1845,transparent 16%)}
+  .reel{right:4%;top:5px;bottom:auto}
+  .reel button{width:26px;height:40px}
+  .reel button:not(.rotate)::after{width:18px}
+  .reel .rotate{margin-right:2px}
+}
+@media(max-width:630px) and (max-height:670px){
+  .headline .script{display:none}
+}
+@media(min-aspect-ratio:23/10){
+  .still[data-slide="4"]{object-position:43% 24%}
 }
