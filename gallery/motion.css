@@ -744,12 +744,12 @@ header .about-row .audio43>button:is(:hover,:focus-visible){background:#e7cdb55f
 }
 
 
-#foyer40 #review44{width:min(290px,calc(100% - var(--gutter) * 2))}
+#foyer40 #review44{width:min(316px,calc(100% - var(--gutter) * 2))}
 #foyer40 #review44 .focus44{grid-template-columns:repeat(7,minmax(0,1fr)) 1.4fr}
 #foyer40 #review44 .focus44 button{padding-inline:1px}
 #pace44 .compare44 button[data-v44]{flex:1;min-width:0;padding-inline:1px}
 @media(max-width:760px),(max-height:650px){
-#foyer40 #review44{max-width:253px}
+#foyer40 #review44{max-width:280px}
 #foyer40 #review44 .focus44 button{font-size:11px}
 }
 
@@ -757,7 +757,7 @@ header .about-row .audio43>button:is(:hover,:focus-visible){background:#e7cdb55f
 #foyer40 #compare51[aria-expanded=true]{color:var(--copper)}
 #foyer40 .shots51{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffdfc52b;padding-bottom:3px}
 #foyer40 #review44 .shots51 button{font-size:12px;padding:3px 4px}
-#foyer40 #review44 #fit51{color:#ffdeb1}
+#foyer40 #review44 :is(#fit51,#approve52){color:#ffdeb1}
 @media(max-width:860px){
  #foyer40 #compare51 span{display:none}
  #foyer40 #compare51{padding-inline:4px}

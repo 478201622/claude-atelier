@@ -23,6 +23,8 @@ const captions38=[["走跑","Ajian · 09","自然交替摆臂，留意后脚跟�
 const settings38=new URLSearchParams(location.search)
 const shoulderFrame51=153.25339491129878
 const shoulder51=settings38.get('shoulder')==='1'
+const approval52=!shoulder51&&settings38.get('approval')==='1'
+const reviewShot52=shoulder51||approval52
 const galleries=['studio','atelier','folio','nocturne','study','station','moon'], lights=['auto','soft','sun','dusk','moon']
 const lightLabels=['随景','柔光','暖窗','霞光','月光']
 const galleryLabels=['素色影棚','花窗画室','暮色书页','星图之夜','雨夜书房','夕照站台','月下灯庭']
@@ -1913,7 +1915,7 @@ function syncCompare(){
  $('now33').textContent=hair?'分层后发':'V36　微调'
  $('now33').title=hair?'切换到分层后发（C）':'查看调整后的轮廓 (C)'
  pressed($('now33'),on);pressed($('then32'),!on)
- $('ver').textContent=face&&!couture?'V.35':face?'V.36':plate<0?(hair&&!on?'V.42':'V.51'):'V.37'
+ $('ver').textContent=face&&!couture?'V.35':face?'V.36':plate<0?(hair&&!on?'V.42':'V.52'):'V.37'
  if(plate>=0)$('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
  $('poseCaption').textContent=face?'侧脸与口型':'定姿观察'
  $('cueText').textContent=face?'C 对照　　H 切换头发':hair?'L 标色　　H 头发　　C 发型　　V 对比':'L 后发标色　　H 切换头发'
@@ -2281,6 +2283,45 @@ function view(state,w,h){
  }
  return {VP,eye,u,v,d,span,lens:[1/(sx*distance),1/(sy*distance)]}
 }
+// 08 · Aye. Each row describes a left thumb joint, its parent, the bind
+// pivot (metres), the wrist-space rotation vector (radians) and its ramps.
+// The three independent ramps let the tip follow the base into the pose.
+const thumbChain52=[
+ [68,42,[0.229836717,0.917902827,0.097953811],[-0.004783817,-0.012986787,0.223767803],[32,66,166,128]],
+ [70,68,[0.227084339,0.894839585,0.10267847],[-0.363065522,0.233213145,0.093437766],[33,68,169,130]],
+ [72,70,[0.227508515,0.875407517,0.103785142],[-0.402434915,0.476076093,0.147053867],[35,71,171,132]]
+]
+function approvalPose52(P,f){
+ if(f<=32||f>=171)return
+ const wrist=16*42
+ const ease=t=>t<=0?0:t>=1?1:t*t*t*(10+t*(-15+6*t))
+ for(const [id,parent,bind,turn,[in0,in1,out1,out0]] of thumbChain52){
+   const child=16*id,par=16*parent
+   const weight=ease((f-in0)/(in1-in0))*ease((out1-f)/(out1-out0))
+   if(weight>0){
+     // Rotate with the wrist, independent of the viewer's orbit and zoom.
+     const [x,y,z]=turn
+     let a=P[wrist]*x+P[wrist+4]*y+P[wrist+8]*z
+     let b=P[wrist+1]*x+P[wrist+5]*y+P[wrist+9]*z
+     let c=P[wrist+2]*x+P[wrist+6]*y+P[wrist+10]*z
+     const len=Math.hypot(a,b,c),sn=sin(len*weight),cs=cos(len*weight)
+     a/=len;b/=len;c/=len
+     for(let o=child;o<child+12;o+=4){
+       const u=P[o],v=P[o+1],w=P[o+2],k=(a*u+b*v+c*w)*(1-cs)
+       P[o]=cs*u+sn*(b*w-c*v)+a*k
+       P[o+1]=cs*v+sn*(c*u-a*w)+b*k
+       P[o+2]=cs*w+sn*(a*v-b*u)+c*k
+     }
+   }
+   // Deformation matrices are absolute. Join each phalanx to the corrected
+   // parent at their shared pivot, even before its own rotation has begun.
+   for(let k=0;k<3;k++){
+     const p=par+k,q=child+k
+     P[q+12]=P[p+12]+(P[p]-P[q])*bind[0]+(P[p+4]-P[q+4])*bind[1]+(P[p+8]-P[q+8])*bind[2]
+   }
+ }
+}
+
 function react43(state){
   const f=frame,key=state.values
   const pulse=(at,d)=>Math.exp(-(((f-at)/d)**2)),weight=weight40()
@@ -2311,6 +2352,7 @@ function render(size){
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const d44=home40?lab44.slice(clock40):lab44.studio(index,frame)
  const state=home40?homeState40():key(index,frame)
+ if(index===7&&plate<0&&!manualCam?.rest&&lab44.version()===52)approvalPose52(state.palette,frame)
  lab44.present(state,d44)
  const isHair45=(home40||layered||!isFlow()) && !manualCam?.rest && plate<0
  const isHair46=isHair45
@@ -2352,7 +2394,7 @@ function render(size){
  g.viewport(0,0,512,512);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)
  actor.edition37(!local37()||revised37,local37()&&stud37())
  actor.cloth42(index,frame,home40?show40:null,!!manualCam?.rest,home40?0:(manualCam?.cut42??mode42))
- actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),!manualCam?.rest&&[1,2,4].includes(index),cast38,lab44.version()===51)
+ actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),!manualCam?.rest&&[1,2,4].includes(index),cast38,lab44.version()>=51)
  g.bindFramebuffer(g.FRAMEBUFFER,null)
  g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
  g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,shadow);g.generateMipmap(g.TEXTURE_2D)
@@ -2436,6 +2478,8 @@ function camera(i){
 }
 let playRevision=0;function play(v){playRevision++;
  if(!v)sound43.quiet()
+ // The pause at the approval bookmark must not consume the orbit's ease-out.
+ if(v&&!playing&&home40&&index===7&&held40)held40=Math.max(held40,performance.now()-2400)
  if(v)live()
  playing=v;prev=0;dirty=true
  $('play').innerHTML='<svg viewBox="0 0 20 20" fill="currentColor">'+(v?'<path d="M4 3h4v14H4zM12 3h4v14h-4z"/>':'<path d="M5 2v16l13-8z"/>')+'</svg>'
@@ -2945,6 +2989,8 @@ function rigBridge40(){
 
 // The same 3D camera is used for playback, drag, pause, PNGs and review.
 const route40=compose40(),blend40=rigBridge40()
+const cue52=route40.past.find(e=>e.i===7)
+const approvalFrame52=cue52.start+(89-cue52.a)/cue52.rate
 let home40=false,show40=null,clock40=0,air40=0
 let held40=false,user40=[0,0,0,0,0],touch40=null,quiet40=false
 const pref40='atelier.drift.v46',cast40=[1,2,3,4,2,3,4]
@@ -3102,7 +3148,7 @@ const mark40={chapter:-1,scene:-1,take:-1,playing:null,stamp:0}
 const chapters40=route40.books.map(b=>route40.halls.filter(h=>h.version===b.version))
 let suspension40=null,return40=true,previous40=null
 function save40(){
- if(!show40||shoulder51||!$('review44').hidden)return
+ if(!show40||reviewShot52||!$('review44').hidden)return
  try{localStorage.setItem(pref40,JSON.stringify({at:clock40,air:air40,near:near38}))}catch{}
 }
 function saved40(){
@@ -3174,14 +3220,15 @@ function enter40(first=false){
  document.body.classList.add('home40')
  $('controls40').append($('marginTools'),$('line39'))
  if(first){
-   const preset=!shoulder51&&!settings38.has('tour')&&Number.isFinite(data.at)
-   clock40=shoulder51?shoulderFrame51:preset?data.at:safe38.matches?route40.past[0].anchor:49
+   const preset=!reviewShot52&&!settings38.has('tour')&&Number.isFinite(data.at)
+   clock40=shoulder51?shoulderFrame51:approval52?approvalFrame52:preset?data.at:safe38.matches?route40.past[0].anchor:49
    air40=preset&&Number.isFinite(data.air)?data.air:clock40/60
    if(!settings38.has('fg')&&typeof data.near==='boolean')foreground38(data.near,true)
  }
  mark40.scene=mark40.playing=mark40.take=null
  setClock40(clock40);syncNear38(true)
- play(first?(!shoulder51||settings38.has('autoplay'))&&!safe38.matches:return40&&!safe38.matches)
+ if(first&&approval52)aimApproval52()
+ play(first?(!reviewShot52||settings38.has('autoplay'))&&!safe38.matches:return40&&!safe38.matches)
  syncHome40()
  if(!first)cv.focus({preventScroll:true})
 }
@@ -3328,7 +3375,7 @@ function installHome40(){
  addEventListener('pagehide',()=>{if(home40)save40()})
  document.addEventListener('visibilitychange',()=>{prev=0;if(home40&&document.hidden)save40()})
  safe38.addEventListener('change',watchMotion40)
- if(shoulder51||settings38.get('tour')==='1'||!study42&&!['studio','take','view','body','hair','layers','room','light'].some(k=>settings38.has(k)))enter40(true)
+ if(reviewShot52||settings38.get('tour')==='1'||!study42&&!['studio','take','view','body','hair','layers','room','light'].some(k=>settings38.has(k)))enter40(true)
  else document.body.classList.remove('home40')
 }
 function overview40(){
@@ -4151,10 +4198,12 @@ function review44(core,book,data){
   const all=q=>[...document.querySelectorAll(q)]
   const vers=all('[data-v44]'),lenses=all('[data-view44]'),paces=all('[data-pace44]'),cuts=all('[data-cut45]')
   const canLive=i=>core.isGait(i)&&plate<0&&!manualCam?.rest
+  const versions=[46,47,48,49,50,51,52]
   let mode48=Number(settings38.get('motion'))
-  if(![46,47,48,49,50,51].includes(mode48))mode48=51
-  let enabled=mode48===51,lens=shoulder51?7:0,last=null
-  const sequence=[{lo:2008,hi:3305},{lo:13997,hi:14258},...book.ranges.slice(1)]
+  if(!versions.includes(mode48))mode48=shoulder51?51:52
+  let enabled=mode48>=51,lens=shoulder51?7:0,last=null
+  const approvalRanges=route40.past.filter(e=>e.i===7).map(e=>({lo:Math.ceil(e.start),hi:Math.floor(e.end)}))
+  const sequence=[{lo:2008,hi:3305},{lo:13997,hi:14258},...book.ranges.slice(1),...approvalRanges]
   let homeLane=null,previous=null,prevPick=-1
   const mark=(el,on)=>{if(el.getAttribute('aria-pressed')!==String(on))pressed(el,on)}
   function refresh(){
@@ -4165,8 +4214,8 @@ function review44(core,book,data){
     mark($('follow44'),cam===8)
   }
   function compare(on){
-    mode48=[46,47,48,49,50,51].includes(on)?on:(on?51:50)
-    enabled=mode48===51;refresh();dirty=true
+    mode48=versions.includes(on)?on:(on?52:50)
+    enabled=mode48>=51;refresh();dirty=true
   }
   function focus(k){
     lens=range(k|0,0,7)
@@ -4190,8 +4239,8 @@ function review44(core,book,data){
     const original=core.facing(state.palette)
     if(d)core.apply(state,d)
     const lean=core.facing(state.palette)
-    // V50 and V51 use identical rear guides. The clock, pose, knees,
-    // camera, cloth, soundtrack and foot plant are the same on both sides.
+    // V51 retains the shoulder adjustment. V52 adds only the cued thumb.
+    // The camera, cloth, soundtrack and foot plant stay on the same clock.
     const ok=plate<0&&!manualCam?.rest&&(home40||layered||!isFlow())
     const studio=!home40&&ok&&!hideHair
     const fast=!home40&&!!d
@@ -4221,7 +4270,7 @@ function review44(core,book,data){
       $('program38').classList.toggle('gait44',studio)
       $('program38').classList.toggle('words45',studio&&!fast)
       $('pace44').setAttribute('aria-label',fast?'实时步速与模型版本':'模型版本')
-      gauge.title=fast?'估计移速与躯干前倾角':'按 V 在同一姿势对照披肩'
+      gauge.title=fast?'估计移速与躯干前倾角':'按 V 对照当前动作，点头赞许可切换拇指姿势'
       $('paceChoices45').hidden=!fast
       $('paceTitle45').textContent=fast?'步速':'版本'
     }
@@ -4229,11 +4278,11 @@ function review44(core,book,data){
       mark($('follow44'),cam===8)
       const label='V.'+mode48
       if($('ver').textContent!==label)$('ver').textContent=label
-      const val=fast?(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°':(enabled?'披肩修复':mode48===50?'耳后长发':mode48===49?'自然垂落':mode48===48?'两侧回摆':mode48===47?'顺层避让':'左右分束')
+      const val=fast?(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°':(index===7&&enabled?(mode48===52?'赞许手势':'原手势'):enabled?'披肩修复':mode48===50?'耳后长发':mode48===49?'自然垂落':mode48===48?'两侧回摆':mode48===47?'顺层避让':'左右分束')
       if(val!==gauge.textContent)gauge.textContent=val
     }
     last={enabled,version:mode48,lens,clock:home40?clock40:null,clip:index,frame,playing,playback:speed,pace:live44.pace(),
-        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok&&mode48>=50,shoulder:enabled&&!fitting}
+        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok&&mode48>=50,shoulder:enabled&&!fitting,approval:index===7&&mode48===52&&plate<0&&!manualCam?.rest}
   }
   function jump(t,run=true){
     if(!ready)return
@@ -4259,7 +4308,10 @@ function review44(core,book,data){
   track.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();play(!playing);homeUI40()}}
   addEventListener('keydown',e=>{
     if(!ready||e.repeat||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input,textarea')||$('credits').open)return
-    if(e.code==='KeyV'&&last?.hair)compare(!enabled)
+    if(e.code==='KeyV'&&last?.hair){
+      if(index===7)compare(mode48===52?51:52)
+      else compare(enabled?50:lens===7?51:52)
+    }
     if(e.code==='KeyJ')replay()
   })
   function drop(){live44.drop(true);refresh()}
@@ -5488,22 +5540,44 @@ function initMotion51(motion51){
 }
 
 // The cinematic tour is the default. The comparison link opens a paused, repeatable shot.
+// This bookmark is an ordinary orbit on the existing shot. It does not
+// change the cinematography when playing from the gallery or the studio.
+function aimApproval52(){
+ const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight)
+ const shot=composition40(w,h)
+ // Leave the model clear of the comparison tools on compact screens.
+ const span=Math.max(.912,.57*h/w)
+ const panel=$('review44').getBoundingClientRect()
+ const narrow=w<640||w/h<.8
+ user40[0]=23.397-yaw
+ user40[1]=1.975-pitch
+ user40[2]=Math.log(range(span/shot.size,.336,1.4))
+ user40[3]=narrow?-.086/span:range((w*.5-panel.right-24)/h-.231,-.265,0)
+ user40[4]=narrow?range((panel.bottom+15)/h+.38/span-.5,0,.29):0
+ setClock40(clock40);touchEnd40()
+}
 function bindReview51(){
  const toggle=$('compare51'),panel=$('review44')
  const show=open=>{
    panel.hidden=!open
    toggle.setAttribute('aria-expanded',String(open))
  }
- show(shoulder51)
+ show(reviewShot52)
  toggle.onclick=()=>show(panel.hidden)
  $('fit51').onclick=()=>{
    if(!ready||!home40)return
    lab44.compare(51);lab44.focus(7);lab44.frameAt(shoulderFrame51)
  }
+ $('approve52').onclick=()=>{
+   if(!ready||!home40)return
+   lab44.compare(52);lab44.focus(0);lab44.frameAt(approvalFrame52);aimApproval52()
+ }
  $('resume51').onclick=()=>{
    if(!ready||!home40)return
    if(guide35)tintHair(false)
-   lab44.compare(51);lab44.focus(0);speed=1;lab44.refresh()
+   lab44.compare(52)
+   if(index!==7||lab44.angle(clock40)||!held40)lab44.focus(0)
+   speed=1;lab44.refresh()
    show(false);play(true);homeUI40();cv.focus({preventScroll:true})
  }
 }
