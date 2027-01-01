@@ -34,15 +34,9 @@ const poses=[
  ['花扣',.202,0,[0,1.198,.084]],['缎带',.452,14,[.087,.876,.154]],['裙绣',.336,14,[.105,.442,.223]],
  ['长发正面',1.175,0,[0,1.187,-.059]],['长发侧面',1.175,-90,[0,1.187,-.059]],['长发背面',1.175,180,[0,1.187,-.059]]
 ]
-const sourceLane=[111,113,115,117,119,121,135,137,139,141,143,145]
-let guide35=false
-function tintHair(on){
-  guide35=!!on;pressed($('tint35'),guide35);$('colors35').hidden=!guide35||hideHair;dirty=true
-}
-$('tint35').onclick=()=>tintHair(!guide35)
 let fitting=false,hideHair=false
 function showLayers(body=fitting,hide=hideHair,jump=false){
-  fitting=!!body;hideHair=!!hide;tintHair(guide35&&!hideHair);$('study35').hidden=hideHair;syncCompare()
+  fitting=!!body;hideHair=!!hide;syncPose()
   pressed($('dress34'),!fitting);pressed($('body34'),fitting);pressed($('bare34'),hideHair)
   $('bare34').textContent=hideHair?'显示头发':'隐去头发'
   $('fitnote').hidden=!fitting
@@ -56,7 +50,7 @@ function showLayers(body=fitting,hide=hideHair,jump=false){
 $('dress34').onclick=()=>showLayers(false,hideHair,true)
 $('body34').onclick=()=>showLayers(true,hideHair,true)
 $('bare34').onclick=()=>showLayers(fitting,!hideHair)
-let plate=-1,remember=33,couture=true,sweep33=0
+let plate=-1,remember=33,sweep33=0
 function moveKey(deg){
   sweep33=range(deg,-105,105)
   $('sweep').value=sweep33
@@ -70,41 +64,20 @@ $('sweep').ondblclick=()=>moveKey(0)
 $('sweep').addEventListener('keydown',e=>{if(e.code.startsWith('Arrow'))e.stopPropagation()})
 moveKey(0)
 // Camera comparisons depend on the subject in frame, not on a second model.
-// `layered` is independent from the selected facial profile.
-let layered=true
 const isFace=()=>plate>=21&&plate<=26
-const isFlow=()=>plate<0&&[1,2,4].includes(index)&&!hideHair
-function syncCompare(){
- const hair=isFlow(),face=isFace(),on=hair?layered:couture
- $('editions').hidden=!(face||hair)
- $('editions').setAttribute('aria-label',hair?'对照后发运动':'对照鼻唇轮廓')
- $('then32').textContent=hair?'同步运动':'V35　原版'
- $('then32').title=hair?'各层沿用同一组原始发束轨迹 (C)':'查看原来的唇部轮廓 (C)'
- $('now33').textContent=hair?'分层运动':'V36　微调'
- $('now33').title=hair?'内层、中层、表层、细丝分别起落 (C)':'查看调整后的轮廓 (C)'
- pressed($('now33'),on);pressed($('then32'),!on)
- $('ver').textContent=face&&!couture?'V.35':'V.36'
- if(plate>=0)$('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
- $('poseCaption').textContent=face?'侧脸与口型':'定姿观察'
- $('cueText').textContent=face?'C 对照　　H 隐去头发':'L 分层标色　　H 隐去头发'
+function syncPose(){
+ if(plate>=0)$('count').textContent=poses[plate][0]
+ $('poseCaption').textContent=isFace()?'侧脸与口型':'定姿观察'
+ $('cueText').textContent=hideHair?'H 显示头发':'H 隐去头发'
  dirty=true
 }
-function tailor(on){couture=!!on;syncCompare()}
-function compare(on){
- if(isFlow()){layered=!!on;syncCompare()}
- else if(isFace())tailor(on)
-}
-$('now33').onclick=()=>compare(true)
-$('then32').onclick=()=>compare(false)
 
 document.addEventListener('keydown',e=>{
   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||$('credits').open)return
-  if(e.code==='KeyL'){if(hideHair)showLayers(fitting,false);tintHair(!guide35);e.preventDefault()}
   if(e.code==='KeyB'){showLayers(!fitting,hideHair,true);e.preventDefault()}
   if(e.code==='KeyH'){showLayers(fitting,!hideHair);e.preventDefault()}
-  if(e.code==='KeyC'){compare(isFlow()?!layered:!couture);e.preventDefault()}
 })
-tailor(true)
+syncPose()
 // All views use the same existing shape keys as the rig. Crossfades are silent.
 const mouth36=[
  ['闭唇',{}],['微笑',{LipSmile:.62}],['抿唇',{Press:.82}],['张口',{MouthOpen:.68}],['连读',{}],
@@ -153,19 +126,17 @@ function referenceLabel(){
  document.body.classList.toggle('still',still)
  document.body.classList.toggle('portrait36',isFace())
  ;[...$('angles36').children].forEach((b,i)=>pressed(b,plate===21+i))
- if(isFace()&&guide35)tintHair(false)
  $('toggle').textContent=still?'返回动作':'查看细节'
  pressed($('toggle'),still)
  ;[...$('parts').children].forEach((b,i)=>pressed(b,plate===(i>=21?i+6:i)))
  ;[...$('inspect36').children].forEach(b=>pressed(b,+b.dataset.id===plate||(+b.dataset.id===21&&isFace())))
- syncCompare()
+ syncPose()
  ;[...$('clips').children].forEach((b,i)=>pressed(b,!still&&index===i))
  $('slate').textContent='TAKE 0'+(index+1)
  $('locale').textContent=still?poses[plate][0]:name[index]
 }
 function costume(i){
  play(false);plate=remember=i
- if(!isFace())couture=true
  if(i<6||i>=18&&i<21||i>=33)showLayers(fitting,false)
  if(i>=9&&i<12)showLayers(true)
  if(i>=12&&i<15||i>=27&&i<33)showLayers(false)
@@ -177,7 +148,7 @@ function costume(i){
 }
 function live(){
  if(plate<0)return
- plate=-1;couture=true;referenceLabel();camera(0)
+ plate=-1;referenceLabel();camera(0)
 }
 function gallery(){
  panel36()
@@ -200,8 +171,7 @@ function initialView(){
    camera(query.get('hair')==='1'?8:0)
    if(matchMedia('(prefers-reduced-motion:reduce)').matches)seek(Math.min(18,meta[index].n-1))
  }
- if(query.get('layers')==='1')tintHair(true)
- syncCompare()
+ syncPose()
 }
 
 async function boot(){
@@ -383,12 +353,6 @@ function render(size){
  const w=size?.[0]||Math.max(2,Math.round(cv.clientWidth*scale)),h=size?.[1]||Math.max(2,Math.round(cv.clientHeight*scale))
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const state=key(index,frame)
- if(!layered&&!manualCam?.rest&&[1,2,4].includes(index)){
-    for(let j=0;j<48;j++){
-      const o=16*sourceLane[j%12]
-      pal.set(pal.subarray(o,o+16),16*(160+j))
-    }
- }
  if(manualCam?.rest){
    for(let i=0;i<208;i++)pal.set(identity(),16*i)
    for(let name of exprNames)state.values[name]=0
@@ -398,7 +362,7 @@ function render(size){
    state.points[5]=[-.041,.0976,-.004];state.points[6]=[-.041,.0347,.074]
  }
  if(manualCam?.rest&&manualCam.viseme)Object.assign(state.values,manualCam.viseme)
- actor.profile36(manualCam?.variant??(couture?1:0),state.values)
+ actor.profile36(1,state.values)
  alignFeet34(state)
  const camState=view(state,w,h)
  const {u,v,d,eye,lens}=camState
@@ -406,7 +370,7 @@ function render(size){
  const ground=manualCam?.travel??(manualCam?.rest?0:meta[index].distance*(cycle+frame/(meta[index].n-1)))
  g.bindFramebuffer(g.FRAMEBUFFER,castTarget)
  g.viewport(0,0,512,512);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)
- actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),layered&&!manualCam?.rest&&[1,2,4].includes(index))
+ actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),!manualCam?.rest&&[1,2,4].includes(index))
  g.bindFramebuffer(g.FRAMEBUFFER,null)
  g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
  g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,shadow);g.generateMipmap(g.TEXTURE_2D)
@@ -431,7 +395,7 @@ function render(size){
     const lampV=dot(key,v),lampH=dot(key,u),lampD=dot(key,d),angle=sweep33*rad
     camState.lighting.key=plus(plus(v.map(k=>k*lampV),d,lampD*cos(angle)-lampH*sin(angle)),u,lampH*cos(angle)+lampD*sin(angle))
  }
- actor.paint(camState,identity(),{couture:true,guide35:guide35&&!hideHair,portrait:true,isolate:manualCam?.isolate??(cam===6?1:cam===7?-1:0),motion:state,handPaint:.50,facePaint:.50,hairPaint:.75})
+ actor.paint(camState,identity(),{couture:true,portrait:true,isolate:manualCam?.isolate??(cam===6?1:cam===7?-1:0),motion:state,handPaint:.50,facePaint:.50,hairPaint:.75})
  if(!size)sync(frame,pins,soles,lands)
  dirty=false
 }
@@ -468,7 +432,7 @@ function poseIcon(i){
 const ICONS=[[[21.85,26.09],[21.61,22.06],[21.22,16.66],[21.12,11.95],[21.04,9.55],[21.52,12.72],[23.35,13.44],[26.92,19.66],[28.35,24.5],[28.39,26.22],[28.46,27.06],[28.42,27.59],[28.73,26.21],[28.8,27.11],[28.64,27.63],[29.03,26.11],[29.04,26.95],[28.82,27.37],[29.26,25.94],[29.27,26.59],[29.1,26.93],[27.96,25.42],[27.81,26.04],[27.79,26.56],[20.78,12.73],[18.85,13.52],[16.08,20.12],[13.64,24.45],[12.77,25.78],[12.61,26.56],[12.65,27.06],[12.85,25.97],[12.77,26.82],[12.94,27.31],[13.0,26.07],[13.01,26.88],[13.25,27.26],[13.22,26.1],[13.26,26.74],[13.43,27.04],[13.03,24.91],[12.92,25.39],[12.83,25.84],[22.68,25.58],[19.2,35.46],[17.52,46.05],[15.93,47.27],[20.98,25.58],[21.71,36.6],[25.8,46.02],[24.38,48.03]],[[21.74,26.07],[21.15,22.09],[20.24,16.78],[19.64,12.12],[19.39,9.73],[20.07,12.86],[21.76,13.52],[27.54,17.9],[26.51,21.75],[25.7,22.9],[25.21,23.6],[24.97,23.81],[26.02,23.11],[25.46,23.81],[25.31,23.83],[26.34,23.25],[25.87,23.85],[25.74,23.73],[26.64,23.31],[26.3,23.77],[26.12,23.72],[25.7,22.08],[25.33,22.53],[25.05,22.95],[19.43,12.9],[17.83,13.7],[14.38,19.82],[11.72,17.55],[11.17,16.47],[11.22,16.25],[11.61,16.48],[10.92,16.74],[11.18,16.68],[11.68,17.03],[10.74,17.08],[11.12,17.2],[11.62,17.5],[10.66,17.44],[11.0,17.61],[11.4,17.79],[11.71,16.6],[11.98,16.65],[12.11,16.65],[22.29,25.62],[16.35,33.98],[18.92,44.34],[17.11,45.93],[21.05,25.52],[21.58,36.57],[28.89,43.71],[28.72,46.42]],[[22.21,25.23],[21.54,21.23],[20.38,15.96],[19.53,11.35],[19.24,8.96],[19.9,12.11],[21.3,12.8],[27.02,16.68],[25.76,21.33],[24.92,22.78],[24.57,23.54],[24.43,23.76],[25.27,22.94],[24.9,23.69],[24.81,23.72],[25.64,23.01],[25.36,23.63],[25.26,23.55],[25.98,22.99],[25.81,23.45],[25.69,23.46],[24.88,21.9],[24.62,22.34],[24.45,22.77],[19.47,12.1],[18.17,12.8],[13.5,18.2],[11.38,13.61],[11.04,11.89],[10.95,11.17],[11.1,11.02],[10.7,12.0],[10.69,11.34],[10.96,11.35],[10.41,12.21],[10.46,11.72],[10.77,11.81],[10.21,12.49],[10.25,12.16],[10.48,12.16],[11.62,12.54],[11.72,12.13],[11.69,11.77],[22.31,24.74],[15.46,33.21],[12.61,43.64],[10.48,45.17],[21.96,24.7],[20.69,35.52],[31.39,34.53],[33.07,36.65]],[[21.63,25.4],[21.71,21.36],[21.34,15.98],[21.17,11.28],[21.14,8.88],[21.69,12.03],[24.04,12.8],[27.75,18.62],[29.12,23.31],[29.46,24.85],[29.48,25.68],[29.33,26.23],[29.6,24.95],[29.54,25.86],[29.24,26.4],[29.68,24.96],[29.53,25.82],[29.16,26.27],[29.68,24.9],[29.54,25.58],[29.26,25.93],[29.18,23.99],[29.07,24.55],[29.03,25.06],[20.7,12.07],[18.42,12.79],[11.88,15.94],[11.61,11.08],[12.11,9.58],[12.14,8.83],[12.12,8.37],[11.87,9.42],[11.83,8.59],[11.77,8.1],[11.59,9.36],[11.48,8.59],[11.37,8.17],[11.29,9.4],[11.16,8.78],[11.04,8.46],[12.22,10.48],[12.36,10.03],[12.42,9.6],[22.78,24.86],[23.76,35.9],[20.96,46.37],[23.06,48.06],[20.5,24.92],[18.81,35.73],[16.75,46.37],[17.18,48.06]],[[22.24,25.86],[22.67,21.86],[23.46,16.54],[23.98,11.87],[24.08,9.48],[24.12,12.63],[25.06,13.33],[22.5,17.85],[26.65,20.83],[28.17,21.65],[28.64,22.26],[28.57,22.65],[28.07,21.89],[28.41,22.59],[28.14,22.89],[27.87,22.09],[28.0,22.77],[27.67,22.96],[27.58,22.23],[27.6,22.78],[27.4,22.96],[27.62,20.93],[27.8,21.36],[27.98,21.79],[23.64,12.64],[22.81,13.33],[21.41,17.39],[23.16,12.63],[24.01,11.08],[24.36,10.32],[24.62,9.86],[23.67,10.94],[23.99,10.11],[24.27,9.62],[23.33,10.9],[23.6,10.14],[23.88,9.74],[23.0,10.98],[23.16,10.36],[23.34,10.05],[24.02,11.96],[24.45,11.5],[24.72,11.06],[23.23,25.32],[26.41,35.66],[28.5,46.15],[30.52,47.48],[21.35,25.38],[20.8,36.38],[13.02,40.16],[12.6,42.82]]]
 function choose(i){
  live()
- index=i;cycle=frame=0;manualCam=null;syncCompare()
+ index=i;cycle=frame=0;manualCam=null;syncPose()
  ;[...$('clips').children].forEach((b,j)=>pressed(b,i===j))
  $('slate').textContent='TAKE 0'+(i+1);$('locale').textContent=name[i]
  $('slider').max=meta[i].n-1;$('end').textContent=((meta[i].n-1)/60).toFixed(2)+' s'
@@ -476,7 +440,7 @@ function choose(i){
  dirty=true
 }
 function camera(i){
- if(plate>=0){plate=-1;couture=true;referenceLabel()}
+ if(plate>=0){plate=-1;referenceLabel()}
  cam=i;manualCam=null;panX=panY=0;zoom=1
  yaw=[shot[index],0,90,180,index===3?-125:index===4?-37:-59,78,[65,46,40,79,67][index],[-59,118,130,-131,-9][index],[180,108,104,180,108][index]][i]
  pitch=[4.9,2.2,2.1,3.6,3.3,5.1,[0,9,19,3,10][index],[0,-12,0,-9,-14][index],2][i]
@@ -494,7 +458,7 @@ function seek(v){
 }
 function sync(f,pins,soles,lands){
  if(plate>=0){
-   $('count').textContent=(couture?'V.36':'V.35')+'　·　'+poses[plate][0]
+   $('count').textContent=poses[plate][0]
    return
  }
  const now=Math.round(f),end=meta[index].n-1
@@ -565,14 +529,14 @@ window.atelier={
  take(i,f,v={}){
     play(false)
     if(i!==index)choose(i)
-    camera(v.cam??0);manualCam=v;showLayers(v.body,v.hideHair);if(v.guide!==undefined)tintHair(v.guide);if(v.couture!==undefined)tailor(v.couture);if(v.sweep!==undefined)moveKey(v.sweep)
+    camera(v.cam??0);manualCam=v;showLayers(v.body,v.hideHair);if(v.sweep!==undefined)moveKey(v.sweep)
     yaw=v.yaw??yaw;pitch=v.pitch??pitch;night=v.night??false;showFeet=v.pins??false
     frame=range(f,0,meta[index].n-1)
     render(v.dims)
     if(v.image)return cv.toDataURL('image/jpeg',v.quality||.947).slice(23)
     return [cv.width,cv.height,g.getError()]
  },
- status(){return {layered,sound36,t36,couture,guide35,fitting,hideHair,sweep33,index,frame,cam,playing,plate,speed,yaw,zoom,cycle,night,showFeet,error:g.getError()}}
+ status(){return {layered:true,sound36,t36,fitting,hideHair,sweep33,index,frame,cam,playing,plate,speed,yaw,zoom,cycle,night,showFeet,error:g.getError()}}
 }
 boot().catch(e=>{
  console.error(e);document.body.dataset.error='true'

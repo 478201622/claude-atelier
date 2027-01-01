@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Atelier · 长发与动作室</title>
-<meta name="description" content="旋转查看 V36 的长发三视图、完整人体与侧脸。对照跑步时的四层后发，逐帧检查五段动作。">
+<meta name="description" content="旋转查看 V36 的长发三视图、完整人体与侧脸。观察跑步时的分层后发，逐帧检查五段动作。">
 <meta name="author" content="夏茵之梦">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./motion.css?v=36">
+<link rel="stylesheet" href="./motion.css?v=36.1">
 </head><body>
 <header>
  <div class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><g id="flower" fill="none" stroke="currentColor" stroke-width="1.35"></g></svg><i>Claude Atelier</i></div>
@@ -16,12 +16,9 @@
 <main>
 <section id="stage">
   <canvas tabindex="0" aria-label="三维动作预览，可拖动旋转、滚轮缩放"></canvas>
-  <div class="label"><span id="ver">V.36</span><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
-  <div id="editions" role="group" aria-label="在同一个机位对照侧脸，按 C 切换"><button id="then32" title="查看原来的唇部轮廓 (C)">V35　原版</button><button id="now33" title="查看调整后的轮廓 (C)">V36　微调</button></div>
+  <div class="label"><span class="tag" id="slate">TAKE 01</span><span id="locale">一步一息</span></div>
   <div class="tools"><button id="light" title="切换影棚灯光">日光</button><button id="fit" title="恢复构图（R）">复位</button><button id="large" title="画面模式（F）">放大</button></div>
   <div id="lamp33"><button id="reset33" type="button" title="主光复位">主光</button><input id="sweep" aria-label="主光水平角度" type="range" min="-105" max="105" step="1" value="0"><output id="angle33" for="sweep">0°</output></div>
-  <div id="study35"><button id="tint35" type="button" title="显示头发分层颜色 (L)" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6l8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>分层标色</button>
-<div id="colors35" hidden><span>内层</span><span>中层</span><span>表层</span><span>细丝</span></div></div>
 <div id="help">拖动旋转　·　滚轮缩放　·　右键平移</div>
   <div id="loading"><i>Claude</i><div id="loadTxt">正在准备画室…</div><div id="meter"><span></span></div></div>
 </section>
@@ -57,12 +54,12 @@
  <button id="cycle">单段循环</button>
 </div>
 </main>
-<footer><span id="count">60 FPS</span><span><span id="cueText">L 分层标色　　H 隐去头发</span>　　C 对照　　空格 暂停　　← → 逐帧</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
+<footer><span id="count">60 FPS</span><span><span id="cueText">H 隐去头发</span>　　空格 暂停　　← → 逐帧</span><span>AJIAN MOTION　×　CLAUDE ATELIER</span></footer>
 <dialog id="credits"><button id="close" aria-label="关闭">×</button>
 <h2>长发与动作</h2>
- <p>播放协调跑、冲刺或小跑挥手，按 C 在同步与分层运动之间切换。按 L 标出内层、中层、表层和细丝。点「后发近景」跟随跑步，暂停后可以逐帧看发尾回落。</p>
+ <p>播放协调跑、冲刺或小跑挥手。点「后发近景」跟随跑步，暂停后可以逐帧看发尾回落。</p>
  <p>选长发正面、侧面或背面可查看等比例三视图。切到「人体底模」可查看练功服下的身体、膝弯和足趾。点任一动作即可试播。</p>
-<p>选「侧脸与口型」，按 C 对照 V35 和 V36。V36 填顺了鼻底到上唇的凹陷，收拢下唇，保留嘴角和下巴。正侧视图从没有流苏的一侧看，点「另一侧」可查看发饰一侧的轮廓。</p>
+ <p>选「侧脸与口型」可查看眼睑、鼻尖和嘴唇的轮廓。点「另一侧」可切换到发饰一侧。</p>
  <p>选一个口型，可在六个近景间切换。点「连读」可无声循环预览五个元音，再点一次回到闭唇。播放动作时恢复动作本身的表情。</p>
 
 <p>按 B 切换完整着装与练功服底模，按 H 隐去或显示头发及头饰。拖动镜头旋转，右键平移，滚轮缩放。动作暂停后可用左右方向键逐帧检查。</p>
@@ -180,4 +177,4 @@ void main(){
  float n=fract(52.982*.01*100.*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
  frag=vec4(col+n*.008,1.);
 }</script>
-<script type="module" src="./motion.js?v=36"></script></body></html>
+<script type="module" src="./motion.js?v=36.1"></script></body></html>

@@ -244,7 +244,7 @@ function foreground38(v,instant=false){
 }
 function syncNear38(instant=false){
  const chosen=back!==0&&near38
- const enlarged=plate>=0||cam>=4&&cam<=7||showFeet||hideHair||fitting||guide35
+ const enlarged=plate>=0||cam>=4&&cam<=7||showFeet||hideHair||fitting
  nearAim=chosen&&!enlarged?1:0
  if($('near38').disabled!==(back===0))$('near38').disabled=back===0
  const label=back===0?'无前景':chosen&&enlarged?'暂隐':near38?'前景开':'前景关'
@@ -453,7 +453,7 @@ const desk39=(()=>{
  const preference='atelier.margin.v39'
  const languages=['both','zh','en','off']
  const rise=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
- const active=()=>plate<0&&cam<4&&!manualCam?.rest&&!showFeet&&!fitting&&!guide35&&!hideHair
+ const active=()=>plate<0&&cam<4&&!manualCam?.rest&&!showFeet&&!fitting&&!hideHair
  const vs='out vec2 uv; uniform float height39;void main(){uv=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(uv.x*2.-1.,-1.+(1.-uv.y)*2.*height39,0.,1.);}'
  const fs='in vec2 uv;out vec4 frag; uniform sampler2D type39;uniform float ink39;void main(){frag=texture(type39,uv)*ink39;}'
  let language='both',restore='both',fx=true,paint=null,lettering=null,tex=null,stamp='',yRatio=0,sheet=null,handOK=false,readable=false,draws=0,alpha=0,liveLine='',area=null
@@ -1836,14 +1836,6 @@ const poses=[
  ['领花斜侧',.364,41,[0,1.367,.04]],
  ['完整侧面',.655,90,[0,1.408,.004]]
 ]
-const sourceLane=[111,113,115,117,119,121,135,137,139,141,143,145]
-let guide35=false
-function tintHair(on){
-  guide35=!!on;pressed($('tint35'),guide35);$('colors35').hidden=!guide35||hideHair
-  pressed($('tint45'),guide35);$('colors45').hidden=!guide35;dirty=true
-}
-$('tint35').onclick=()=>tintHair(!guide35)
-$('tint45').onclick=()=>tintHair(!guide35)
 let mode42=0, fitting=false,hideHair=false
 const jewel42=settings38.get('view')==='waist',skirt42=settings38.get('view')==='skirt',study42=jewel42||skirt42||settings38.get('view')==='running-hair'
 function isolate42(n){
@@ -1858,7 +1850,7 @@ addEventListener('resize',()=>{if(ready&&!home40&&section38===0)requestAnimation
 $('focus42').onclick=()=>{if(fitting)showLayers(false);camera(cam===9?0:9)}
 
 function showLayers(body=fitting,hide=hideHair,jump=false){
-  fitting=!!body;$('layer42').hidden=fitting;hideHair=!!hide;tintHair(guide35&&!hideHair);$('study35').hidden=hideHair;syncCompare()
+  fitting=!!body;$('layer42').hidden=fitting;hideHair=!!hide;syncPose()
   pressed($('dress34'),!fitting);pressed($('body34'),fitting);pressed($('bare34'),hideHair)
   $('bare34').textContent=hideHair?'显示头发':'隐去头发'
   $('fitnote').hidden=!fitting
@@ -1872,7 +1864,7 @@ function showLayers(body=fitting,hide=hideHair,jump=false){
 $('dress34').onclick=()=>showLayers(false,hideHair,true)
 $('body34').onclick=()=>showLayers(true,hideHair,true)
 $('bare34').onclick=()=>showLayers(fitting,!hideHair)
-let plate=-1,remember=39,couture=true,sweep33=0
+let plate=-1,remember=39,sweep33=0
 function moveKey(deg){
   sweep33=range(deg,-105,105)
   $('sweep').value=sweep33
@@ -1885,59 +1877,22 @@ $('reset33').onclick=()=>moveKey(0)
 $('sweep').ondblclick=()=>moveKey(0)
 $('sweep').addEventListener('keydown',e=>{if(e.code.startsWith('Arrow'))e.stopPropagation()})
 moveKey(0)
-// Camera comparisons depend on the subject in frame, not on a second model.
-// `layered` is independent from the selected facial profile.
-let layered=true
-let revised37=true
 const local37=()=>plate>=36&&plate<=41
 const stud37=()=>[37,38,41].includes(plate)
 const isFace=()=>plate>=21&&plate<=26
-const isFlow=()=>plate<0&&(cam===8||[0,1,2,4].includes(index))&&!hideHair
-function syncCompare(){
- if($('still37'))$('still37').textContent=local37()?'C　同机位对照':'定姿观察'
- if(local37()){
-    $('editions').hidden=false
-    $('editions').setAttribute('aria-label','对照耳廓与上衣')
-    $('then32').textContent='V36　原版';$('now33').textContent='V37　修订'
-    $('then32').title='原模型（C 切换）';$('now33').title='修订后（C 切换）'
-    pressed($('then32'),!revised37);pressed($('now33'),revised37)
-    $('ver').textContent=revised37?'V.37':'V.36'
-    $('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
-    $('poseCaption').textContent='耳廓与上衣'
-    $('cueText').textContent='C 对照　　H 切换头发'
-    dirty=true;return
- }
- const hair=isFlow(),face=isFace(),on=hair?layered:couture
- $('editions').hidden=!(face||hair)
- $('editions').setAttribute('aria-label',hair?'对照后发模型':'对照鼻唇轮廓')
- $('then32').textContent=hair?'整片后发':'V35　原版'
- $('then32').title=hair?'切换 V42 后发几何（C）':'查看原来的唇部轮廓 (C)'
- $('now33').textContent=hair?'分层后发':'V36　微调'
- $('now33').title=hair?'切换到分层后发（C）':'查看调整后的轮廓 (C)'
- pressed($('now33'),on);pressed($('then32'),!on)
- $('ver').textContent=face&&!couture?'V.35':face?'V.36':plate<0?(hair&&!on?'V.42':'V.53'):'V.37'
- if(plate>=0)$('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
- $('poseCaption').textContent=face?'侧脸与口型':'定姿观察'
- $('cueText').textContent=face?'C 对照　　H 切换头发':hair?'L 标色　　H 头发　　C 发型　　V 对比':'L 后发标色　　H 切换头发'
+function syncPose(){
+ if(plate>=0)$('count').textContent=poses[plate][0]
+ $('poseCaption').textContent=local37()?'耳廓与上衣':isFace()?'侧脸与口型':'定姿观察'
+ $('cueText').textContent=hideHair?'H 显示头发':'H 隐去头发'
  dirty=true
 }
-function tailor(on){couture=!!on;syncCompare()}
-function compare(on){
- if(local37()){revised37=!!on;syncCompare();return}
- if(isFlow()){layered=!!on;syncCompare()}
- else if(isFace())tailor(on)
-}
-$('now33').onclick=()=>compare(true)
-$('then32').onclick=()=>compare(false)
 
 document.addEventListener('keydown',e=>{
   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||$('credits').open)return
-  if(e.code==='KeyL'){if(hideHair)showLayers(fitting,false);tintHair(!guide35);e.preventDefault()}
   if(e.code==='KeyB'){showLayers(!fitting,hideHair,true);e.preventDefault()}
   if(e.code==='KeyH'){showLayers(fitting,!hideHair);e.preventDefault()}
-  if(e.code==='KeyC'){compare(local37()?!revised37:isFlow()?!layered:!couture);e.preventDefault()}
 })
-tailor(true)
+syncPose()
 // All views use the same existing shape keys as the rig. Crossfades are silent.
 const mouth36=[
  ['闭唇',{}],['微笑',{LipSmile:.62}],['抿唇',{Press:.82}],['张口',{MouthOpen:.68}],['连读',{}],
@@ -1987,12 +1942,11 @@ function referenceLabel(){
  document.body.classList.toggle('still',still)
  document.body.classList.toggle('portrait36',isFace())
  ;[...$('angles36').children].forEach((b,i)=>pressed(b,plate===21+i))
- if(isFace()&&guide35)tintHair(false)
  $('toggle').textContent=still?'返回动作':'查看细节'
  pressed($('toggle'),still)
  ;[...$('parts').children].forEach((b,i)=>pressed(b,Number(b.dataset.id)===plate||(b.dataset.id==='21'&&isFace())))
  ;[...$('inspect36').children].forEach(b=>pressed(b,+b.dataset.id===plate||(+b.dataset.id===21&&isFace())))
- syncCompare()
+ syncPose()
  ;[...$('clips').children].forEach((b,i)=>pressed(b,!still&&index===i))
  $('slate').textContent='TAKE '+String(index+1).padStart(2,'0')
  $('locale').textContent=still?poses[plate][0]:name[index]
@@ -2000,10 +1954,8 @@ function referenceLabel(){
 function costume(i){
  play(false)
  if(local37()&&i<36)showLayers(fitting,false)
- if(!local37()&&i>=36)revised37=true
  plate=remember=i
- if(!isFace())couture=true
- if(local37()){tintHair(false);showLayers(false,[36,37,39,40].includes(i))}
+ if(local37()){showLayers(false,[36,37,39,40].includes(i))}
  else if(i<6||i>=18&&i<21||i>=33)showLayers(fitting,false)
  if(i>=9&&i<12)showLayers(true)
  if(i>=12&&i<15||i>=27&&i<33)showLayers(false)
@@ -2016,7 +1968,7 @@ function costume(i){
 function live(){
  if(plate<0)return
  if(local37())showLayers(false,false)
- plate=-1;couture=true;referenceLabel();camera(0)
+ plate=-1;referenceLabel();camera(0)
 }
 function gallery(){
  panel36()
@@ -2032,8 +1984,7 @@ function gallery(){
  $('toggle').onclick=()=>plate<0?costume(remember):play(true)
 }
 function station42(hair){
-  showLayers(false,false);tintHair(false);isolate42(0)
-  layered=true
+  showLayers(false,false);isolate42(0)
   choose(hair?1:23);camera(hair?8:9);chapter38(0);reveal38()
   if(hair){
     play(true)
@@ -2043,8 +1994,8 @@ function station42(hair){
 }
 $('skirtStation42').onclick=()=>station42(false)
 $('sashStation42').onclick=()=>{
-  showLayers(false,false);tintHair(false);isolate42(0)
-  layered=true;choose(16);camera(10);chapter38(0);reveal38()
+  showLayers(false,false);isolate42(0)
+  choose(16);camera(10);chapter38(0);reveal38()
   play(false);frame=91;dirty=true
 }
 $('hairStation42').onclick=()=>station42(true)
@@ -2068,8 +2019,7 @@ function initialView(){
  }
  if(jewel42&&i<0){play(false);frame=91;dirty=true;requestAnimationFrame(reveal38)}
  if(skirt42&&i<0){play(false);yaw=36;pitch=-3;frame=44;dirty=true;requestAnimationFrame(reveal38)}
- if(query.get('layers')==='1')tintHair(true)
- syncCompare()
+ syncPose()
 }
 
 // V51 channels share a compressed transfer. Keep geometry, rig and timing independent.
@@ -2291,24 +2241,16 @@ function view(state,w,h){
 // 08 · Aye. Each row describes a left thumb joint, its parent, the bind
 // pivot (metres), the wrist-space rotation vector (radians) and its ramps.
 // The three independent ramps let the tip follow the base into the pose.
-const thumbChain52=[
- [68,42,[0.229836717,0.917902827,0.097953811],[-0.004783817,-0.012986787,0.223767803],[32,66,166,128]],
- [70,68,[0.227084339,0.894839585,0.10267847],[-0.363065522,0.233213145,0.093437766],[33,68,169,130]],
- [72,70,[0.227508515,0.875407517,0.103785142],[-0.402434915,0.476076093,0.147053867],[35,71,171,132]]
-]
-// V53 keeps the wrist, knuckles and segment lengths. Start the diagonal
-// at the first metacarpal, then ease into the more upright distal phalanx.
-// Choose one set of turns on the source pose; never stack the corrections.
 const thumbChain53=[
  [68,42,[0.229836717,0.917902827,0.097953811],[-0.228875185,-0.005962916,-0.192262172],[32,66,166,128]],
  [70,68,[0.227084339,0.894839585,0.10267847],[-0.227733142,0.329916318,0.395978374],[33,68,169,130]],
  [72,70,[0.227508515,0.875407517,0.103785142],[-0.283041179,0.578593235,0.330715022],[35,71,171,132]]
 ]
-function approvalPose52(P,f,chain){
+function approvalPose52(P,f){
  if(f<=32||f>=171)return
  const wrist=16*42
  const ease=t=>t<=0?0:t>=1?1:t*t*t*(10+t*(-15+6*t))
- for(const [id,parent,bind,turn,[in0,in1,out1,out0]] of chain){
+ for(const [id,parent,bind,turn,[in0,in1,out1,out0]] of thumbChain53){
    const child=16*id,par=16*parent
    const weight=ease((f-in0)/(in1-in0))*ease((out1-f)/(out1-out0))
    if(weight>0){
@@ -2365,30 +2307,16 @@ function render(size){
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  const d44=home40?lab44.slice(clock40):lab44.studio(index,frame)
  const state=home40?homeState40():key(index,frame)
- if(index===7&&plate<0&&!manualCam?.rest&&lab44.version()>=52){
-   approvalPose52(state.palette,frame,lab44.version()===52?thumbChain52:thumbChain53)
- }
+ if(index===7&&plate<0&&!manualCam?.rest)approvalPose52(state.palette,frame)
  lab44.present(state,d44)
- const isHair45=(home40||layered||!isFlow()) && !manualCam?.rest && plate<0
- const isHair46=isHair45
- const isHair47=isHair46&&lab44.version()!==46
- const isHair48=isHair47&&lab44.version()>=48
- const branch45=!isHair45?null:home40?tracks45.tour(clock40):d44?.hair??tracks45.studio(index,frame)
- flow45.apply(pal,isHair46&&home40?blendRoll46(clock40,branch45):branch45)
- const pull46=isHair46?(home40?tracks46.tour(clock40):d44?.arc??tracks46.studio(index,frame)):null
- if(isHair46)arc46.apply(pal,pull46)
- actor.wings46(isHair46&&!isHair47&&!hideHair?arc46.extra(pal,pull46):null)
- const opening48=isHair48?(home40?tracks48.tour(clock40):d44?.splay48??tracks48.studio(index,frame)):null
- actor.weave47(isHair47&&!hideHair?(isHair48?(lab44.version()>=49?fall49:coast48)(pal,pull46,opening48):shore47(pal,pull46)):null,isHair48&&lab44.version()>=50)
- if(guide35){
-    const flag=home40?'colors45':'colors35'
-    const key=isHair45?'8':'4'
-    if($(flag).dataset.tiers!==key){
-       $(flag).dataset.tiers=key
-       $(flag).setAttribute('aria-label',isHair45?'八层后发，每种颜色深浅两组':'四层后发')
-    }
- }
- actor.hair42(home40||layered||!isFlow())
+ const animateHair=!manualCam?.rest&&plate<0
+ const branch45=!animateHair?null:home40?tracks45.tour(clock40):d44?.hair??tracks45.studio(index,frame)
+ flow45.apply(pal,animateHair&&home40?blendRoll46(clock40,branch45):branch45)
+ const pull46=animateHair?(home40?tracks46.tour(clock40):d44?.arc??tracks46.studio(index,frame)):null
+ if(animateHair)arc46.apply(pal,pull46)
+ const opening48=animateHair?(home40?tracks48.tour(clock40):d44?.splay48??tracks48.studio(index,frame)):null
+ actor.weave47(animateHair&&!hideHair?fall49(pal,pull46,opening48):null,animateHair)
+ actor.hair42(true)
  if(manualCam?.rest){
    for(let i=0;i<240;i++)pal.set(identity(),16*i)
    for(let name of exprNames)state.values[name]=0
@@ -2399,7 +2327,7 @@ function render(size){
  }
  if(manualCam?.rest&&manualCam.viseme)Object.assign(state.values,manualCam.viseme)
  if(!manualCam?.rest)react43(state)
-  actor.profile36(manualCam?.variant??(couture?1:0),state.values)
+  actor.profile36(1,state.values)
  alignFeet34(state)
  const camState=view(state,w,h)
  const {u,v,d,eye,lens}=camState
@@ -2407,9 +2335,9 @@ function render(size){
  const ground=manualCam?.travel??(manualCam?.rest?0:meta[index].distance*(cycle+frame/(meta[index].n-1)))
  g.bindFramebuffer(g.FRAMEBUFFER,castTarget)
  g.viewport(0,0,512,512);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT)
- actor.edition37(!local37()||revised37,local37()&&stud37())
+ actor.edition37(true,local37()&&stud37())
  actor.cloth42(index,frame,home40?show40:null,!!manualCam?.rest,home40?0:(manualCam?.cut42??mode42))
- actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),!manualCam?.rest&&[1,2,4].includes(index),cast38,lab44.version()>=51)
+ actor.cast(pal,1+(fitting?2:0)+(hideHair?4:0),!manualCam?.rest&&[1,2,4].includes(index),cast38,true)
  g.bindFramebuffer(g.FRAMEBUFFER,null)
  g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
  g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,shadow);g.generateMipmap(g.TEXTURE_2D)
@@ -2426,7 +2354,7 @@ function render(size){
  g.uniform4f(a.heels,P[3][0],P[3][2],P[5][0],P[5][2]);g.uniform4f(a.toes,P[4][0],P[4][2],P[6][0],P[6][2])
  g.uniform2fv(a.clearance,soles);g.drawArrays(g.TRIANGLES,0,3)
  desk39.emit(camState,state,w,h)
- actor.paint(camState,identity(),{couture:true,guide35:guide35&&!hideHair?(isHair45?2:1):0,portrait:true,isolate:manualCam?.isolate??(cam===6?1:cam===7?-1:0),motion:state,handPaint:.50,facePaint:.50,hairPaint:.75,flow49:isHair48&&lab44.version()>=49})
+ actor.paint(camState,identity(),{couture:true,portrait:true,isolate:manualCam?.isolate??(cam===6?1:cam===7?-1:0),motion:state,handPaint:.50,facePaint:.50,hairPaint:.75,flow49:animateHair})
  desk39.finish(camState)
  overlay38(camState,w,h)
  desk39.letter(w,h)
@@ -2472,7 +2400,7 @@ function choose(i){
  probe43=null
  sound43.cutFoley();sound43.close()
  live()
- index=i;cycle=frame=0;manualCam=null;syncCompare();syncCard(i)
+ index=i;cycle=frame=0;manualCam=null;syncPose();syncCard(i)
  ;[...$('clips').children].forEach((b,j)=>pressed(b,i===j))
  $('slate').textContent='TAKE '+String(i+1).padStart(2,'0');$('locale').textContent=name[i]
  $('slider').max=meta[i].n-1;$('end').textContent=((meta[i].n-1)/60).toFixed(2)+' s'
@@ -2480,7 +2408,7 @@ function choose(i){
  dirty=true
 }
 function camera(i){
- if(plate>=0){if(local37())showLayers(false,false);plate=-1;couture=true;referenceLabel()}
+ if(plate>=0){if(local37())showLayers(false,false);plate=-1;referenceLabel()}
  cam=i;manualCam=null;panX=panY=0;zoom=1
  yaw=[shot[index],0,90,180,index===3?-125:index===4?-37:[5,7,18,19].includes(index)?53:-59,78,([65,46,40,79,67][index]??49),([-59,118,130,-131,-9][index]??-49),([180,129,114,180,132][index]??155)][i]
  pitch=[4.9,2.2,2.1,3.6,3.3,5.1,([0,9,19,3,10][index]??8),([0,-12,0,-9,-14][index]??-8),2][i]
@@ -2506,7 +2434,7 @@ function seek(v){
 }
 function sync(f,pins,soles,lands){
  if(plate>=0){
-   $('count').textContent=$('ver').textContent+'　·　'+poses[plate][0]
+   $('count').textContent=poses[plate][0]
    return
  }
  const now=Math.round(f),end=meta[index].n-1
@@ -3163,7 +3091,7 @@ const mark40={chapter:-1,scene:-1,take:-1,playing:null,stamp:0}
 const chapters40=route40.books.map(b=>route40.halls.filter(h=>h.version===b.version))
 let suspension40=null,return40=true,previous40=null
 function save40(){
- if(!show40||reviewShot52||!$('review44').hidden)return
+ if(!show40||reviewShot52||!$('shots40').hidden)return
  try{localStorage.setItem(pref40,JSON.stringify({at:clock40,air:air40,near:near38}))}catch{}
 }
 function saved40(){
@@ -3171,6 +3099,7 @@ function saved40(){
 }
 function quietView40(b){
  sound43.cutFoley();sound43.close()
+ if(b&&!$('shots40').hidden)$('framing40').click()
  quiet40=!!b
  document.body.classList.toggle('quiet40',quiet40)
  if(quiet40)cv.focus({preventScroll:true})
@@ -3226,10 +3155,10 @@ function enter40(first=false){
  sound43.cutFoley();sound43.close()
  if(home40)return
  const data=first?saved40():{}
- suspension40={speed,layered}
+ suspension40={speed}
  speed=1;lab44.refresh()
  if(showFeet)$('pins').click()
- layered=true;tailor(true);showLayers(false,false);tintHair(false);camera(0)
+ showLayers(false,false);camera(0)
  home40=true
  document.body.classList.remove('big')
  document.body.classList.add('home40')
@@ -3251,12 +3180,13 @@ function leave40(){
  sound43.cutFoley();sound43.close()
  if(!home40)return
  const t=frame,j=index,h=show40.hall.h
+ if(!$('shots40').hidden)$('framing40').click()
  return40=playing;save40();touch40=null
  quietView40(false);home40=false
  document.body.classList.remove('home40')
  document.querySelector('.top38').append($('marginTools'),$('line39'))
  Object.assign(mark40,{scene:-1,take:-1,playing:null})
- speed=suspension40.speed;layered=suspension40.layered
+ speed=suspension40.speed
  if(sequence)$('cycle').click()
  moveKey(0);selectSet(h.room,0,true)
  selectCategory('全部',false);choose(j);camera(0);chapter38(0)
@@ -3366,15 +3296,14 @@ function installHome40(){
  addEventListener('keydown',e=>{
    if(!home40||e.isComposing||$('credits').open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input,textarea'))return
    const k=e.code
-   if(k==='KeyE'||k==='KeyT')return
+   if(k==='KeyE'||k==='KeyT'||k==='Escape'&&!$('shots40').hidden)return
    if(k==='Tab'||k==='Enter'||k==='NumpadEnter')return
 
-   if(!/^(Space|Arrow.*|Key[NRPFGDSBLCH]|Digit[1-5]|Escape)$/.test(k))return
+   if(!/^(Space|Arrow.*|Key[NRPFGDSBH]|Digit[1-5]|Escape)$/.test(k))return
    e.stopImmediatePropagation();e.preventDefault()
    if(e.repeat)return
    if(k==='Space')$('play40').click()
    if(k==='KeyN')$('near38').click()
-   if(k==='KeyL')tintHair(!guide35)
    if(k==='ArrowLeft'||k==='ArrowRight'||k==='KeyG')stepScene(k==='ArrowLeft'?-1:1)
    if(k==='ArrowDown'||k==='ArrowUp'||k==='KeyP'){
       const next=route40.item(show40.e.ix+(k==='KeyP'?0:k==='ArrowUp'?-1:1))
@@ -4211,26 +4140,18 @@ function review44(core,book,data){
   const output=new Float32Array(n),start=2150
   const track=$('track44'),gauge=$('gauge44')
   const all=q=>[...document.querySelectorAll(q)]
-  const vers=all('[data-v44]'),lenses=all('[data-view44]'),paces=all('[data-pace44]'),cuts=all('[data-cut45]')
+  const lenses=all('[data-view44]'),paces=all('[data-pace44]'),cuts=all('[data-cut45]')
   const canLive=i=>core.isGait(i)&&plate<0&&!manualCam?.rest
-  const versions=[46,47,48,49,50,51,52,53]
-  let mode48=Number(settings38.get('motion'))
-  if(!versions.includes(mode48))mode48=shoulder51?51:53
-  let enabled=mode48>=51,lens=shoulder51?7:0,last=null
+  let lens=shoulder51?7:0,last=null
   const approvalRanges=route40.past.filter(e=>e.i===7).map(e=>({lo:Math.ceil(e.start),hi:Math.floor(e.end)}))
   const sequence=[{lo:2008,hi:3305},{lo:13997,hi:14258},...book.ranges.slice(1),...approvalRanges]
   let homeLane=null,previous=null,prevPick=-1
   const mark=(el,on)=>{if(el.getAttribute('aria-pressed')!==String(on))pressed(el,on)}
   function refresh(){
-    for(const e of vers)mark(e,+e.dataset.v44===mode48)
     for(const e of lenses)mark(e,+e.dataset.view44===lens)
     for(const e of paces)mark(e,+e.dataset.pace44===live44.pace())
     mark($('slow44'),speed===.5)
     mark($('follow44'),cam===8)
-  }
-  function compare(on){
-    mode48=versions.includes(on)?on:(on?53:50)
-    enabled=mode48>=51;refresh();dirty=true
   }
   function focus(k){
     lens=range(k|0,0,7)
@@ -4254,11 +4175,8 @@ function review44(core,book,data){
     const original=core.facing(state.palette)
     if(d)core.apply(state,d)
     const lean=core.facing(state.palette)
-    // V51 retains the shoulder adjustment. V52 and V53 isolate the cued thumb.
-    // The camera, cloth, soundtrack and foot plant stay on the same clock.
-    const ok=plate<0&&!manualCam?.rest&&(home40||layered||!isFlow())
-    const studio=!home40&&ok&&!hideHair
-    const fast=!home40&&!!d
+    const ok=plate<0&&!manualCam?.rest
+    const gait=!home40&&ok&&!!d
     let measured=d?.[1]??0
     if(home40){
       const stage=sequence.find(a=>a.lo<=clock40&&clock40<=a.hi)
@@ -4279,25 +4197,18 @@ function review44(core,book,data){
       measured=p?lerp(vel(p.from),vel(p.to),p.u):vel(index)
       mark($('slow44'),speed===.5)
     }
-    const display=studio?(fast?2:1):0
-    if(previous!==display){
-      previous=display;$('pace44').hidden=!studio
-      $('program38').classList.toggle('gait44',studio)
-      $('program38').classList.toggle('words45',studio&&!fast)
-      $('pace44').setAttribute('aria-label',fast?'实时步速与模型版本':'模型版本')
-      gauge.title=fast?'估计移速与躯干前倾角':'按 V 对照当前动作，点头赞许可切换拇指姿势'
-      $('paceChoices45').hidden=!fast
-      $('paceTitle45').textContent=fast?'步速':'版本'
+    if(previous!==gait){
+      previous=gait
+      $('pace44').hidden=!gait
+      $('program38').classList.toggle('gait44',gait)
     }
-    if(studio){
+    if(gait){
       mark($('follow44'),cam===8)
-      const label='V.'+mode48
-      if($('ver').textContent!==label)$('ver').textContent=label
-      const val=fast?(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°':(index===7&&enabled?(mode48===53?'拇指舒展':mode48===52?'赞许手势':'原手势'):enabled?'披肩修复':mode48===50?'耳后长发':mode48===49?'自然垂落':mode48===48?'两侧回摆':mode48===47?'顺层避让':'左右分束')
+      const val=(Math.abs(measured)<.05?'0.0':measured.toFixed(1))+' m/s  '+(Math.abs(lean)<.05?'0.0':lean.toFixed(1))+'°'
       if(val!==gauge.textContent)gauge.textContent=val
     }
-    last={enabled,version:mode48,lens,clock:home40?clock40:null,clip:index,frame,playing,playback:speed,pace:live44.pace(),
-        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok&&mode48>=50,shoulder:enabled&&!fitting,approval:index===7&&mode48>=52&&plate<0&&!manualCam?.rest}
+    last={version:53,lens,clock:home40?clock40:null,clip:index,frame,playing,playback:speed,pace:live44.pace(),
+        velocity:measured,acc:d?.[2]??0,original,lean,shift:(d?.[0]??0)*180/Math.PI,hair:ok?8:0,splay:ok,shoulder:!fitting,approval:index===7&&ok}
   }
   function jump(t,run=true){
     if(!ready)return
@@ -4312,7 +4223,6 @@ function review44(core,book,data){
     const f=range(t,0,route40.total-.0001)
     air40=f/60;prev=0;setClock40(f);syncNear38(true);homeUI40();dirty=true
   }
-  for(const e of vers)e.onclick=()=>compare(+e.dataset.v44)
   for(const e of lenses)e.onclick=()=>focus(+e.dataset.view44)
   for(const e of paces)e.onclick=()=>request(+e.dataset.pace44)
   for(const e of cuts)e.onclick=()=>jump(+e.dataset.cut45,!safe38.matches&&!e.hasAttribute('data-still'))
@@ -4323,10 +4233,6 @@ function review44(core,book,data){
   track.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();play(!playing);homeUI40()}}
   addEventListener('keydown',e=>{
     if(!ready||e.repeat||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input,textarea')||$('credits').open)return
-    if(e.code==='KeyV'&&last?.hair){
-      if(index===7)compare(mode48===53?52:53)
-      else compare(enabled?50:lens===7?51:53)
-    }
     if(e.code==='KeyJ')replay()
   })
   function drop(){live44.drop(true);refresh()}
@@ -4354,7 +4260,7 @@ function review44(core,book,data){
     return shot
   }
   refresh()
-  return {slice,present,version:()=>mode48,active:()=>enabled,drop,refresh,lensYaw,compare,focus,replay,request,frameAt,angle,weight,trackAt,box,
+  return {slice,present,drop,refresh,lensYaw,focus,replay,request,frameAt,angle,weight,trackAt,box,
      studio:(i,f)=>canLive(i)?live44.get(i,f):null,
      step:(i,f,t)=>canLive(i)?live44.step(i,f,t):t*60,
      rate:()=>home40||!canLive(index)?1:live44.rate(),info:()=>last&&{...last}}
@@ -4709,8 +4615,7 @@ function spring45(fall,support){
   return {chain}
 }
 
-// Stable random access in the full gallery. All observations sample identical
-// poses for both comparisons, even if the viewer scrubs backwards.
+// Sample the same pose when playing or scrubbing the timeline in either direction.
 function cache45(info,data){
   const n=info.steps,output=new Float32Array(n)
   const count=data.length/n
@@ -4977,138 +4882,6 @@ function bendCache46(index,data){
  }
 }
 
-// V47. A moving cross section, shared contact normals and non-exchanging
-// depth lanes. Use the pose and inertia of the actual long-hair skeleton.
-// All coordinates are model-space metres. The camera never enters the solve.
-function orderedGroom47(pins){
- const add=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]]
- const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
- const mix=(a,b,k)=>a+k*(b-a)
- const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
- const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
- const clamp=(a,b,c)=>Math.max(b,Math.min(c,a))
- const fade=(a,b,v)=>{const k=clamp((v-a)/(b-a),0,1);return k*k*(3-2*k)}
- const unit=a=>{let v=1/Math.sqrt(Math.max(1e-13,dot(a,a)));return [a[0]*v,a[1]*v,a[2]*v]}
- const N=pins.length,rest=pins.map(p=>p[0])
- const pack=new Float32Array(240*16)
- const rails=pins.map(([p,q,r,d,ids,w])=>({p,q,r,d,ids,w,C:[0,0,0],R:[1,0,0],F:[0,0,1]}))
- const M=new Float64Array(12)
- function mul(u,t){
-   return [u[0]*M[0]+u[1]*M[3]+u[2]*M[6]+t*M[9],
-           u[0]*M[1]+u[1]*M[4]+u[2]*M[7]+t*M[10],
-           u[0]*M[2]+u[1]*M[5]+u[2]*M[8]+t*M[11]]
- }
- function follow(m,a){
-   const {q,r,d,ids,w}=a
-   M.fill(0)
-   for(let j=0;j<ids.length;j++){
-     const b=ids[j]*16,v=w[j]
-     for(let c=0;c<4;c++){
-       const l=c*3,t=b+c*4
-       M[l]+=m[t]*v;M[l+1]+=m[t+1]*v;M[l+2]+=m[t+2]*v
-     }
-   }
-   a.C=mul(q,1)
-   a.R=unit(mul(r,0))
-   a.F=unit(mul(d,0))
- }
- function elbow(m,r){
-   const j=(r?40:77)*16,x=r?.16385946:-.16385941,y=1.11378372,z=.01140672
-   return [0,1,2].map(i=>m[j+i]*x+m[j+4+i]*y+m[j+8+i]*z+m[j+12+i])
- }
- const airOrder=[-.41,-.306,-.162,-.064,.029,.214,.302,.538]
- // Independent little locks behind the ears. Rotate their existing joints
- // in bind space before skinning. Only these two unparented output matrices
- // are adjusted; earrings, face, fringe and body share the unmodified pose.
- function nest(m){
-   const h=1.525,d=-.052,head=149*16
-   for(const id of [135,141]){
-     const b=id*16
-     const aligned=m[b+8]*m[head+8]+m[b+9]*m[head+9]+m[b+10]*m[head+10]
-     const angle=.203+.201*fade(.958,.778,aligned)
-     const c=Math.cos(angle),s=-Math.sin(angle)
-     for(let r=0;r<3;r++){
-       const Y=m[b+4+r],Z=m[b+8+r],Y2=Y*c+Z*s,Z2=Z*c-Y*s
-       m[b+4+r]=Y2;m[b+8+r]=Z2
-       m[b+12+r]+=(Y-Y2)*h+(Z-Z2)*d
-     }
-   }
- }
- function solve(m,v){
-   nest(m)
-   for(const a of rails)follow(m,a)
-   // Elbow pressure: the outward bank rides over its own sleeve. The
-   // offset falls continuously to zero at the centre seam and above the cape.
-   const E=[0,1].map(r=>{
-      const relative=sub(elbow(m,r),rails[7].C)
-      const forward=dot(relative,rails[7].F)
-      const under=Math.abs(dot(relative,rails[7].R))
-      return fade(.151,.058,forward)*fade(.38,.211,under)*.239
-   })
-   const axis=rails[5].F
-   const load=fade(.22,.58,dot(sub(rails[5].C,rails[13].C),axis))
-   for(let i=0;i<N;i++){
-     const {p,C,R,F}=rails[i]
-     const y=p[1],j=Math.max(i-1,0),l=Math.min(i+1,N-1)
-     const t0=unit(sub(rest[j],rest[l]))
-     // Project out the travel of the head. Twisting about the long axis
-     // preserves order from the inside of the nape to the outside of each curl.
-     const B=unit(cross(R,sub(rails[j].C,rails[l].C)))
-     const T=unit(cross(B,R))
-     const f=add([B[0]*t0[1],B[1]*t0[1],B[2]*t0[1]],T,t0[2])
-     const d=fade(1.47,1.23,y)
-     const Z=unit(add(F,sub(f,F),d*.79))
-     const Y=unit(cross(Z,R))
-     const reach=fade(1.362,.823,y),s=fade(1.285,.784,y)
-     const tierPower=fade(1.25,.704,y)
-     const wavePressure=fade(1.312,1.14,y)*fade(.864,1.04,y)+.49*fade(1.464,1.31,y)*fade(1.211,1.297,y)
-     // Gaps between neighbours breathe in the airstream. Relative lift is
-     // integrated per interval so the free ends can separate without swapping.
-     const speed=clamp(.36*load+.64*mix(v[16],v[17],reach)/.375,0,1)
-     const drop=fade(1.04,.727,y)
-     const wake=mix(v[18]+v[20],v[19]+v[21],reach)*.5
-     const wind=clamp(speed+.85*wake,0,1.20)
-     const fan=tierPower*(.125*wind*wind+.037*wind+.014*load)
-     const reverse=fade(.27,.82,load)
-     const lag=.6*clamp((v[16]-v[17])/.375,-.4,.4)
-     for(let k=0;k<8;k++){
-       const family=k>>1
-       const layer=k/7-.5
-       const order=airOrder[k]
-       const lift=order<0?fan*order*reverse:fan*order
-       const breathe=(lag+.36*wake)*.046*drop*(.54+layer)
-       const reachZ=lift*(.82+.26*drop)+breathe
-       const slipY=(.021*load*order+.008*speed*(.5+layer))*drop
-       const curl=(Math.abs(v[19]-v[21])*.067+(v[0]-v[8])*.036)*drop*order
-       const phase=clamp(.46*reach+.42*k/7+.055*(k%3),0,1)
-       const rush=mix(v[16],v[17],phase)/.375
-       const air=clamp(.31*load+.69*rush,0,1)
-       for(let r=0;r<2;r++){
-         const h=(r?0:8)+family*2
-         const turn=r?18:20
-         const pulse=mix(v[turn],v[turn+1],phase)
-         const push=mix(v[h],v[h+1],s)
-         const out=clamp(push+(v[h+1]-v[h])*(.27+.13*(k%2))*s-.093*air,-.16,.22)
-         const wave=pulse*(.32+.61*layer)
-         const spread=1+reach*(out*1.14+wave-.269*air)
-         const press=E[r]*wavePressure*(r?1:-1)
-         const o=(k*2*N+r*N+i)*16
-         for(let a=0;a<3;a++){
-           pack[o+a]=R[a]*spread-press*Z[a]
-           pack[o+a+4]=Y[a]
-           pack[o+a+8]=Z[a]
-           pack[o+a+12]=C[a]+(slipY-p[1])*Y[a]-(p[2]+reachZ)*Z[a]+curl*R[a]
-         }
-         pack[o+15]=1
-       }
-     }
-   }
-   return pack
- }
- return solve
-}
-
-const shore47=orderedGroom47([[[0.0,1.724,-0.0],[0.0,1.728062109,-0.004097911],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.666,-0.082123055],[0.0,1.670502705,-0.08694729],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.584666667,-0.103367156],[0.0,1.58927732,-0.108717361],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.487,-0.114274498],[0.0,1.491660996,-0.120179712],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.413666667,-0.124008369],[-0.0,1.410036695,-0.125788126],[1.001928728,0.0,-0.0],[0.0,0.100321096,0.996464374],[149,163,169,160,166,175,181,172,178,187,193,184,190,199,205,196,202],[0.01469743247,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165]],[[0.0,1.327,-0.150999861],[-0.0,1.320895255,-0.143371426],[1.001926441,-0.0,0.0],[-0.0,0.098631303,0.996732711],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713]],[[0.0,1.226666667,-0.179010627],[0.0,1.219055074,-0.160607711],[1.002988581,0.0,-0.0],[0.0,0.025625012,1.003847587],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404]],[[0.0,1.127,-0.191744022],[0.0,1.11998445,-0.176590655],[1.00416146,0.0,0.0],[-0.0,-0.041006553,1.001098615],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726]],[[0.0,1.036,-0.200036701],[0.0,1.026740744,-0.188557454],[1.005870823,-0.0,-0.0],[-0.0,-0.039946471,1.00181617],[164,165,170,171,161,162,167,168,22,24,43,45,14,16,30,32,176,177,182,183,173,174,179,180,59,61,78,80,51,53,67,69,188,189,194,195,185,186,191,192,94,96,110,112,86,88,102,104,200,201,206,207,197,198,203,204,126,128,142,144,118,120,134,136],[0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816]],[[0.0,0.953,-0.214956669],[0.0,0.940934232,-0.206055653],[1.007944543,0.0,0.0],[-0.0,-0.037068059,1.002904637],[164,165,170,171,161,162,167,168,22,24,43,45,14,16,30,32,176,177,182,183,173,174,179,180,59,61,78,80,51,53,67,69,188,189,194,195,185,186,191,192,94,96,110,112,86,88,102,104,200,201,206,207,197,198,203,204,126,128,142,144,118,120,134,136],[0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977]],[[0.0,0.882333333,-0.234497667],[0.0,0.870934627,-0.228092796],[1.00842469,0.0,0.0],[-0.0,-0.06697663,1.002077877],[165,210,171,214,162,208,168,212,24,26,45,47,16,18,32,37,177,218,183,222,174,216,180,220,61,63,80,82,53,55,69,71,189,226,195,230,186,224,192,228,96,98,112,114,88,90,104,106,201,234,207,238,198,232,204,236,128,130,144,146,120,122,136,138],[0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795]],[[0.0,0.818333333,-0.250050209],[0.0,0.807176338,-0.248848096],[1.00879753,-0.0,-0.0],[-0.0,-0.060384926,1.002555246],[210,211,214,215,208,209,212,213,26,28,47,49,18,20,37,41,218,219,222,223,216,217,220,221,63,65,82,84,55,57,71,74,226,227,230,231,224,225,228,229,98,100,114,116,90,92,106,108,234,235,238,239,232,233,236,237,130,132,146,148,122,124,138,140],[0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419]],[[0.0,0.751333333,-0.265502949],[0.0,0.736900196,-0.264749268],[1.009406721,-0.0,0.0],[0.0,0.000763579,1.002058494],[210,211,214,215,208,209,212,213,26,28,47,49,18,20,37,41,218,219,222,223,216,217,220,221,63,65,82,84,55,57,71,74,226,227,230,231,224,225,228,229,98,100,114,116,90,92,106,108,234,235,238,239,232,233,236,237,130,132,146,148,122,124,138,140],[1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528]],[[0.0,0.705,-0.270322075],[0.0,0.690191729,-0.269415046],[1.009406748,0.0,-0.0],[0.0,0.000766305,1.002058308],[211,215,209,213,28,49,20,41,219,223,217,221,65,84,57,74,227,231,225,229,100,116,92,108,235,239,233,237,132,148,124,140],[0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125]],[[0.0,0.68,-0.271],[0.0,0.664990876,-0.270006361],[1.009406748,0.0,-0.0],[0.0,0.000766305,1.002058308],[211,215,209,213,28,49,20,41,219,223,217,221,65,84,57,74,227,231,225,229,100,116,92,108,235,239,233,237,132,148,124,140],[0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125]]])
 // Half of the wave begins at each shoulder. The outer comb responds
 // to released load and the velocity of the arm on its own side. Four
 // implicit substeps per 60 Hz pose, including in the studio.
@@ -5154,177 +4927,6 @@ function sway48(){
   }
 }
 
-// V47. A moving cross section, shared contact normals and non-exchanging
-// depth lanes. Use the pose and inertia of the actual long-hair skeleton.
-// All coordinates are model-space metres. The camera never enters the solve.
-function orderedGroom48(pins){
- const add=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]]
- const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
- const mix=(a,b,k)=>a+k*(b-a)
- const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
- const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
- const clamp=(a,b,c)=>Math.max(b,Math.min(c,a))
- const fade=(a,b,v)=>{const k=clamp((v-a)/(b-a),0,1);return k*k*(3-2*k)}
- const unit=a=>{let v=1/Math.sqrt(Math.max(1e-13,dot(a,a)));return [a[0]*v,a[1]*v,a[2]*v]}
- const N=pins.length,rest=pins.map(p=>p[0])
- const pack=new Float32Array(4*240*16)
- const rails=pins.map(([p,q,r,d,ids,w])=>({p,q,r,d,ids,w,C:[0,0,0],R:[1,0,0],F:[0,0,1]}))
- const M=new Float64Array(12)
- function mul(u,t){
-   return [u[0]*M[0]+u[1]*M[3]+u[2]*M[6]+t*M[9],
-           u[0]*M[1]+u[1]*M[4]+u[2]*M[7]+t*M[10],
-           u[0]*M[2]+u[1]*M[5]+u[2]*M[8]+t*M[11]]
- }
- function follow(m,a){
-   const {q,r,d,ids,w}=a
-   M.fill(0)
-   for(let j=0;j<ids.length;j++){
-     const b=ids[j]*16,v=w[j]
-     for(let c=0;c<4;c++){
-       const l=c*3,t=b+c*4
-       M[l]+=m[t]*v;M[l+1]+=m[t+1]*v;M[l+2]+=m[t+2]*v
-     }
-   }
-   a.C=mul(q,1)
-   a.R=unit(mul(r,0))
-   a.F=unit(mul(d,0))
- }
- function elbow(m,r){
-   const j=(r?40:77)*16,x=r?.16385946:-.16385941,y=1.11378372,z=.01140672
-   return [0,1,2].map(i=>m[j+i]*x+m[j+4+i]*y+m[j+8+i]*z+m[j+12+i])
- }
- const airOrder=[-.41,-.306,-.162,-.064,.029,.214,.302,.538]
- // Independent little locks behind the ears. Rotate their existing joints
- // in bind space before skinning. Only these two unparented output matrices
- // are adjusted; earrings, face, fringe and body share the unmodified pose.
- function nest(m){
-   const h=1.525,d=-.052,head=149*16
-   for(const id of [135,141]){
-     const b=id*16
-     const aligned=m[b+8]*m[head+8]+m[b+9]*m[head+9]+m[b+10]*m[head+10]
-     const angle=.203+.201*fade(.958,.778,aligned)
-     const c=Math.cos(angle),s=-Math.sin(angle)
-     for(let r=0;r<3;r++){
-       const Y=m[b+4+r],Z=m[b+8+r],Y2=Y*c+Z*s,Z2=Z*c-Y*s
-       m[b+4+r]=Y2;m[b+8+r]=Z2
-       m[b+12+r]+=(Y-Y2)*h+(Z-Z2)*d
-     }
-   }
- }
- function solve(m,v,beats){
-   nest(m)
-   for(const a of rails)follow(m,a)
-   // Elbow pressure: the outward bank rides over its own sleeve. The
-   // offset falls continuously to zero at the centre seam and above the cape.
-   const E=[0,1].map(r=>{
-      const relative=sub(elbow(m,r),rails[7].C)
-      const forward=dot(relative,rails[7].F)
-      const under=Math.abs(dot(relative,rails[7].R))
-      return fade(.151,.058,forward)*fade(.38,.211,under)*.239
-   })
-   const axis=rails[5].F
-   const load=fade(.22,.58,dot(sub(rails[5].C,rails[13].C),axis))
-   for(let i=0;i<N;i++){
-     const {p,C,R,F}=rails[i]
-     const y=p[1],j=Math.max(i-1,0),l=Math.min(i+1,N-1)
-     const t0=unit(sub(rest[j],rest[l]))
-     // Project out the travel of the head. Twisting about the long axis
-     // preserves order from the inside of the nape to the outside of each curl.
-     const B=unit(cross(R,sub(rails[j].C,rails[l].C)))
-     const T=unit(cross(B,R))
-     const f=add([B[0]*t0[1],B[1]*t0[1],B[2]*t0[1]],T,t0[2])
-     const d=fade(1.47,1.23,y)
-     const Z=unit(add(F,sub(f,F),d*.79))
-     const Y=unit(cross(Z,R))
-     const reach=fade(1.362,.823,y),s=fade(1.285,.784,y)
-     const tierPower=fade(1.25,.704,y)
-     const wavePressure=fade(1.312,1.14,y)*fade(.864,1.04,y)+.49*fade(1.464,1.31,y)*fade(1.211,1.297,y)
-     // Gaps between neighbours breathe in the airstream. Relative lift is
-     // integrated per interval so the free ends can separate without swapping.
-     const speed=clamp(.36*load+.64*mix(v[16],v[17],reach)/.375,0,1)
-     const drop=fade(1.04,.727,y)
-     const wake=mix(v[18]+v[20],v[19]+v[21],reach)*.5
-     const wind=clamp(speed+.85*wake,0,1.20)
-     const fan=tierPower*(.125*wind*wind+.037*wind+.014*load)
-     const reverse=fade(.27,.82,load)
-     const lag=.6*clamp((v[16]-v[17])/.375,-.4,.4)
-     for(let k=0;k<8;k++){
-       const family=k>>1
-       const layer=k/7-.5
-       const order=airOrder[k]
-       const lift=order<0?fan*order*reverse:fan*order
-       const breathe=(lag+.36*wake)*.046*drop*(.54+layer)
-       const reachZ=lift*(.82+.26*drop)+breathe
-       const slipY=(.021*load*order+.008*speed*(.5+layer))*drop
-       const curl=(Math.abs(v[19]-v[21])*.067+(v[0]-v[8])*.036)*drop*order
-       const phase=clamp(.46*reach+.42*k/7+.055*(k%3),0,1)
-       const rush=mix(v[16],v[17],phase)/.375
-       const air=clamp(.31*load+.69*rush,0,1)
-       for(let r=0;r<2;r++){
-         const h=(r?0:8)+family*2
-         const turn=r?18:20
-         const pulse=mix(v[turn],v[turn+1],phase)
-         const push=mix(v[h],v[h+1],s)
-         const out=clamp(push+(v[h+1]-v[h])*(.27+.13*(k%2))*s-.093*air,-.16,.22)
-         const wave=pulse*(.32+.61*layer)
-         // The angle between head and sternum is independent of camera yaw.
-         const headX=16*149,bodyX=16*35
-         const twist=m[headX+2]*m[bodyX]-m[headX]*m[bodyX+2]
-         const swivel=fade(.125,.641,Math.abs(twist))
-         const edge=r?1:-1
-         const start=fade(1.331,1.003,y),tip=fade(1.137,.819,y)
-         const fold=fade(.9,.725,y)
-         const drift=beats[r*8+2*(k>>1)],end=beats[r*8+2*(k>>1)+1]
-         const fluid=mix(drift,end,clamp(tip+.056*(k%2),0,1))
-         const flare=clamp(fluid+.41*tip*(end-drift),-.025,.23)
-         const tailWave=mix(beats[8*r+4],beats[8*r+5],tip)
-         const bow=mix(beats[8*r+6],beats[8*r+7],tip)
-         const loose=clamp(1.35*tip*(bow-tailWave),-.022,.029)
-         const taper=fade(1.254,.961,y)*(.157+.036*air)
-         const spread=1+reach*(.68*out+wave*.50-.192*air)-taper
-         const press=E[r]*wavePressure
-         const rollOut=[.304,.216,.86,.825,.94,.986,.32,.045][k]
-         const stream=[1.12,1.19,.68,.51,.62,.88,1.23,.94][k]
-         // At full speed the long curls turn downstream, then swing out
-         // again as the airflow drops. The middle has two softer bridges.
-         const pivot=fade(.27,.88,air)
-         const open=start*(.055+.027*tip+.022*swivel+.412*flare-.074*pivot)
-         const belly=Math.max(.002*start,open*rollOut)*(1-(.23-.19*pivot)*fold)
-         const tuck=[.59,.91,.82,.83,.69,.767,.39,.81][k]*(.817+.117*swivel+.229*pivot)
-         const median=belly*tuck
-         const sweep=belly+start*(.030+.019*tip+.033*swivel+.096*flare-.024*pivot)*stream*(1.-.09*fold)
-         const filament=sweep+start*Math.max(.003,.008+.004*tip+loose+.051*flare)
-         const slope=.034+.208*fade(1.218,.927,y)
-         const arc=start*(.042+.214*swivel+.174*pivot-.041*twist*edge+.56*mix(pulse,v[turn+1],tip)*pivot)
-         const clearance=fade(1.15,.896,y)*(.008+.006*swivel+.005*fold)
-         const sag=pivot*(.031*fade(.975,.72,y)+.011*fade(1.14,.83,y))
-         const rake=reachZ+clearance+start*tip*(.171*pivot+.045*swivel)*order-sag
-         const plane=press/spread+arc
-         const under=fade(1.30,.989,y)*pivot
-         for(let g=0;g<4;g++){
-           const drag=(g===0?0:g===1?.28:.568)*under
-           const bank=g===1?.182:.239
-           const free=(g===0?0:g===1?median:g===2?sweep:filament)+drag*bank*spread
-           const dx=free*edge,travel=rake+free*(plane-slope/spread)
-           const width=spread*(1-drag)
-           const o=(g*240+k*2*N+r*N+i)*16
-           for(let a=0;a<3;a++){
-             pack[o+a]=R[a]*width-(plane*width+drag*slope)*edge*Z[a]
-             pack[o+a+4]=Y[a]
-             pack[o+a+8]=Z[a]
-             pack[o+a+12]=C[a]+(slipY-p[1])*Y[a]-(p[2]+travel)*Z[a]+(curl+dx)*R[a]
-           }
-           pack[o+15]=1
-         }
-       }
-     }
-   }
-   return pack
- }
- return solve
-}
-
-const coast48=orderedGroom48([[[0.0,1.724,-0.0],[0.0,1.728062109,-0.004097911],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.666,-0.082123055],[0.0,1.670502705,-0.08694729],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.584666667,-0.103367156],[0.0,1.58927732,-0.108717361],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.487,-0.114274498],[0.0,1.491660996,-0.120179712],[1.00529113,0.0,0.0],[0.0,-0.005429258,1.005244568],[149],[1.0]],[[0.0,1.413666667,-0.124008369],[-0.0,1.410036695,-0.125788126],[1.001928728,0.0,-0.0],[0.0,0.100321096,0.996464374],[149,163,169,160,166,175,181,172,178,187,193,184,190,199,205,196,202],[0.01469743247,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165,0.08990885929,0.03325396165]],[[0.0,1.327,-0.150999861],[-0.0,1.320895255,-0.143371426],[1.001926441,-0.0,0.0],[-0.0,0.098631303,0.996732711],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.08915989036,0.00104505482,0.03297694575,0.00038652713,0.00104505482,0.00038652713,0.00104505482,0.00038652713]],[[0.0,1.226666667,-0.179010627],[0.0,1.219055074,-0.160607711],[1.002988581,0.0,-0.0],[0.0,0.025625012,1.003847587],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.0427458359,0.02420786266,0.01586691071,0.00898576404,0.02420786266,0.00898576404,0.02420786266,0.00898576404]],[[0.0,1.127,-0.191744022],[0.0,1.11998445,-0.176590655],[1.00416146,0.0,0.0],[-0.0,-0.041006553,1.001098615],[163,164,169,170,160,161,166,167,22,43,14,30,175,176,181,182,172,173,178,179,59,78,51,67,187,188,193,194,184,185,190,191,94,110,86,102,199,200,205,206,196,197,202,203,126,142,118,134],[0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.00066479258,0.04292473042,0.00029573207,0.01909500726,0.04292473042,0.01909500726,0.04292473042,0.01909500726]],[[0.0,1.036,-0.200036701],[0.0,1.026740744,-0.188557454],[1.005870823,-0.0,-0.0],[-0.0,-0.039946471,1.00181617],[164,165,170,171,161,162,167,168,22,24,43,45,14,16,30,32,176,177,182,183,173,174,179,180,59,61,78,80,51,53,67,69,188,189,194,195,185,186,191,192,94,96,110,112,86,88,102,104,200,201,206,207,197,198,203,204,126,128,142,144,118,120,134,136],[0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816,0.02323778901,0.01707500248,0.01278953034,0.00939767816]],[[0.0,0.953,-0.214956669],[0.0,0.940934232,-0.206055653],[1.007944543,0.0,0.0],[-0.0,-0.037068059,1.002904637],[164,165,170,171,161,162,167,168,22,24,43,45,14,16,30,32,176,177,182,183,173,174,179,180,59,61,78,80,51,53,67,69,188,189,194,195,185,186,191,192,94,96,110,112,86,88,102,104,200,201,206,207,197,198,203,204,126,128,142,144,118,120,134,136],[0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977,0.00070779687,0.03866720313,0.00041569023,0.02270930977]],[[0.0,0.882333333,-0.234497667],[0.0,0.870934627,-0.228092796],[1.00842469,0.0,0.0],[-0.0,-0.06697663,1.002077877],[165,210,171,214,162,208,168,212,24,26,45,47,16,18,32,37,177,218,183,222,174,216,180,220,61,63,80,82,53,55,69,71,189,226,195,230,186,224,192,228,96,98,112,114,88,90,104,106,201,234,207,238,198,232,204,236,128,130,144,146,120,122,136,138],[0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795,0.01181459782,0.02756040218,0.00693873205,0.01618626795]],[[0.0,0.818333333,-0.250050209],[0.0,0.807176338,-0.248848096],[1.00879753,-0.0,-0.0],[-0.0,-0.060384926,1.002555246],[210,211,214,215,208,209,212,213,26,28,47,49,18,20,37,41,218,219,222,223,216,217,220,221,63,65,82,84,55,57,71,74,226,227,230,231,224,225,228,229,98,100,114,116,90,92,106,108,234,235,238,239,232,233,236,237,130,132,146,148,122,124,138,140],[0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419,0.02986640286,0.00950859714,0.01754058581,0.00558441419]],[[0.0,0.751333333,-0.265502949],[0.0,0.736900196,-0.264749268],[1.009406721,-0.0,0.0],[0.0,0.000763579,1.002058494],[210,211,214,215,208,209,212,213,26,28,47,49,18,20,37,41,218,219,222,223,216,217,220,221,63,65,82,84,55,57,71,74,226,227,230,231,224,225,228,229,98,100,114,116,90,92,106,108,234,235,238,239,232,233,236,237,130,132,146,148,122,124,138,140],[1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528,1.33614e-06,0.03937366386,7.8472e-07,0.02312421528]],[[0.0,0.705,-0.270322075],[0.0,0.690191729,-0.269415046],[1.009406748,0.0,-0.0],[0.0,0.000766305,1.002058308],[211,215,209,213,28,49,20,41,219,223,217,221,65,84,57,74,227,231,225,229,100,116,92,108,235,239,233,237,132,148,124,140],[0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125]],[[0.0,0.68,-0.271],[0.0,0.664990876,-0.270006361],[1.009406748,0.0,-0.0],[0.0,0.000766305,1.002058308],[211,215,209,213,28,49,20,41,219,223,217,221,65,84,57,74,227,231,225,229,100,116,92,108,235,239,233,237,132,148,124,140],[0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125,0.039375,0.023125]]])
 // V49. A moving cross section, shared contact normals and non-exchanging
 // depth lanes. Use the pose and inertia of the actual long-hair skeleton.
 // All coordinates are model-space metres. The camera never enters the solve.
@@ -5550,47 +5152,50 @@ function initMotion51(motion51){
   tracks48=cache45({"steps":16,"length":23609,"clips":[23609,23850,24091,24416,24731,24984,25153,25388,25599,25816,26108,26529,26950,27241,27486,27757,27980,28269,28498,28775,28950,29221,29558,29817],"total":23607.52358033493,"scale":65536,"samples":30130},motion51[6])
 
   lab44=review44(motionCore44,{"width":312,"ranges":[{"lo":2280,"hi":3128,"offset":0},{"lo":10059,"hi":10888,"offset":849},{"lo":15374,"hi":16202,"offset":1679},{"lo":20766,"hi":21581,"offset":2508}],"n":3324},motion51[7])
-  window.study44={status:lab44.info,set:lab44.compare,focus:lab44.focus,replay:lab44.replay,pace:lab44.request,seek:lab44.frameAt}
-  bindReview51()
+  window.study44={status:lab44.info,focus:lab44.focus,replay:lab44.replay,pace:lab44.request,seek:lab44.frameAt}
+  bindFraming40()
 }
 
-// The cinematic tour is the default. The comparison link opens a paused, repeatable shot.
+// The cinematic tour is the default. Shot links open a paused view.
 // This bookmark is an ordinary orbit on the existing shot. It does not
 // change the cinematography when playing from the gallery or the studio.
 function aimApproval52(){
  const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight)
  const shot=composition40(w,h)
- // Leave the model clear of the comparison tools on compact screens.
+ // Keep the hand clear of the framing controls on compact screens.
  const span=Math.max(.912,.57*h/w)
- const panel=$('review44').getBoundingClientRect()
+ const panel=$('shots40').getBoundingClientRect()
  const narrow=w<640||w/h<.8
  user40[0]=23.397-yaw
  user40[1]=1.975-pitch
  user40[2]=Math.log(range(span/shot.size,.336,1.4))
- user40[3]=narrow?-.086/span:range((w*.5-panel.right-24)/h-.231,-.265,0)
- user40[4]=narrow?range((panel.bottom+15)/h+.38/span-.5,0,.29):0
+ user40[3]=!panel.width?0:narrow?-.086/span:range((w*.5-panel.right-24)/h-.231,-.265,0)
+ user40[4]=panel.width&&narrow?range((panel.bottom+15)/h+.38/span-.5,0,.29):0
  setClock40(clock40);touchEnd40()
 }
-function bindReview51(){
- const toggle=$('compare51'),panel=$('review44')
+function bindFraming40(){
+ const toggle=$('framing40'),panel=$('shots40')
  const show=open=>{
    panel.hidden=!open
    toggle.setAttribute('aria-expanded',String(open))
  }
- show(reviewShot52)
+ show(false)
  toggle.onclick=()=>show(panel.hidden)
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&home40&&!panel.hidden&&!$('credits').open){
+     e.preventDefault();show(false);toggle.focus({preventScroll:true})
+   }
+ })
  $('fit51').onclick=()=>{
    if(!ready||!home40)return
-   lab44.compare(51);lab44.focus(7);lab44.frameAt(shoulderFrame51)
+   lab44.focus(7);lab44.frameAt(shoulderFrame51)
  }
  $('approve52').onclick=()=>{
    if(!ready||!home40)return
-   lab44.compare(53);lab44.focus(0);lab44.frameAt(approvalFrame52);aimApproval52()
+   lab44.focus(0);lab44.frameAt(approvalFrame52);aimApproval52()
  }
  $('resume51').onclick=()=>{
    if(!ready||!home40)return
-   if(guide35)tintHair(false)
-   lab44.compare(53)
    if(index!==7||lab44.angle(clock40)||!held40)lab44.focus(0)
    speed=1;lab44.refresh()
    show(false);play(true);homeUI40();cv.focus({preventScroll:true})
@@ -5603,7 +5208,7 @@ window.atelier={
     if(home40)leave40()
     play(false)
     if(i!==index)choose(i)
-    if(v.fall42!==undefined)layered=!!v.fall42;camera(v.cam??0);manualCam=v;showLayers(v.body,v.hideHair);if(v.guide!==undefined)tintHair(v.guide);if(v.couture!==undefined)tailor(v.couture);if(v.sweep!==undefined)moveKey(v.sweep)
+    camera(v.cam??0);manualCam=v;showLayers(v.body,v.hideHair);if(v.sweep!==undefined)moveKey(v.sweep)
     yaw=v.yaw??yaw;pitch=v.pitch??pitch;if(v.room!==undefined||v.light!==undefined)selectSet(v.room??back,v.light??lamp,true);night=v.night??(lamp===4||!lamp&&(back===3||back===6));showFeet=v.pins??false
     if(v.foreground!==undefined)foreground38(v.foreground,true);frame=range(f,0,meta[index].n-1)
     render(v.dims)
@@ -5613,7 +5218,7 @@ window.atelier={
  set(v={}){if(home40)leave40();selectSet(v.room??back,v.light??lamp,true);render()},
  tour:tourFrame40,
  programme(){return route40.past.map(({act,...cue})=>({...cue,track:route40.path43(cue.anchor)}))},
-  status(){return {cut42:mode42,tour:overview40(),verses:desk39.status(),back,lamp,near38,nearAmount,wallFade,tone38,sequence,category,section38,revised37:!local37()||revised37,stud37:local37()&&stud37(),layered,sound36,t36,couture,guide35,fitting,hideHair,sweep33,index,frame,cam,playing,plate,speed,yaw,zoom,cycle,night,showFeet,error:g.getError()}}
+  status(){return {cut42:mode42,tour:overview40(),verses:desk39.status(),back,lamp,near38,nearAmount,wallFade,tone38,sequence,category,section38,stud37:local37()&&stud37(),layered:true,sound36,t36,fitting,hideHair,sweep33,index,frame,cam,playing,plate,speed,yaw,zoom,cycle,night,showFeet,error:g.getError()}}
 }
 boot().catch(e=>{
  console.error(e);document.body.dataset.error='true'

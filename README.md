@@ -1,38 +1,38 @@
 # Claude Atelier · 书页与来信
 
-[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=53)
+[![Claude 娘，角色原案 ZipZipPipe，三维改编 夏茵之梦](assets/cover.jpg?v=36)](https://478201622.github.io/claude-atelier/gallery/?v=54)
 
-**[作品首页](https://478201622.github.io/claude-atelier/)　·　[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开 V53 画廊](https://478201622.github.io/claude-atelier/gallery/?v=53)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
+**[作品首页](https://478201622.github.io/claude-atelier/)　·　[观看《页边来信》短片](https://478201622.github.io/claude-atelier/film/)　·　[打开流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=54)　·　[下载 V43 模型与离线演示](https://github.com/478201622/claude-atelier/releases/tag/v43)　·　[署名与许可](LICENSE.md)**
 
 [放映《第十四行》 · 27 秒配乐版](https://478201622.github.io/claude-atelier/reading.html?play=1)　·　[夕照站台](https://478201622.github.io/claude-atelier/reading.html?set=station&wide=1)　·　[雨夜书房](https://478201622.github.io/claude-atelier/reading.html?set=study&wide=1)　·　[月下灯庭](https://478201622.github.io/claude-atelier/reading.html?set=moon&wide=1)　·　[素色棚拍](https://478201622.github.io/claude-atelier/reading.html?set=studio)
 
-## V53 · 在线画廊与动作室
+## 在线画廊与动作室
 
-[左手掌侧定格](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=53&take=yes&view=palm&room=study)　·　[赞许手势对照](https://478201622.github.io/claude-atelier/gallery/?v=53&approval=1)　·　[披肩同机位对照](https://478201622.github.io/claude-atelier/gallery/?v=53&shoulder=1)　·　[动作室](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=53)
+[左手掌侧定格](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=54&take=yes&view=palm&room=study)　·　[赞许定格](https://478201622.github.io/claude-atelier/gallery/?v=54&approval=1)　·　[披肩特写](https://478201622.github.io/claude-atelier/gallery/?v=54&shoulder=1)　·　[动作室](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=54)
 
-第 08 段「点头赞许」调整了拇指掌骨的抬起方向，让腕侧到指尖的轮廓连贯。打开掌侧定格或在画廊选「对照 → 赞许定格」，按 **V** 在 V52 与 V53 间切换。可以拖动旋转，或在[动作室播放完整动作](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=53&take=yes)。
+画廊连续播放四卷故事。打开「镜头」可以切换视角、半速播放，或跳到走跑、冲刺、急停和回身。选择「继续画廊」恢复自动运镜和正常速度。
 
-画廊默认连续播放。点「对照」选择走跑、减速、急停或回身，观察耳后长发与发梢的分层回摆。点「披肩定格」，按 **V** 在 V50 与 V51 间切换，查看肩缝和袖山。点「继续画廊」恢复自动运镜。
+动作室可以单独播放 24 段动作。按 **空格** 暂停，按 **← →** 逐帧查看。选择「左手」或「右手」跟随手腕，选择「后发近景」观察发梢随脚步起落。
 
-在线版沿用 V43 的基础模型和动作，另载入发束、运动数据和披肩修正。可下载的 Blender 工程、GLB、离线演示和下方短片保留 V43。
+在线版沿用 V43 的基础模型和动作，保留最新的后发动态、披肩和赞许手势修正。可下载的 Blender 工程、GLB、离线演示和下方短片保留 V43。
 
 ## V43 · 页边来信
 
 [![夕照站台上的 Claude，点击播放配乐短片](film/sunset-v43.jpg)](https://478201622.github.io/claude-atelier/film/)
 
-[播放 41 秒短片](https://478201622.github.io/claude-atelier/film/)　·　[直接打开 MP4](https://478201622.github.io/claude-atelier/film/marginalia-v43.mp4)　·　[完整互动演出](https://478201622.github.io/claude-atelier/gallery/?v=53)
+[播放 41 秒短片](https://478201622.github.io/claude-atelier/film/)　·　[直接打开 MP4](https://478201622.github.io/claude-atelier/film/marginalia-v43.mp4)　·　[完整互动演出](https://478201622.github.io/claude-atelier/gallery/?v=54)
 
 从书房的摇头到站台上渐快的脚步，最后落下一枚封印。影片为 1080p、30 帧，配有中英字幕，点播放即可听到音乐与拟音。演职信息收在「关于作品」和[署名与许可](LICENSE.md)。
 
-互动版点「开启声音」或按 **M**，旁边的下拉菜单可分别调整配乐与音效。按 **D** 进入动作室。选「后发跑动」再按空格暂停，可用 **C** 在同一帧切换整片与分层后发。V43 调整了手指屈伸与脸颊光影，内外发梢错开，近景与远景随步伐移动。
+互动版点「开启声音」或按 **M**，旁边的下拉菜单可分别调整配乐与音效。按 **D** 进入动作室。选「后发跑动」后按空格暂停，用左右方向键逐帧观察。V43 调整了手指屈伸与脸颊光影，内外发梢错开，近景与远景随步伐移动。
 
 ### 造型与取景
 
-**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=53)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=53)**
+**[流动画廊](https://478201622.github.io/claude-atelier/gallery/?v=54)　·　[腰饰近景](https://478201622.github.io/claude-atelier/gallery/?view=waist)　·　[前裙分层](https://478201622.github.io/claude-atelier/gallery/?view=skirt)　·　[后发跑动](https://478201622.github.io/claude-atelier/gallery/?view=running-hair)　·　[24 段动作](https://478201622.github.io/claude-atelier/gallery/?studio=1&v=54)**
 
 腰扣下的橙缎向外反折，流苏落在棕色短带前。裙摆由象牙白罩裙、橙色里衬和深色绣花侧裙叠在一起。进入「前裙细节」，镜头停在「低眉思考」第 44 帧。点「完整叠裙」逐层查看，再点可恢复。
 
-「后发跑动」从协调跑开始。16 组后发骨链由三段延伸到五段，内层、中层、表层与细丝跟着步伐错开回落。按空格暂停，按 **C** 在同一帧对照前后两版后发，按 **L** 给四层发束标色。
+「后发跑动」从协调跑开始。16 组后发骨链由三段延伸到五段，内层、中层、表层与细丝跟着步伐错开回落。按空格暂停后可逐帧观察。
 
 [![腰扣、棕色短带、橙缎反折和流苏的前后对照](assets/waist-skirt-v42.jpg)](https://478201622.github.io/claude-atelier/gallery/?view=waist)
 
@@ -68,16 +68,16 @@
 
 [![Claude 的正面、侧面与背面长发，以及五段动作选帧](assets/hair-motion-v36.jpg)](https://github.com/478201622/claude-atelier/releases/download/v36/Claude_Hair_Motion_v36.png)
 
-后发分成内层、中层、表层和细丝，每层 12 根骨骼，共 48 根。按 **C** 在同一跑姿下切换整束跟随与分层运动，按 **L** 用颜色辨认各层。暂停后逐帧看落脚和腾空时发梢的变化。
+后发分成内层、中层、表层和细丝，每层 12 根骨骼，共 48 根。暂停后逐帧看落脚和腾空时发梢的变化。
 
-裙下补全了骨盆、大腿、膝盖、小腿、脚掌和脚趾。按 **B** 切换礼服与练功服，按 **H** 隐去或显示头发。进入侧脸特写，按 **C** 对照 V35 与 V36 的唇部轮廓，选择「连读」可无声预览五个元音。
+裙下补全了骨盆、大腿、膝盖、小腿、脚掌和脚趾。按 **B** 切换礼服与练功服，按 **H** 隐去或显示头发。进入侧脸特写后，选择「连读」可无声预览五个元音。
 
 ### 动作室
 
 [散步](https://478201622.github.io/claude-atelier/motion.html?take=walk)　·　[协调跑](https://478201622.github.io/claude-atelier/motion.html?take=run)　·　[冲刺](https://478201622.github.io/claude-atelier/motion.html?take=sprint)　·　[回头招手](https://478201622.github.io/claude-atelier/motion.html?take=06-wave)　·　[小跑挥手](https://478201622.github.io/claude-atelier/motion.html?take=run-hello)
 
 - 按 1 到 5 切换动作，空格暂停或继续，左右方向键逐帧查看。拖动旋转，右键平移，滚轮缩放，按 R 复位。
-- 选择「手腕」「后发」「靴底」跟随动作观察，点「显示落点」可看前掌、后跟的支撑变化。
+- 选择「手腕」「后发近景」「靴底」跟随动作观察，点「显示落点」可看前掌、后跟的支撑变化。
 - 选看[肩绣](https://478201622.github.io/claude-atelier/motion.html?view=shoulder)、[领巾](https://478201622.github.io/claude-atelier/motion.html?view=jabot)、[袖口](https://478201622.github.io/claude-atelier/motion.html?view=cuff)、[腰扣](https://478201622.github.io/claude-atelier/motion.html?view=buckle)、[裙摆](https://478201622.github.io/claude-atelier/motion.html?view=hem)与[长靴](https://478201622.github.io/claude-atelier/motion.html?view=boots)。拖动「主光」观察布料、皮革和金属的光泽。
 - 这五段动作基于 [Ajian Motion 6.3.1](https://github.com/Ajian-Motion/ajian-motion/tree/v6.3.1/examples) 的示例重新适配，原始动作数据的 [MIT 许可](assets/Ajian-Motion-LICENSE.txt) 随包提供。
 
@@ -110,4 +110,4 @@
 
 三维改编贡献采用 [CC BY-NC-SA 4.0](LICENSE.md)。请保留原案和改编者署名，附来源与许可链接，注明改动，非商业使用并以相同方式共享。[复制署名](https://478201622.github.io/claude-atelier/collection.html#credit)。这是使用 Blender 与 AI 辅助制作的独立同人作品，与 Anthropic 无隶属关系。
 
-**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/reading.html?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/reading.html) · [V51 gallery](https://478201622.github.io/claude-atelier/gallery/?v=53) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
+**English** · [Watch Marginalia · 41 s](https://478201622.github.io/claude-atelier/film/) · [Play the 27-second scored film](https://478201622.github.io/claude-atelier/reading.html?play=1) · [Interactive viewer](https://478201622.github.io/claude-atelier/reading.html) · [V51 gallery](https://478201622.github.io/claude-atelier/gallery/?v=54) · [V43 Blender project, GLB and offline viewer](https://github.com/478201622/claude-atelier/releases/tag/v43). Non-commercial use only. [CC BY-NC-SA 4.0 for this project's licensable creative contributions](LICENSE.md#english).
